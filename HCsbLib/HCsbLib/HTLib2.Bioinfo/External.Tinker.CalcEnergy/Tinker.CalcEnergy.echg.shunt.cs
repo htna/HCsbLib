@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace HTLib2.Bioinfo
+{
+    public partial class _Tinker
+    {
+        public partial class CalcEnergy
+        {
+            public partial class echg
+            {
+/*/ c                                                                           */
+/*/ c                                                                           */
+/*/ c     ###################################################                   */
+/*/ c     ##  COPYRIGHT (C)  1992  by  Jay William Ponder  ##                   */
+/*/ c     ##              All Rights Reserved              ##                   */
+/*/ c     ###################################################                   */
+/*/ c                                                                           */
+/*/ c     ###############################################################       */
+/*/ c     ##                                                           ##       */
+/*/ c     ##  shunt.i  --  polynomial switching function coefficients  ##       */
+/*/ c     ##                                                           ##       */
+/*/ c     ###############################################################       */
+/*/ c                                                                           */
+/*/ c                                                                           */
+/*/ c     off    distance at which the potential energy goes to zero            */  public static double off ;
+/*/ c     off2   square of distance at which the potential goes to zero         */  public static double off2;
+/*/ c     cut    distance at which switching of the potential begins            */  public static double cut ;
+/*/ c     cut2   square of distance at which the switching begins               */  public static double cut2;
+/*/ c     c0     zeroth order coefficient of multiplicative switch              */  public static double c0  ;
+/*/ c     c1     first order coefficient of multiplicative switch               */  public static double c1  ;
+/*/ c     c2     second order coefficient of multiplicative switch              */  public static double c2  ;
+/*/ c     c3     third order coefficient of multiplicative switch               */  public static double c3  ;
+/*/ c     c4     fourth order coefficient of multiplicative switch              */  public static double c4  ;
+/*/ c     c5     fifth order coefficient of multiplicative switch               */  public static double c5  ;
+/*/ c     f0     zeroth order coefficient of additive switch function           */  public static double f0  ;
+/*/ c     f1     first order coefficient of additive switch function            */  public static double f1  ;
+/*/ c     f2     second order coefficient of additive switch function           */  public static double f2  ;
+/*/ c     f3     third order coefficient of additive switch function            */  public static double f3  ;
+/*/ c     f4     fourth order coefficient of additive switch function           */  public static double f4  ;
+/*/ c     f5     fifth order coefficient of additive switch function            */  public static double f5  ;
+/*/ c     f6     sixth order coefficient of additive switch function            */  public static double f6  ;
+/*/ c     f7     seventh order coefficient of additive switch function          */  public static double f7  ;
+/*/ c                                                                           */
+/*/ c                                                                           */
+/*        real*8 off,off2,cut,cut2                                              */
+/*        real*8 c0,c1,c2,c3,c4,c5                                              */
+/*        real*8 f0,f1,f2,f3,f4,f5,f6,f7                                        */
+/*        common /shunt/ off,off2,cut,cut2,c0,c1,c2,c3,c4,c5,                   */
+/*       &               f0,f1,f2,f3,f4,f5,f6,f7                                */
+            }
+        }
+    }
+}

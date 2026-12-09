@@ -1,0 +1,128 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace HTLib2.Bioinfo
+{
+    public partial class _Tinker
+    {
+        public partial class CalcEnergy
+        {
+            public partial class eury
+            {
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  1993  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     ################################################################      */
+/// c     ##                                                            ##      */
+/// c     ##  subroutine eurey2  --  atom-by-atom Urey-Bradley Hessian  ##      */
+/// c     ##                                                            ##      */
+/// c     ################################################################      */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "eurey2" calculates second derivatives of the Urey-Bradley            */
+/// c     interaction energy for a single atom at a time                        */
+/// c                                                                           */
+/// c                                                                           */
+/*        subroutine eurey2 (i)                                                 */  public static void eurey2
+/*        implicit none                                                         */      ( double[] coord_a, double[] coord_c, Tinker.Prm.Ureybrad ureybrad
+/*        include 'sizes.i'                                                     */      , ref SMatrix3x3 ia_hess_ic
+/*        include 'atoms.i'                                                     */      )
+/*        include 'bound.i'                                                     */  {
+/*        include 'couple.i'                                                    */      eurey2(coord_a, coord_c, ureybrad.Kub, ureybrad.S0, ref ia_hess_ic);
+/*        include 'group.i'                                                     */  }
+/*        include 'hessn.i'                                                     */  public static void eurey2
+/*        include 'urey.i'                                                      */      ( double[] coord_a, double[] coord_c, double ureybrad_Kub, double ureybrad_S0
+/*        include 'urypot.i'                                                    */      , ref SMatrix3x3 ia_hess_ic
+/*        integer i,j,ia,ic,iurey                                               */      )
+/*        real*8 ideal,force,fgrp                                               */  {
+/*        real*8 xac,yac,zac                                                    */      double ideal,force;
+/*        real*8 rac,rac2                                                       */      double xac,yac,zac;
+/*        real*8 dt,dt2,term                                                    */      double rac,rac2;
+/*        real*8 termx,termy,termz                                              */      double dt,dt2,term;
+/*        real*8 de,deddt,d2eddt2                                               */      double termx,termy,termz;
+/*        real*8 d2e(3,3)                                                       */      double de,deddt,d2eddt2;
+/*        logical proceed                                                       */      SMatrix3x3 d2e = default;
+/// c                                                                           */
+/// c                                                                           */
+/// c     compute the Hessian elements of the Urey-Bradley energy               */
+/// c                                                                           */
+/*        do iurey = 1, nurey                                                   */
+/*           ia = iury(1,iurey)                                                 */
+/*           ic = iury(3,iurey)                                                 */
+/*           ideal = ul(iurey)                                                  */      ideal = ureybrad_S0 ;
+/*           force = uk(iurey)                                                  */      force = ureybrad_Kub;
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
+/*           proceed = (i.eq.ia .or. i.eq.ic)                                   */
+/*           if (proceed .and. use_group)                                       */
+/*       &      call groups (proceed,fgrp,ia,ic,0,0,0,0)                        */
+/// c                                                                           */
+/// c     compute the value of the 1-3 distance deviation                       */
+/// c                                                                           */
+/*           if (proceed) then                                                  */
+/*              if (i .eq. ic) then                                             */
+/*                 ic = ia                                                      */
+/*                 ia = i                                                       */
+/*              end if                                                          */
+/*              xac = x(ia) - x(ic)                                             */      xac = coord_a[0] - coord_c[0];
+/*              yac = y(ia) - y(ic)                                             */      yac = coord_a[1] - coord_c[1];
+/*              zac = z(ia) - z(ic)                                             */      zac = coord_a[2] - coord_c[2];
+/*              if (use_polymer)  call image (xac,yac,zac)                      */
+/*              rac2 = xac*xac + yac*yac + zac*zac                              */      rac2 = xac*xac + yac*yac + zac*zac;
+/*              rac = sqrt(rac2)                                                */      rac = sqrt(rac2);
+/*              dt = rac - ideal                                                */      dt = rac - ideal;
+/*              dt2 = dt * dt                                                   */      dt2 = dt * dt   ;
+/*              deddt = 2.0d0 * ureyunit * force * dt                           */      deddt = 2.0 * ureyunit * force * dt
+/*       &                 * (1.0d0+1.5d0*cury*dt+2.0d0*qury*dt2)               */                 * (1.0+1.5*cury*dt+2.0*qury*dt2);
+/*              d2eddt2 = 2.0d0 * ureyunit * force                              */      d2eddt2 = 2.0 * ureyunit * force
+/*       &                   * (1.0d0+3.0d0*cury*dt+6.0d0*qury*dt2)             */                   * (1.0+3.0*cury*dt+6.0*qury*dt2);
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
+/*              if (use_group) then                                             */
+/*                 deddt = deddt * fgrp                                         */
+/*                 d2eddt2 = d2eddt2 * fgrp                                     */
+/*              end if                                                          */
+/// c                                                                           */
+/// c     set the chain rule terms for the Hessian elements                     */
+/// c                                                                           */
+/*              de = deddt / rac                                                */      de = deddt / rac          ;
+/*              term = (d2eddt2-de) / rac2                                      */      term = (d2eddt2-de) / rac2;
+/*              termx = term * xac                                              */      termx = term * xac        ;
+/*              termy = term * yac                                              */      termy = term * yac        ;
+/*              termz = term * zac                                              */      termz = term * zac        ;
+/*              d2e(1,1) = termx*xac + de                                       */      d2e[1-1,1-1] = termx*xac + de ;
+/*              d2e(1,2) = termx*yac                                            */      d2e[1-1,2-1] = termx*yac      ;
+/*              d2e(1,3) = termx*zac                                            */      d2e[1-1,3-1] = termx*zac      ;
+/*              d2e(2,1) = d2e(1,2)                                             */      d2e[2-1,1-1] = d2e[1-1,2-1]   ;
+/*              d2e(2,2) = termy*yac + de                                       */      d2e[2-1,2-1] = termy*yac + de ;
+/*              d2e(2,3) = termy*zac                                            */      d2e[2-1,3-1] = termy*zac      ;
+/*              d2e(3,1) = d2e(1,3)                                             */      d2e[3-1,1-1] = d2e[1-1,3-1]   ;
+/*              d2e(3,2) = d2e(2,3)                                             */      d2e[3-1,2-1] = d2e[2-1,3-1]   ;
+/*              d2e(3,3) = termz*zac + de                                       */      d2e[3-1,3-1] = termz*zac + de ;
+/// c                                                                           */
+/// c     increment diagonal and non-diagonal Hessian elements                  */
+/// c                                                                           */
+/*              do j = 1, 3                                                     */      ia_hess_ic[0,0] -= d2e[0,0];
+/*                 hessx(j,ia) = hessx(j,ia) + d2e(1,j)                         */      ia_hess_ic[0,1] -= d2e[0,1];
+/*                 hessy(j,ia) = hessy(j,ia) + d2e(2,j)                         */      ia_hess_ic[0,2] -= d2e[0,2];
+/*                 hessz(j,ia) = hessz(j,ia) + d2e(3,j)                         */      ia_hess_ic[1,0] -= d2e[1,0];
+/*                 hessx(j,ic) = hessx(j,ic) - d2e(1,j)                         */      ia_hess_ic[1,1] -= d2e[1,1];
+/*                 hessy(j,ic) = hessy(j,ic) - d2e(2,j)                         */      ia_hess_ic[1,2] -= d2e[1,2];
+/*                 hessz(j,ic) = hessz(j,ic) - d2e(3,j)                         */      ia_hess_ic[2,0] -= d2e[2,0];
+/*              end do                                                          */      ia_hess_ic[2,1] -= d2e[2,1];
+/*           end if                                                             */      ia_hess_ic[2,2] -= d2e[2,2];
+/*        end do                                                                */
+/*        return                                                                */
+/*        end                                                                   */  }
+            }
+        }
+    }
+}
