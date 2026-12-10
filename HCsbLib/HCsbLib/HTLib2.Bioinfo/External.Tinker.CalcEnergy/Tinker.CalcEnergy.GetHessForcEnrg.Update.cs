@@ -9,7 +9,7 @@ namespace HTLib2.Bioinfo
 {
     using HessForcInfo = HessForc.HessForcInfo;
 
-    public partial class _Tinker
+    public partial class Tinker
     {
         public partial class CalcEnergy
         {
@@ -44,7 +44,7 @@ namespace HTLib2.Bioinfo
                         int i0 = bond.atoms[0].ID; var coord0 = coords[i0];
                         int i1 = bond.atoms[1].ID; var coord1 = coords[i1];
                         SMatrix3x3 _dhij = default;
-                        _Tinker.CalcEnergy.ebnd.ebond2(coord0, coord1, bond.Kb, bond.b0, ref _dhij);
+                        Tinker.CalcEnergy.ebnd.ebond2(coord0, coord1, bond.Kb, bond.b0, ref _dhij);
                         if(hessforc_validate != null)
                         {
                             MatrixByArr hij0 = hessforc_validate.hess.GetBlock(i0,i1);
@@ -60,7 +60,7 @@ namespace HTLib2.Bioinfo
 
                         SVector3 f0 = default;
                         SVector3 f1 = default;
-                        _Tinker.CalcEnergy.ebnd.ebond1(coord0, coord1, bond.Kb, bond.b0, ref f0, ref f1, ref enrg_withforc);
+                        Tinker.CalcEnergy.ebnd.ebond1(coord0, coord1, bond.Kb, bond.b0, ref f0, ref f1, ref enrg_withforc);
                         HDebug.Assert((f0+f1).MaxAbs() < 0.00000001);
                         forc[i0].UpdateAdd(f0, 1);
                         forc[i1].UpdateAdd(f1, 1);
@@ -70,7 +70,7 @@ namespace HTLib2.Bioinfo
                             if(pwforc[i1][i0] == null) pwforc[i1][i0] = new double[3];      pwforc[i1][i0].UpdateAdd(f1, 1);
                         }
 
-                        enrg += _Tinker.CalcEnergy.ebnd.ebond(coord0, coord1, bond.Kb, bond.b0);
+                        enrg += Tinker.CalcEnergy.ebnd.ebond(coord0, coord1, bond.Kb, bond.b0);
                         HDebug.Assert(Math.Abs(enrg - enrg_withforc) < 0.00000001);
                     }
                 }
@@ -98,7 +98,7 @@ namespace HTLib2.Bioinfo
                             for(int j=0; j<3; j++)
                                 dhij[i,j] = default;
 
-                        _Tinker.CalcEnergy.eang.eangle2
+                        Tinker.CalcEnergy.eang.eangle2
                             ( coord0, coord1, coord2, angle.Ktheta, angle.Theta0
                             , ref dhij[0,0], ref dhij[0,1], ref dhij[0,2]
                             , ref dhij[1,0], ref dhij[1,1], ref dhij[1,2]
@@ -119,7 +119,7 @@ namespace HTLib2.Bioinfo
                         SVector3 f0 = default;
                         SVector3 f1 = default;
                         SVector3 f2 = default;
-                        _Tinker.CalcEnergy.eang.eangle1(coord0, coord1, coord2, angle.Ktheta, angle.Theta0, ref f0, ref f1, ref f2, ref enrg_withforc);
+                        Tinker.CalcEnergy.eang.eangle1(coord0, coord1, coord2, angle.Ktheta, angle.Theta0, ref f0, ref f1, ref f2, ref enrg_withforc);
                         HDebug.Assert((f0+f1+f2).MaxAbs() < 0.00000001);
                         forc[i0].UpdateAdd(f0, 1);
                         forc[i1].UpdateAdd(f1, 1);
@@ -137,7 +137,7 @@ namespace HTLib2.Bioinfo
                             if(pwforc[i2][i2] == null) pwforc[i2][i2] = new double[3];      pwforc[i2][i2].UpdateAdd(f2, 1);
                         }
 
-                        enrg += _Tinker.CalcEnergy.eang.eangle(coord0, coord1, coord2, angle.Ktheta, angle.Theta0);
+                        enrg += Tinker.CalcEnergy.eang.eangle(coord0, coord1, coord2, angle.Ktheta, angle.Theta0);
                         HDebug.Assert(Math.Abs(enrg - enrg_withforc) < 0.00000001);
                     }
                 }
@@ -172,7 +172,7 @@ namespace HTLib2.Bioinfo
                         int i0 = angle.atoms[0].ID; var coord0 = coords[i0];
                         int i2 = angle.atoms[2].ID; var coord2 = coords[i2];
                         SMatrix3x3 _dhij = default;
-                        _Tinker.CalcEnergy.eury.eurey2( coord0, coord2, angle.Kub, angle.S0, ref _dhij );
+                        Tinker.CalcEnergy.eury.eurey2( coord0, coord2, angle.Kub, angle.S0, ref _dhij );
                         if(hessforc_validate != null)
                         {
                             MatrixByArr hik0 = hessforc_validate.hess.GetBlock(i0,i2);
@@ -188,7 +188,7 @@ namespace HTLib2.Bioinfo
 
                         SVector3 f0 = default;
                         SVector3 f2 = default;
-                        _Tinker.CalcEnergy.eury.eurey1(coord0, coord2, angle.Kub, angle.S0, ref f0, ref f2, ref enrg_withforc);
+                        Tinker.CalcEnergy.eury.eurey1(coord0, coord2, angle.Kub, angle.S0, ref f0, ref f2, ref enrg_withforc);
                         HDebug.Assert((f0+f2).MaxAbs() < 0.00000001);
                         forc[i0].UpdateAdd(f0, 1);
                         forc[i2].UpdateAdd(f2, 1);
@@ -198,7 +198,7 @@ namespace HTLib2.Bioinfo
                             if(pwforc[i2][i0] == null) pwforc[i2][i0] = new double[3];      pwforc[i2][i0].UpdateAdd(f2, 1);
                         }
 
-                        enrg += _Tinker.CalcEnergy.eury.eurey(coord0, coord2, angle.Kub, angle.S0);
+                        enrg += Tinker.CalcEnergy.eury.eurey(coord0, coord2, angle.Kub, angle.S0);
                         HDebug.Assert(Math.Abs(enrg - enrg_withforc) < 0.00000001);
                     }
                 }
@@ -227,7 +227,7 @@ namespace HTLib2.Bioinfo
                             for(int j=0; j<4; j++)
                                 dhij[i,j] = default;
 
-                        _Tinker.CalcEnergy.etor.etors2
+                        Tinker.CalcEnergy.etor.etors2
                             ( coord0, coord1, coord2, coord3, dihedral.Kchi, dihedral.delta, (int)dihedral.n
                             , ref dhij[0,0], ref dhij[0,1], ref dhij[0,2], ref dhij[0,3]
                             , ref dhij[1,0], ref dhij[1,1], ref dhij[1,2], ref dhij[1,3]
@@ -251,7 +251,7 @@ namespace HTLib2.Bioinfo
                         SVector3 f1 = default;
                         SVector3 f2 = default;
                         SVector3 f3 = default;
-                        _Tinker.CalcEnergy.etor.etors1(coord0, coord1, coord2, coord3, dihedral.Kchi, dihedral.delta, (int)dihedral.n, ref f0, ref f1, ref f2, ref f3, ref enrg_withforc);
+                        Tinker.CalcEnergy.etor.etors1(coord0, coord1, coord2, coord3, dihedral.Kchi, dihedral.delta, (int)dihedral.n, ref f0, ref f1, ref f2, ref f3, ref enrg_withforc);
                         HDebug.Assert((f0+f1+f2+f3).MaxAbs() < 0.00000001);
                         forc[i0].UpdateAdd(f0, 1);
                         forc[i1].UpdateAdd(f1, 1);
@@ -272,7 +272,7 @@ namespace HTLib2.Bioinfo
                             if(pwforc[i3][i3] == null) pwforc[i3][i3] = new double[3];      pwforc[i3][i3].UpdateAdd(f3, 1);
                         }
 
-                        enrg += _Tinker.CalcEnergy.etor.etors(coord0, coord1, coord2, coord3, dihedral.Kchi, dihedral.delta, (int)dihedral.n);
+                        enrg += Tinker.CalcEnergy.etor.etors(coord0, coord1, coord2, coord3, dihedral.Kchi, dihedral.delta, (int)dihedral.n);
                         HDebug.Assert(Math.Abs(enrg - enrg_withforc) < 0.00000001);
                     }
                 }
@@ -310,7 +310,7 @@ namespace HTLib2.Bioinfo
                             for(int j=0; j<4; j++)
                                 dhij[i,j] = default;
 
-                        _Tinker.CalcEnergy.etor.eimprop2_symm
+                        Tinker.CalcEnergy.etor.eimprop2_symm
                             ( symm0, symm1, symm2, symm3
                             , improper.Kpsi, improper.psi0
                             , ref dhij[0,0], ref dhij[0,1], ref dhij[0,2], ref dhij[0,3]
@@ -335,7 +335,7 @@ namespace HTLib2.Bioinfo
                         SVector3 f1 = default;
                         SVector3 f2 = default;
                         SVector3 f3 = default;
-                        _Tinker.CalcEnergy.etor.eimprop1_symm(symm0, symm1, symm2, symm3, improper.Kpsi, improper.psi0, ref f0, ref f1, ref f2, ref f3, ref enrg_withforc);
+                        Tinker.CalcEnergy.etor.eimprop1_symm(symm0, symm1, symm2, symm3, improper.Kpsi, improper.psi0, ref f0, ref f1, ref f2, ref f3, ref enrg_withforc);
                         HDebug.Assert((f0+f1+f2+f3).MaxAbs() < 0.00000001);
                         forc[i0].UpdateAdd(f0, 1);
                         forc[i1].UpdateAdd(f1, 1);
@@ -356,7 +356,7 @@ namespace HTLib2.Bioinfo
                             if(pwforc[i3][i3] == null) pwforc[i3][i3] = new double[3];      pwforc[i3][i3].UpdateAdd(f3, 1);
                         }
 
-                        enrg += _Tinker.CalcEnergy.etor.eimprop_symm(symm0, symm1, symm2, symm3, improper.Kpsi, improper.psi0);
+                        enrg += Tinker.CalcEnergy.etor.eimprop_symm(symm0, symm1, symm2, symm3, improper.Kpsi, improper.psi0);
                         HDebug.Assert(Math.Abs(enrg - enrg_withforc) < 0.00000001);
                     }
                 }
@@ -434,22 +434,22 @@ namespace HTLib2.Bioinfo
                             //HDebug.Assert(j_rmin2_14 == (vdw14s[j] == null ? vdws[j].Rmin2   : vdw14s[j].Rmin2_14));
                             //HDebug.Assert(j_eps_14   == (vdw14s[j] == null ? vdws[j].Epsilon : vdw14s[j].Eps_14  ));
 
-                            _Tinker.CalcEnergy.InterType intertype;
-                                    if(inter12.Contains(j_uatom)) intertype = _Tinker.CalcEnergy.InterType.i12;
-                            else if(inter13.Contains(j_uatom)) intertype = _Tinker.CalcEnergy.InterType.i13;
-                            else if(inter14.Contains(j_uatom)) intertype = _Tinker.CalcEnergy.InterType.i14;
-                            else                              intertype = _Tinker.CalcEnergy.InterType.nbnd;
+                            Tinker.CalcEnergy.InterType intertype;
+                                    if(inter12.Contains(j_uatom)) intertype = Tinker.CalcEnergy.InterType.i12;
+                            else if(inter13.Contains(j_uatom)) intertype = Tinker.CalcEnergy.InterType.i13;
+                            else if(inter14.Contains(j_uatom)) intertype = Tinker.CalcEnergy.InterType.i14;
+                            else                              intertype = Tinker.CalcEnergy.InterType.nbnd;
 
                             SMatrix3x3 _dhij = default;
                             if(lcollect_echarge)
-                                _Tinker.CalcEnergy.echg.echarge2
+                                Tinker.CalcEnergy.echg.echarge2
                                 ( i_coord, j_coord
                                 , i_pch, j_pch
                                 , intertype
                                 , ref _dhij
                                 );
                             if(lcollect_elj)
-                                _Tinker.CalcEnergy.evdw.elj2
+                                Tinker.CalcEnergy.evdw.elj2
                                 ( i_coord, i_rmin2, i_epsilon, i_rmin2_14, i_eps_14
                                 , j_coord, j_rmin2, j_epsilon, j_rmin2_14, j_eps_14
                                 , intertype
@@ -484,13 +484,13 @@ namespace HTLib2.Bioinfo
                             SVector3 f0 = default;
                             SVector3 f1 = default;
                             if(lcollect_echarge)
-                                _Tinker.CalcEnergy.echg.echarge1
+                                Tinker.CalcEnergy.echg.echarge1
                                 ( i_coord, j_coord
                                 , i_pch, j_pch
                                 , intertype, ref f0, ref f1, ref enrg_withforc
                                 );
                             if(lcollect_elj)
-                                _Tinker.CalcEnergy.evdw.elj1
+                                Tinker.CalcEnergy.evdw.elj1
                                 ( i_coord, i_rmin2, i_epsilon, i_rmin2_14, i_eps_14
                                 , j_coord, j_rmin2, j_epsilon, j_rmin2_14, j_eps_14
                                 , intertype, ref f0, ref f1, ref enrg_withforc);
@@ -512,12 +512,12 @@ namespace HTLib2.Bioinfo
                             }
 
                             if(lcollect_echarge)
-                                enrg += _Tinker.CalcEnergy.echg.echarge
+                                enrg += Tinker.CalcEnergy.echg.echarge
                                 ( i_coord, j_coord
                                 , i_pch, j_pch
                                 , intertype);
                             if(lcollect_elj)
-                                enrg += _Tinker.CalcEnergy.evdw.elj
+                                enrg += Tinker.CalcEnergy.evdw.elj
                                 ( i_coord, i_rmin2, i_epsilon, i_rmin2_14, i_eps_14
                                 , j_coord, j_rmin2, j_epsilon, j_rmin2_14, j_eps_14
                                 , intertype);

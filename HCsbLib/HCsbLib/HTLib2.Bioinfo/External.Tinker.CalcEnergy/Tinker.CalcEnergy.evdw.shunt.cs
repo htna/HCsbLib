@@ -5,7 +5,7 @@ using System.Text;
 
 namespace HTLib2.Bioinfo
 {
-    public partial class _Tinker
+    public partial class Tinker
     {
         public partial class CalcEnergy
         {
