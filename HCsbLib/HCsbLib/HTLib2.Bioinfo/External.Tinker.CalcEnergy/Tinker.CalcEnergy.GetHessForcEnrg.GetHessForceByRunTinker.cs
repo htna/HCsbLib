@@ -9,7 +9,7 @@ namespace HTLib2.Bioinfo
 {
     using HessForcInfo = HessForc.HessForcInfo;
 
-    public partial class Tinker
+    public partial class Tinker_6_2_06
     {
         public partial class CalcEnergy
         {

@@ -9,7 +9,7 @@ namespace HTLib2.Bioinfo
 {
     using HessForcInfo = HessForc.HessForcInfo;
 
-    public partial class Tinker
+    public partial class Tinker_6_2_06
     {
         public partial class CalcEnergy
         {
@@ -21,14 +21,14 @@ namespace HTLib2.Bioinfo
                     , Tinker.Prm prm
                     )
                 {
-                    bool checkOnlyBondterm    = Tinker.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyBondterm   ( config_cachebase, prot_solv, prm ); if(checkOnlyBondterm    == false) return false;
-                    bool checkOnlyAngleterm   = Tinker.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyAngleterm  ( config_cachebase, prot_solv, prm ); if(checkOnlyAngleterm   == false) return false;
-                    bool checkOnlyUreyterm    = Tinker.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyUreyterm   ( config_cachebase, prot_solv, prm ); if(checkOnlyUreyterm    == false) return false;
-                    bool checkOnlyTorsionterm = Tinker.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyTorsionterm( config_cachebase, prot_solv, prm ); if(checkOnlyTorsionterm == false) return false;
-                    bool checkOnlyImpropterm  = Tinker.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyImpropterm ( config_cachebase, prot_solv, prm ); if(checkOnlyImpropterm  == false) return false;
-                    bool checkOnlyVdwterm     = Tinker.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyVdwterm    ( config_cachebase, prot_solv, prm ); if(checkOnlyVdwterm     == false) return false;
-                    bool checkOnlyChargeterm  = Tinker.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyChargeterm ( config_cachebase, prot_solv, prm ); if(checkOnlyChargeterm  == false) return false;
-                    bool checkCombined        = Tinker.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_Combined       ( config_cachebase, prot_solv, prm ); if(checkCombined        == false) return false;
+                    bool checkOnlyBondterm    = Tinker_6_2_06.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyBondterm   ( config_cachebase, prot_solv, prm ); if(checkOnlyBondterm    == false) return false;
+                    bool checkOnlyAngleterm   = Tinker_6_2_06.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyAngleterm  ( config_cachebase, prot_solv, prm ); if(checkOnlyAngleterm   == false) return false;
+                    bool checkOnlyUreyterm    = Tinker_6_2_06.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyUreyterm   ( config_cachebase, prot_solv, prm ); if(checkOnlyUreyterm    == false) return false;
+                    bool checkOnlyTorsionterm = Tinker_6_2_06.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyTorsionterm( config_cachebase, prot_solv, prm ); if(checkOnlyTorsionterm == false) return false;
+                    bool checkOnlyImpropterm  = Tinker_6_2_06.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyImpropterm ( config_cachebase, prot_solv, prm ); if(checkOnlyImpropterm  == false) return false;
+                    bool checkOnlyVdwterm     = Tinker_6_2_06.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyVdwterm    ( config_cachebase, prot_solv, prm ); if(checkOnlyVdwterm     == false) return false;
+                    bool checkOnlyChargeterm  = Tinker_6_2_06.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_OnlyChargeterm ( config_cachebase, prot_solv, prm ); if(checkOnlyChargeterm  == false) return false;
+                    bool checkCombined        = Tinker_6_2_06.CalcEnergy.CGetHessForcEnrg.TestHessForcEnrg_Combined       ( config_cachebase, prot_solv, prm ); if(checkCombined        == false) return false;
                     return true;
                 }
 
@@ -360,7 +360,7 @@ namespace HTLib2.Bioinfo
                         for(int i=0; i<atoms.Length; i++)
                             pwforc[i] = new Vector[atoms.Length];
 
-                        Tinker.CalcEnergy.InitCharmm(null, null, "DIGITS 16", "HESS-CUTOFF 0.000001");
+                        Tinker_6_2_06.CalcEnergy.InitCharmm(null, null, "DIGITS 16", "HESS-CUTOFF 0.000001");
                         bool luse_charge = use_charge;
                         use_charge = true;
                         UpdateTinkerHessForcEnrg_NonBonded
@@ -426,7 +426,7 @@ namespace HTLib2.Bioinfo
                         for(int i=0; i<atoms.Length; i++)
                             pwforc[i] = new Vector[atoms.Length];
 
-                        Tinker.CalcEnergy.InitCharmm(null, null, "DIGITS 16", "HESS-CUTOFF 0.000001");
+                        Tinker_6_2_06.CalcEnergy.InitCharmm(null, null, "DIGITS 16", "HESS-CUTOFF 0.000001");
                         bool luse_vdw = use_vdw;
                         use_vdw = true;
                         UpdateTinkerHessForcEnrg_NonBonded
@@ -491,7 +491,7 @@ namespace HTLib2.Bioinfo
                     enrg = 0;
 
                     double enrg_withforc  = 0;
-                    Tinker.CalcEnergy.InitCharmm(cutoff, taper, keys);
+                    Tinker_6_2_06.CalcEnergy.InitCharmm(cutoff, taper, keys);
                     UpdateTinkerHessForcEnrg_Bonds           ( univ, coords, ref hess, ref forc, ref enrg_withforc, ref enrg, pwforc:pwforc                                         );
                     UpdateTinkerHessForcEnrg_Angles          ( univ, coords, ref hess, ref forc, ref enrg_withforc, ref enrg, pwforc:pwforc                                         );
                     UpdateTinkerHessForcEnrg_UreyBradley     ( univ, coords, ref hess, ref forc, ref enrg_withforc, ref enrg, pwforc:pwforc                                         );
