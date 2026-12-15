@@ -13,6 +13,7 @@ namespace HTLib2
         [System.Diagnostics.DebuggerHiddenAttribute()]
         public static void Assert(params bool[] conditions)
         {
+            System.Diagnostics.Debug.Assert(conditions.Length >= 1);
             AssertAnd(conditions);
             //          System.Diagnostics.Debug.Assert(condition);
         }
