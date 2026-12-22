@@ -17,15 +17,14 @@ c     interaction energy for a single atom at a time
 c
 c
       subroutine eurey2 (i)
+      use atoms
+      use bound
+      use couple
+      use group
+      use hessn
+      use urey
+      use urypot
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'couple.i'
-      include 'group.i'
-      include 'hessn.i'
-      include 'urey.i'
-      include 'urypot.i'
       integer i,j,ia,ic,iurey
       real*8 ideal,force,fgrp
       real*8 xac,yac,zac
@@ -37,7 +36,7 @@ c
       logical proceed
 c
 c
-c     compute the Hessian elements of the Urey-Bradley energy
+c     calculate the Urey-Bradley interaction Hessian elements
 c
       do iurey = 1, nurey
          ia = iury(1,iurey)
@@ -95,7 +94,7 @@ c
             d2e(3,2) = d2e(2,3)
             d2e(3,3) = termz*zac + de
 c
-c     increment diagonal and non-diagonal Hessian elements
+c     increment diagonal and off-diagonal Hessian elements
 c
             do j = 1, 3
                hessx(j,ia) = hessx(j,ia) + d2e(1,j)

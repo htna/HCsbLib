@@ -16,15 +16,14 @@ c     "eurey" calculates the Urey-Bradley 1-3 interaction energy
 c
 c
       subroutine eurey
+      use atoms
+      use bound
+      use energi
+      use group
+      use urey
+      use urypot
+      use usage
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'energi.i'
-      include 'group.i'
-      include 'urey.i'
-      include 'urypot.i'
-      include 'usage.i'
       integer i,ia,ic
       real*8 e,ideal,force
       real*8 dt,dt2,fgrp
@@ -35,6 +34,14 @@ c
 c     zero out the Urey-Bradley interaction energy
 c
       eub = 0.0d0
+      if (nurey .eq. 0)  return
+c
+c     OpenMP directives for the major loop structure
+c
+!$OMP PARALLEL default(private) shared(nurey,iury,ul,uk,
+!$OMP& use,x,y,z,cury,qury,ureyunit,use_group,use_polymer)
+!$OMP& shared(eub)
+!$OMP DO reduction(+:eub)
 c
 c     calculate the Urey-Bradley 1-3 energy term
 c
@@ -74,5 +81,10 @@ c
             eub = eub + e
          end if
       end do
+c
+c     OpenMP directives for the major loop structure
+c
+!$OMP END DO
+!$OMP END PARALLEL
       return
       end

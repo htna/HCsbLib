@@ -16,15 +16,14 @@ c     "ebond" calculates the bond stretching energy
 c
 c
       subroutine ebond
+      use atoms
+      use bndpot
+      use bndstr
+      use bound
+      use energi
+      use group
+      use usage
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'bndpot.i'
-      include 'bond.i'
-      include 'bound.i'
-      include 'energi.i'
-      include 'group.i'
-      include 'usage.i'
       integer i,ia,ib
       real*8 e,ideal,force
       real*8 expterm,bde
@@ -36,6 +35,14 @@ c
 c     zero out the bond stretching energy
 c
       eb = 0.0d0
+      if (nbond .eq. 0)  return
+c
+c     OpenMP directives for the major loop structure
+c
+!$OMP PARALLEL default(private) shared(nbond,ibnd,bl,bk,use,
+!$OMP& x,y,z,cbnd,qbnd,bndtyp,bndunit,use_group,use_polymer)
+!$OMP& shared(eb)
+!$OMP DO reduction(+:eb)
 c
 c     calculate the bond stretching energy term
 c
@@ -68,8 +75,8 @@ c
                dt2 = dt * dt
                e = bndunit * force * dt2 * (1.0d0+cbnd*dt+qbnd*dt2)
 c
-c     Morse potential uses energy = BDE * (1 - e**(-alpha*dt))**2)
-c     with the approximations alpha = sqrt(ForceConst/BDE) = -2
+c     Morse potential uses energy = BDE * (1 - e**(-alpha*dt))**2
+c     with the approximations alpha = sqrt(ForceConst/BDE) = 2
 c     and BDE = Bond Dissociation Energy = ForceConst/alpha**2
 c
             else if (bndtyp .eq. 'MORSE') then
@@ -87,5 +94,10 @@ c
             eb = eb + e
          end if
       end do
+c
+c     OpenMP directives for the major loop structure
+c
+!$OMP END DO
+!$OMP END PARALLEL
       return
       end

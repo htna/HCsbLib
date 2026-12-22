@@ -17,14 +17,14 @@ c     and its first derivatives with respect to Cartesian coordinates
 c
 c
       subroutine elj1
+      use energi
+      use limits
+      use vdwpot
+      use virial
+      use warp
       implicit none
       real*8 elrc,vlrc
-      include 'sizes.i'
-      include 'cutoff.i'
-      include 'energi.i'
-      include 'vdwpot.i'
-      include 'virial.i'
-      include 'warp.i'
+      character*6 mode
 c
 c
 c     choose the method for summing over pairwise interactions
@@ -41,10 +41,11 @@ c
          call elj1a
       end if
 c
-c     apply long range van der Waals correction if desired
+c     apply the long range van der Waals correction if used
 c
       if (use_vcorr) then
-         call evcorr1 (elrc,vlrc)
+         mode = 'VDW'
+         call evcorr1 (mode,elrc,vlrc)
          ev = ev + elrc
          vir(1,1) = vir(1,1) + vlrc
          vir(2,2) = vir(2,2) + vlrc
@@ -66,28 +67,28 @@ c     and its first derivatives using a pairwise double loop
 c
 c
       subroutine elj1a
+      use atomid
+      use atoms
+      use bound
+      use cell
+      use couple
+      use deriv
+      use energi
+      use group
+      use mutant
+      use shunt
+      use usage
+      use vdw
+      use vdwpot
+      use virial
       implicit none
-      include 'sizes.i'
-      include 'atmtyp.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'cell.i'
-      include 'couple.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'group.i'
-      include 'inter.i'
-      include 'molcul.i'
-      include 'shunt.i'
-      include 'usage.i'
-      include 'vdw.i'
-      include 'vdwpot.i'
-      include 'virial.i'
       integer i,j,k
-      integer ii,iv,it
-      integer kk,kv,kt
+      integer ii,it,iv
+      integer kk,kt,kv
       integer, allocatable :: iv14(:)
-      real*8 e,de,p6,p12,eps
+      real*8 e,de,p6,p12
+      real*8 eps,sc
+      real*8 term,dterm
       real*8 rv,rdn,fgrp
       real*8 xi,yi,zi
       real*8 xr,yr,zr
@@ -99,11 +100,9 @@ c
       real*8 taper,dtaper
       real*8 vxx,vyy,vzz
       real*8 vyx,vzx,vzy
-      real*8, allocatable :: xred(:)
-      real*8, allocatable :: yred(:)
-      real*8, allocatable :: zred(:)
       real*8, allocatable :: vscale(:)
       logical proceed,usei
+      logical muti,mutk,mutik
       character*6 mode
 c
 c
@@ -115,20 +114,18 @@ c
          dev(2,i) = 0.0d0
          dev(3,i) = 0.0d0
       end do
+      if (nvdw .eq. 0)  return
 c
 c     perform dynamic allocation of some local arrays
 c
       allocate (iv14(n))
-      allocate (xred(n))
-      allocate (yred(n))
-      allocate (zred(n))
       allocate (vscale(n))
 c
 c     set arrays needed to scale connected atom interactions
 c
       do i = 1, n
-         vscale(i) = 1.0d0
          iv14(i) = 0
+         vscale(i) = 1.0d0
       end do
 c
 c     set the coefficients for the switching function
@@ -151,16 +148,17 @@ c     find van der Waals energy and derivatives via double loop
 c
       do ii = 1, nvdw-1
          i = ivdw(ii)
+         it = jvdw(i)
          iv = ired(i)
          redi = kred(i)
          rediv = 1.0d0 - redi
-         it = jvdw(i)
          xi = xred(i)
          yi = yred(i)
          zi = zred(i)
          usei = (use(i) .or. use(iv))
+         muti = mut(i)
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = v2scale
@@ -180,7 +178,9 @@ c     decide whether to compute the current interaction
 c
          do kk = ii+1, nvdw
             k = ivdw(kk)
+            kt = jvdw(k)
             kv = ired(k)
+            mutk = mut(k)
             proceed = .true.
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
             if (proceed)  proceed = (usei .or. use(k) .or. use(kv))
@@ -188,7 +188,6 @@ c
 c     compute the energy contribution for this interaction
 c
             if (proceed) then
-               kt = jvdw(k)
                xr = xi - xred(k)
                yr = yi - yred(k)
                zr = zi - zred(k)
@@ -206,10 +205,33 @@ c
                   end if
                   eps = eps * vscale(k)
                   rik = sqrt(rik2)
-                  p6 = rv**6 / rik2**3
-                  p12 = p6 * p6
-                  e = eps * (p12-2.0d0*p6)
-                  de = eps * (p12-p6) * (-12.0d0/rik)
+c
+c     set use of lambda scaling for decoupling or annihilation
+c
+                  mutik = .false.
+                  if (muti .or. mutk) then
+                     if (vcouple .eq. 1) then
+                        mutik = .true.
+                     else if (.not.muti .or. .not.mutk) then
+                        mutik = .true.
+                     end if
+                  end if
+c
+c     get interaction energy, via soft core lambda scaling as needed
+c
+                  if (mutik) then
+                     p6 = 2.0d0 * rik2**3 / rv**6
+                     sc = p6 + 0.5d0*(1.0d0-vlambda)
+                     term = 4.0d0 * vlambda * eps / (sc*sc)
+                     e = term * (1.0d0-sc)
+                     dterm = -6.0d0 * p6 * term / rik
+                     de = dterm * (1.0d0+2.0d0*(1.0d0-sc)/sc)
+                  else
+                     p6 = rv**6 / rik2**3
+                     p12 = p6 * p6
+                     e = eps * (p12 - 2.0d0*p6)
+                     de = eps * (p12-p6) * (-12.0d0/rik)
+                  end if
 c
 c     use energy switching if near the cutoff distance
 c
@@ -286,17 +308,11 @@ c
                   vir(1,3) = vir(1,3) + vzx
                   vir(2,3) = vir(2,3) + vzy
                   vir(3,3) = vir(3,3) + vzz
-c
-c     increment the total intermolecular energy
-c
-                  if (molcule(i) .ne. molcule(k)) then
-                     einter = einter + e
-                  end if
                end if
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = 1.0d0
@@ -321,16 +337,16 @@ c     calculate interaction energy with other unit cells
 c
       do ii = 1, nvdw
          i = ivdw(ii)
+         it = jvdw(i)
          iv = ired(i)
          redi = kred(i)
          rediv = 1.0d0 - redi
-         it = jvdw(i)
          xi = xred(i)
          yi = yred(i)
          zi = zred(i)
          usei = (use(i) .or. use(iv))
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = v2scale
@@ -350,6 +366,7 @@ c     decide whether to compute the current interaction
 c
          do kk = ii, nvdw
             k = ivdw(kk)
+            kt = jvdw(k)
             kv = ired(k)
             proceed = .true.
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
@@ -358,8 +375,7 @@ c
 c     compute the energy contribution for this interaction
 c
             if (proceed) then
-               kt = jvdw(k)
-               do j = 1, ncell
+               do j = 2, ncell
                   xr = xi - xred(k)
                   yr = yi - yred(k)
                   zr = zi - zred(k)
@@ -381,10 +397,33 @@ c
                         end if
                      end if
                      rik = sqrt(rik2)
-                     p6 = rv**6 / rik2**3
-                     p12 = p6 * p6
-                     e = eps * (p12-2.0d0*p6)
-                     de = eps * (p12-p6) * (-12.0d0/rik)
+c
+c     set use of lambda scaling for decoupling or annihilation
+c
+                     mutik = .false.
+                     if (muti .or. mutk) then
+                        if (vcouple .eq. 1) then
+                           mutik = .true.
+                        else if (.not.muti .or. .not.mutk) then
+                           mutik = .true.
+                        end if
+                     end if
+c
+c     get interaction energy, via soft core lambda scaling as needed
+c
+                     if (mutik) then
+                        p6 = 2.0d0 * rik2**3 / rv**6
+                        sc = p6 + 0.5d0*(1.0d0-vlambda)
+                         term = 4.0d0 * vlambda * eps / (sc*sc)
+                        e = term * (1.0d0-sc)
+                        dterm = -6.0d0 * p6 * term / rik
+                        de = dterm * (1.0d0+2.0d0*(1.0d0-sc)/sc)
+                     else
+                        p6 = rv**6 / rik2**3
+                        p12 = p6 * p6
+                        e = eps * (p12 - 2.0d0*p6)
+                        de = eps * (p12-p6) * (-12.0d0/rik)
+                     end if
 c
 c     use energy switching if near the cutoff distance
 c
@@ -464,16 +503,12 @@ c
                      vir(1,3) = vir(1,3) + vzx
                      vir(2,3) = vir(2,3) + vzy
                      vir(3,3) = vir(3,3) + vzz
-c
-c     increment the total intermolecular energy
-c
-                     einter = einter + e
                   end if
                end do
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = 1.0d0
@@ -492,9 +527,6 @@ c
 c     perform deallocation of some local arrays
 c
       deallocate (iv14)
-      deallocate (xred)
-      deallocate (yred)
-      deallocate (zred)
       deallocate (vscale)
       return
       end
@@ -512,32 +544,32 @@ c     and its first derivatives using the method of lights
 c
 c
       subroutine elj1b
+      use atomid
+      use atoms
+      use bound
+      use boxes
+      use cell
+      use couple
+      use deriv
+      use energi
+      use group
+      use light
+      use mutant
+      use shunt
+      use usage
+      use vdw
+      use vdwpot
+      use virial
       implicit none
-      include 'sizes.i'
-      include 'atmtyp.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'boxes.i'
-      include 'cell.i'
-      include 'couple.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'group.i'
-      include 'inter.i'
-      include 'light.i'
-      include 'molcul.i'
-      include 'shunt.i'
-      include 'usage.i'
-      include 'vdw.i'
-      include 'vdwpot.i'
-      include 'virial.i'
       integer i,j,k
-      integer ii,iv,it
-      integer kk,kv,kt
+      integer ii,it,iv
+      integer kk,kt,kv
       integer kgy,kgz
       integer start,stop
       integer, allocatable :: iv14(:)
-      real*8 e,de,p6,p12,eps
+      real*8 e,de,p6,p12
+      real*8 eps,sc
+      real*8 term,dterm
       real*8 rv,rdn,fgrp
       real*8 xi,yi,zi
       real*8 xr,yr,zr
@@ -549,15 +581,13 @@ c
       real*8 taper,dtaper
       real*8 vxx,vyy,vzz
       real*8 vyx,vzx,vzy
-      real*8, allocatable :: xred(:)
-      real*8, allocatable :: yred(:)
-      real*8, allocatable :: zred(:)
       real*8, allocatable :: vscale(:)
       real*8, allocatable :: xsort(:)
       real*8, allocatable :: ysort(:)
       real*8, allocatable :: zsort(:)
-      logical proceed,usei
-      logical prime,repeat
+      logical proceed,usei,prime
+      logical unique,repeat
+      logical muti,mutk,mutik
       character*6 mode
 c
 c
@@ -569,13 +599,11 @@ c
          dev(2,i) = 0.0d0
          dev(3,i) = 0.0d0
       end do
+      if (nvdw .eq. 0)  return
 c
 c     perform dynamic allocation of some local arrays
 c
       allocate (iv14(n))
-      allocate (xred(n))
-      allocate (yred(n))
-      allocate (zred(n))
       allocate (vscale(n))
       allocate (xsort(8*n))
       allocate (ysort(8*n))
@@ -584,8 +612,8 @@ c
 c     set arrays needed to scale connected atom interactions
 c
       do i = 1, n
-         vscale(i) = 1.0d0
          iv14(i) = 0
+         vscale(i) = 1.0d0
       end do
 c
 c     set the coefficients for the switching function
@@ -614,22 +642,24 @@ c
 c
 c     use the method of lights to generate neighbors
 c
-      call lights (off,nvdw,xsort,ysort,zsort)
+      unique = .true.
+      call lights (off,nvdw,xsort,ysort,zsort,unique)
 c
 c     loop over all atoms computing the interactions
 c
       do ii = 1, nvdw
          i = ivdw(ii)
+         it = jvdw(i)
          iv = ired(i)
          redi = kred(i)
          rediv = 1.0d0 - redi
-         it = jvdw(i)
          xi = xsort(rgx(ii))
          yi = ysort(rgy(ii))
          zi = zsort(rgz(ii))
          usei = (use(i) .or. use(iv))
+         muti = mut(i)
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = v2scale
@@ -672,7 +702,9 @@ c
                if (kgz.lt.kbz(ii) .and. kgz.gt.kez(ii))  goto 20
             end if
             k = ivdw(kk-((kk-1)/nvdw)*nvdw)
+            kt = jvdw(k)
             kv = ired(k)
+            mutk = mut(k)
             prime = (kk .le. nvdw)
 c
 c     decide whether to compute the current interaction
@@ -684,7 +716,6 @@ c
 c     compute the energy contribution for this interaction
 c
             if (proceed) then
-               kt = jvdw(k)
                xr = xi - xsort(j)
                yr = yi - ysort(kgy)
                zr = zi - zsort(kgz)
@@ -716,10 +747,33 @@ c
                      eps = eps * vscale(k)
                   end if
                   rik = sqrt(rik2)
-                  p6 = rv**6 / rik2**3
-                  p12 = p6 * p6
-                  e = eps * (p12-2.0d0*p6)
-                  de = eps * (p12-p6) * (-12.0d0/rik)
+c
+c     set use of lambda scaling for decoupling or annihilation
+c
+                  mutik = .false.
+                  if (muti .or. mutk) then
+                     if (vcouple .eq. 1) then
+                        mutik = .true.
+                     else if (.not.muti .or. .not.mutk) then
+                        mutik = .true.
+                     end if
+                  end if
+c
+c     get interaction energy, via soft core lambda scaling as needed
+c
+                  if (mutik) then
+                     p6 = 2.0d0 * rik2**3 / rv**6
+                     sc = p6 + 0.5d0*(1.0d0-vlambda)
+                     term = 4.0d0 * vlambda * eps / (sc*sc)
+                     e = term * (1.0d0-sc)
+                     dterm = -6.0d0 * p6 * term / rik
+                     de = dterm * (1.0d0+2.0d0*(1.0d0-sc)/sc)
+                  else
+                     p6 = rv**6 / rik2**3
+                     p12 = p6 * p6
+                     e = eps * (p12 - 2.0d0*p6)
+                     de = eps * (p12-p6) * (-12.0d0/rik)
+                  end if
 c
 c     use energy switching if near the cutoff distance
 c
@@ -796,12 +850,6 @@ c
                   vir(1,3) = vir(1,3) + vzx
                   vir(2,3) = vir(2,3) + vzy
                   vir(3,3) = vir(3,3) + vzz
-c
-c     increment the total intermolecular energy
-c
-                  if (.not.prime .or. molcule(i).ne.molcule(k)) then
-                     einter = einter + e
-                  end if
                end if
             end if
    20       continue
@@ -813,7 +861,7 @@ c
             goto 10
          end if
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = 1.0d0
@@ -832,9 +880,6 @@ c
 c     perform deallocation of some local arrays
 c
       deallocate (iv14)
-      deallocate (xred)
-      deallocate (yred)
-      deallocate (zred)
       deallocate (vscale)
       deallocate (xsort)
       deallocate (ysort)
@@ -855,28 +900,28 @@ c     and its first derivatives using a pairwise neighbor list
 c
 c
       subroutine elj1c
+      use atomid
+      use atoms
+      use bound
+      use couple
+      use deriv
+      use energi
+      use group
+      use mutant
+      use neigh
+      use shunt
+      use usage
+      use vdw
+      use vdwpot
+      use virial
       implicit none
-      include 'sizes.i'
-      include 'atmtyp.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'couple.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'group.i'
-      include 'inter.i'
-      include 'molcul.i'
-      include 'neigh.i'
-      include 'shunt.i'
-      include 'usage.i'
-      include 'vdw.i'
-      include 'vdwpot.i'
-      include 'virial.i'
       integer i,j,k
-      integer ii,iv,it
-      integer kk,kv,kt
+      integer ii,it,iv
+      integer kk,kt,kv
       integer, allocatable :: iv14(:)
-      real*8 e,de,p6,p12,eps
+      real*8 e,de,p6,p12
+      real*8 eps,sc
+      real*8 term,dterm
       real*8 rv,rdn,fgrp
       real*8 xi,yi,zi
       real*8 xr,yr,zr
@@ -888,14 +933,9 @@ c
       real*8 taper,dtaper
       real*8 vxx,vyy,vzz
       real*8 vyx,vzx,vzy
-      real*8 evt,eintert
-      real*8 virt(3,3)
-      real*8, allocatable :: xred(:)
-      real*8, allocatable :: yred(:)
-      real*8, allocatable :: zred(:)
       real*8, allocatable :: vscale(:)
-      real*8, allocatable :: devt(:,:)
       logical proceed,usei
+      logical muti,mutk,mutik
       character*6 mode
 c
 c
@@ -907,21 +947,18 @@ c
          dev(2,i) = 0.0d0
          dev(3,i) = 0.0d0
       end do
+      if (nvdw .eq. 0)  return
 c
 c     perform dynamic allocation of some local arrays
 c
       allocate (iv14(n))
-      allocate (xred(n))
-      allocate (yred(n))
-      allocate (zred(n))
       allocate (vscale(n))
-      allocate (devt(3,n))
 c
 c     set arrays needed to scale connected atom interactions
 c
       do i = 1, n
-         vscale(i) = 1.0d0
          iv14(i) = 0
+         vscale(i) = 1.0d0
       end do
 c
 c     set the coefficients for the switching function
@@ -940,45 +977,31 @@ c
          zred(i) = rdn*(z(i)-z(iv)) + z(iv)
       end do
 c
-c     transfer global to local copies for OpenMP calculation
+c     OpenMP directives for the major loop structure
 c
-      evt = ev
-      eintert = einter
-      do i = 1, n
-         devt(1,i) = dev(1,i)
-         devt(2,i) = dev(2,i)
-         devt(3,i) = dev(3,i)
-      end do
-      do i = 1, 3
-         virt(1,i) = vir(1,i)
-         virt(2,i) = vir(2,i)
-         virt(3,i) = vir(3,i)
-      end do 
-c
-c     set OpenMP directives for the major loop structure
-c
-!$OMP PARALLEL default(private) shared(nvdw,ivdw,ired,kred,
-!$OMP& jvdw,xred,yred,zred,use,nvlst,vlst,n12,n13,n14,n15,
-!$OMP& i12,i13,i14,i15,v2scale,v3scale,v4scale,v5scale,
-!$OMP& use_group,off2,radmin,epsilon,radmin4,epsilon4,
-!$OMP& cut2,c0,c1,c2,c3,c4,c5,molcule) firstprivate(vscale,iv14)
-!$OMP& shared(evt,devt,virt,eintert)
-!$OMP DO reduction(+:evt,devt,virt,eintert) schedule(dynamic)
+!$OMP PARALLEL default(private) shared(nvdw,ivdw,jvdw,ired,kred,
+!$OMP& xred,yred,zred,use,nvlst,vlst,n12,n13,n14,n15,i12,i13,i14,
+!$OMP& i15,v2scale,v3scale,v4scale,v5scale,use_group,off2,radmin,
+!$OMP& epsilon,radmin4,epsilon4,vcouple,vlambda,mut,cut2,c0,c1,
+!$OMP& c2,c3,c4,c5) firstprivate(vscale,iv14)
+!$OMP& shared(ev,dev,vir)
+!$OMP DO reduction(+:ev,dev,vir)
 c
 c     find van der Waals energy and derivatives via neighbor list
 c
       do ii = 1, nvdw
          i = ivdw(ii)
+         it = jvdw(i)
          iv = ired(i)
          redi = kred(i)
          rediv = 1.0d0 - redi
-         it = jvdw(i)
          xi = xred(i)
          yi = yred(i)
          zi = zred(i)
          usei = (use(i) .or. use(iv))
+         muti = mut(i)
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = v2scale
@@ -996,9 +1019,11 @@ c
 c
 c     decide whether to compute the current interaction
 c
-         do kk = 1, nvlst(ii)
-            k = ivdw(vlst(kk,ii))
+         do kk = 1, nvlst(i)
+            k = vlst(kk,i)
+            kt = jvdw(k)
             kv = ired(k)
+            mutk = mut(k)
             proceed = .true.
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
             if (proceed)  proceed = (usei .or. use(k) .or. use(kv))
@@ -1006,7 +1031,6 @@ c
 c     compute the energy contribution for this interaction
 c
             if (proceed) then
-               kt = jvdw(k)
                xr = xi - xred(k)
                yr = yi - yred(k)
                zr = zi - zred(k)
@@ -1024,10 +1048,33 @@ c
                   end if
                   eps = eps * vscale(k)
                   rik = sqrt(rik2)
-                  p6 = rv**6 / rik2**3
-                  p12 = p6 * p6
-                  e = eps * (p12-2.0d0*p6)
-                  de = eps * (p12-p6) * (-12.0d0/rik)
+c
+c     set use of lambda scaling for decoupling or annihilation
+c
+                  mutik = .false.
+                  if (muti .or. mutk) then
+                     if (vcouple .eq. 1) then
+                        mutik = .true.
+                     else if (.not.muti .or. .not.mutk) then
+                        mutik = .true.
+                     end if
+                  end if
+c
+c     get interaction energy, via soft core lambda scaling as needed
+c
+                  if (mutik) then
+                     p6 = 2.0d0 * rik2**3 / rv**6
+                     sc = p6 + 0.5d0*(1.0d0-vlambda)
+                     term = 4.0d0 * vlambda * eps / (sc*sc)
+                     e = term * (1.0d0-sc)
+                     dterm = -6.0d0 * p6 * term / rik
+                     de = dterm * (1.0d0+2.0d0*(1.0d0-sc)/sc)
+                  else
+                     p6 = rv**6 / rik2**3
+                     p12 = p6 * p6
+                     e = eps * (p12 - 2.0d0*p6)
+                     de = eps * (p12-p6) * (-12.0d0/rik)
+                  end if
 c
 c     use energy switching if near the cutoff distance
 c
@@ -1059,32 +1106,32 @@ c
 c
 c     increment the total van der Waals energy and derivatives
 c
-                  evt = evt + e
+                  ev = ev + e
                   if (i .eq. iv) then
-                     devt(1,i) = devt(1,i) + dedx
-                     devt(2,i) = devt(2,i) + dedy
-                     devt(3,i) = devt(3,i) + dedz
+                     dev(1,i) = dev(1,i) + dedx
+                     dev(2,i) = dev(2,i) + dedy
+                     dev(3,i) = dev(3,i) + dedz
                   else
-                     devt(1,i) = devt(1,i) + dedx*redi
-                     devt(2,i) = devt(2,i) + dedy*redi
-                     devt(3,i) = devt(3,i) + dedz*redi
-                     devt(1,iv) = devt(1,iv) + dedx*rediv
-                     devt(2,iv) = devt(2,iv) + dedy*rediv
-                     devt(3,iv) = devt(3,iv) + dedz*rediv
+                     dev(1,i) = dev(1,i) + dedx*redi
+                     dev(2,i) = dev(2,i) + dedy*redi
+                     dev(3,i) = dev(3,i) + dedz*redi
+                     dev(1,iv) = dev(1,iv) + dedx*rediv
+                     dev(2,iv) = dev(2,iv) + dedy*rediv
+                     dev(3,iv) = dev(3,iv) + dedz*rediv
                   end if
                   if (k .eq. kv) then
-                     devt(1,k) = devt(1,k) - dedx
-                     devt(2,k) = devt(2,k) - dedy
-                     devt(3,k) = devt(3,k) - dedz
+                     dev(1,k) = dev(1,k) - dedx
+                     dev(2,k) = dev(2,k) - dedy
+                     dev(3,k) = dev(3,k) - dedz
                   else
                      redk = kred(k)
                      redkv = 1.0d0 - redk
-                     devt(1,k) = devt(1,k) - dedx*redk
-                     devt(2,k) = devt(2,k) - dedy*redk
-                     devt(3,k) = devt(3,k) - dedz*redk
-                     devt(1,kv) = devt(1,kv) - dedx*redkv
-                     devt(2,kv) = devt(2,kv) - dedy*redkv
-                     devt(3,kv) = devt(3,kv) - dedz*redkv
+                     dev(1,k) = dev(1,k) - dedx*redk
+                     dev(2,k) = dev(2,k) - dedy*redk
+                     dev(3,k) = dev(3,k) - dedz*redk
+                     dev(1,kv) = dev(1,kv) - dedx*redkv
+                     dev(2,kv) = dev(2,kv) - dedy*redkv
+                     dev(3,kv) = dev(3,kv) - dedz*redkv
                   end if
 c
 c     increment the internal virial tensor components
@@ -1095,26 +1142,20 @@ c
                   vyy = yr * dedy
                   vzy = zr * dedy
                   vzz = zr * dedz
-                  virt(1,1) = virt(1,1) + vxx
-                  virt(2,1) = virt(2,1) + vyx
-                  virt(3,1) = virt(3,1) + vzx
-                  virt(1,2) = virt(1,2) + vyx
-                  virt(2,2) = virt(2,2) + vyy
-                  virt(3,2) = virt(3,2) + vzy
-                  virt(1,3) = virt(1,3) + vzx
-                  virt(2,3) = virt(2,3) + vzy
-                  virt(3,3) = virt(3,3) + vzz
-c
-c     increment the total intermolecular energy
-c
-                  if (molcule(i) .ne. molcule(k)) then
-                     eintert = eintert + e
-                  end if
+                  vir(1,1) = vir(1,1) + vxx
+                  vir(2,1) = vir(2,1) + vyx
+                  vir(3,1) = vir(3,1) + vzx
+                  vir(1,2) = vir(1,2) + vyx
+                  vir(2,2) = vir(2,2) + vyy
+                  vir(3,2) = vir(3,2) + vzy
+                  vir(1,3) = vir(1,3) + vzx
+                  vir(2,3) = vir(2,3) + vzy
+                  vir(3,3) = vir(3,3) + vzz
                end if
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = 1.0d0
@@ -1130,34 +1171,15 @@ c
          end do
       end do
 c
-c     end OpenMP directives for the major loop structure
+c     OpenMP directives for the major loop structure
 c
 !$OMP END DO
 !$OMP END PARALLEL
 c
-c     transfer local to global copies for OpenMP calculation
-c
-      ev = evt
-      einter = eintert
-      do i = 1, n
-         dev(1,i) = devt(1,i)
-         dev(2,i) = devt(2,i)
-         dev(3,i) = devt(3,i)
-      end do
-      do i = 1, 3
-         vir(1,i) = virt(1,i)
-         vir(2,i) = virt(2,i)
-         vir(3,i) = virt(3,i)
-      end do
-c
 c     perform deallocation of some local arrays
 c
       deallocate (iv14)
-      deallocate (xred)
-      deallocate (yred)
-      deallocate (zred)
       deallocate (vscale)
-      deallocate (devt)
       return
       end
 c
@@ -1175,9 +1197,9 @@ c      potential energy smoothing
 c
 c
       subroutine elj1d
+      use math
+      use vdwpot
       implicit none
-      include 'math.i'
-      include 'vdwpot.i'
 c
 c
 c     set coefficients for a two-Gaussian fit to Lennard-Jones
@@ -1207,22 +1229,20 @@ c     first derivatives for use with stophat potential energy smoothing
 c
 c
       subroutine elj1e
+      use atomid
+      use atoms
+      use couple
+      use deriv
+      use energi
+      use group
+      use usage
+      use vdw
+      use vdwpot
+      use warp
       implicit none
-      include 'sizes.i'
-      include 'atmtyp.i'
-      include 'atoms.i'
-      include 'couple.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'group.i'
-      include 'inter.i'
-      include 'molcul.i'
-      include 'usage.i'
-      include 'vdw.i'
-      include 'vdwpot.i'
-      include 'warp.i'
-      integer i,j,k,ii,kk
-      integer iv,kv,it,kt
+      integer i,j,k
+      integer ii,it,iv
+      integer kk,kt,kv
       integer, allocatable :: iv14(:)
       real*8 e,de,rdn
       real*8 p6,denom
@@ -1240,9 +1260,6 @@ c
       real*8 width3,width4
       real*8 width5,width6
       real*8 width7
-      real*8, allocatable :: xred(:)
-      real*8, allocatable :: yred(:)
-      real*8, allocatable :: zred(:)
       real*8, allocatable :: vscale(:)
       logical proceed,usei
 c
@@ -1255,13 +1272,11 @@ c
          dev(2,i) = 0.0d0
          dev(3,i) = 0.0d0
       end do
+      if (nvdw .eq. 0)  return
 c
 c     perform dynamic allocation of some local arrays
 c
       allocate (iv14(n))
-      allocate (xred(n))
-      allocate (yred(n))
-      allocate (zred(n))
       allocate (vscale(n))
 c
 c     set arrays needed to scale connected atom interactions
@@ -1296,16 +1311,16 @@ c     find van der Waals energy and derivatives via double loop
 c
       do ii = 1, nvdw-1
          i = ivdw(ii)
+         it = jvdw(i)
          iv = ired(i)
          redi = kred(i)
          rediv = 1.0d0 - redi
-         it = jvdw(i)
          xi = xred(i)
          yi = yred(i)
          zi = zred(i)
          usei = (use(i) .or. use(iv))
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = v2scale
@@ -1325,6 +1340,7 @@ c     decide whether to compute the current interaction
 c
          do kk = ii+1, nvdw
             k = ivdw(kk)
+            kt = jvdw(k)
             kv = ired(k)
             proceed = .true.
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
@@ -1333,7 +1349,6 @@ c
 c     compute the energy contribution for this interaction
 c
             if (proceed) then
-               kt = jvdw(k)
                xr = xi - xred(k)
                yr = yi - yred(k)
                zr = zi - zred(k)
@@ -1421,16 +1436,10 @@ c
                   dev(2,kv) = dev(2,kv) - dedy*redkv
                   dev(3,kv) = dev(3,kv) - dedz*redkv
                end if
-c
-c     increment the total intermolecular energy
-c
-               if (molcule(i) .ne. molcule(k)) then
-                  einter = einter + e
-               end if
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = 1.0d0
@@ -1449,9 +1458,6 @@ c
 c     perform deallocation of some local arrays
 c
       deallocate (iv14)
-      deallocate (xred)
-      deallocate (yred)
-      deallocate (zred)
       deallocate (vscale)
       return
       end

@@ -17,16 +17,15 @@ c     stretching energy for a single atom at a time
 c
 c
       subroutine ebond2 (i)
+      use atmlst
+      use atoms
+      use bndpot
+      use bndstr
+      use bound
+      use couple
+      use group
+      use hessn
       implicit none
-      include 'sizes.i'
-      include 'atmlst.i'
-      include 'atoms.i'
-      include 'bndpot.i'
-      include 'bond.i'
-      include 'bound.i'
-      include 'couple.i'
-      include 'group.i'
-      include 'hessn.i'
       integer i,j,k,ia,ib
       real*8 ideal,force,fgrp
       real*8 xab,yab,zab
@@ -39,7 +38,7 @@ c
       logical proceed
 c
 c
-c     compute the Hessian elements of the bond stretch energy
+c     calculate the bond stretch interaction Hessian elements
 c
       ia = i
       do k = 1, n12(ia)
@@ -78,8 +77,8 @@ c
                d2eddt2 = 2.0d0 * bndunit * force
      &                      * (1.0d0+3.0d0*cbnd*dt+6.0d0*qbnd*dt2)
 c
-c     Morse potential uses energy = BDE * (1 - e**(-alpha*dt))**2)
-c     with the approximations alpha = sqrt(ForceConst/BDE) = -2
+c     Morse potential uses energy = BDE * (1 - e**(-alpha*dt))**2
+c     with the approximations alpha = sqrt(ForceConst/BDE) = 2
 c     and BDE = Bond Dissociation Energy = ForceConst/alpha**2
 c
             else if (bndtyp .eq. 'MORSE') then
@@ -118,7 +117,7 @@ c
             d2e(3,2) = d2e(2,3)
             d2e(3,3) = termz*zab + de
 c
-c     increment diagonal and non-diagonal Hessian elements
+c     increment diagonal and off-diagonal Hessian elements
 c
             do j = 1, 3
                hessx(j,ia) = hessx(j,ia) + d2e(1,j)

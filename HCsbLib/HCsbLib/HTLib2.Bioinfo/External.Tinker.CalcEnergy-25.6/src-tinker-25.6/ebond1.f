@@ -17,17 +17,16 @@ c     first derivatives with respect to Cartesian coordinates
 c
 c
       subroutine ebond1
+      use atoms
+      use bndpot
+      use bndstr
+      use bound
+      use deriv
+      use energi
+      use group
+      use usage
+      use virial
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'bndpot.i'
-      include 'bond.i'
-      include 'bound.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'group.i'
-      include 'usage.i'
-      include 'virial.i'
       integer i,ia,ib
       real*8 e,ideal,force
       real*8 expterm,bde,fgrp
@@ -47,6 +46,14 @@ c
          deb(2,i) = 0.0d0
          deb(3,i) = 0.0d0
       end do
+      if (nbond .eq. 0)  return
+c
+c     OpenMP directives for the major loop structure
+c
+!$OMP PARALLEL default(private) shared(nbond,ibnd,bl,bk,use,
+!$OMP& x,y,z,cbnd,qbnd,bndtyp,bndunit,use_group,use_polymer)
+!$OMP& shared(eb,deb,vir)
+!$OMP DO reduction(+:eb,deb,vir)
 c
 c     calculate the bond stretch energy and first derivatives
 c
@@ -81,8 +88,8 @@ c
                deddt = 2.0d0 * bndunit * force * dt
      &                    * (1.0d0+1.5d0*cbnd*dt+2.0d0*qbnd*dt2)
 c
-c     Morse potential uses energy = BDE * (1 - e**(-alpha*dt))**2)
-c     with the approximations alpha = sqrt(ForceConst/BDE) = -2
+c     Morse potential uses energy = BDE * (1 - e**(-alpha*dt))**2
+c     with the approximations alpha = sqrt(ForceConst/BDE) = 2
 c     and BDE = Bond Dissociation Energy = ForceConst/alpha**2
 c
             else if (bndtyp .eq. 'MORSE') then
@@ -139,5 +146,10 @@ c
             vir(3,3) = vir(3,3) + vzz
          end if
       end do
+c
+c     OpenMP directives for the major loop structure
+c
+!$OMP END DO
+!$OMP END PARALLEL
       return
       end

@@ -17,24 +17,24 @@ c     its first derivatives with respect to Cartesian coordinates
 c
 c
       subroutine eurey1
+      use atoms
+      use bound
+      use deriv
+      use energi
+      use group
+      use urey
+      use urypot
+      use usage
+      use virial
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'group.i'
-      include 'urey.i'
-      include 'urypot.i'
-      include 'usage.i'
-      include 'virial.i'
       integer i,ia,ic
-      real*8 e,de,ideal,force
+      real*8 e,de
+      real*8 ideal,force
       real*8 dt,dt2,deddt,fgrp
       real*8 dedx,dedy,dedz
+      real*8 xac,yac,zac,rac
       real*8 vxx,vyy,vzz
       real*8 vyx,vzx,vzy
-      real*8 xac,yac,zac,rac
       logical proceed
 c
 c
@@ -46,6 +46,14 @@ c
          deub(2,i) = 0.0d0
          deub(3,i) = 0.0d0
       end do
+      if (nurey .eq. 0)  return
+c
+c     OpenMP directives for the major loop structure
+c
+!$OMP PARALLEL default(private) shared(nurey,iury,ul,uk,
+!$OMP& use,x,y,z,cury,qury,ureyunit,use_group,use_polymer)
+!$OMP& shared(eub,deub,vir)
+!$OMP DO reduction(+:eub,deub,vir)
 c
 c     calculate the Urey-Bradley 1-3 energy and first derivatives
 c
@@ -118,5 +126,10 @@ c
             vir(3,3) = vir(3,3) + vzz
          end if
       end do
+c
+c     OpenMP directives for the major loop structure
+c
+!$OMP END DO
+!$OMP END PARALLEL
       return
       end

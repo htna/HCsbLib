@@ -17,10 +17,13 @@ c     and first derivatives with respect to Cartesian coordinates
 c
 c
       subroutine echarge1
+      use energi
+      use extfld
+      use limits
+      use warp
       implicit none
-      include 'sizes.i'
-      include 'cutoff.i'
-      include 'warp.i'
+      real*8 exf
+      character*6 mode
 c
 c
 c     choose the method for summing over pairwise interactions
@@ -42,6 +45,14 @@ c
       else
          call echarge1a
       end if
+c
+c     get contribution from external electric field if used
+c
+      if (use_exfld) then
+         mode = 'CHARGE'
+         call exfield1 (mode,exf)
+         ec = ec + exf
+      end if
       return
       end
 c
@@ -59,26 +70,22 @@ c     using a pairwise double loop
 c
 c
       subroutine echarge1a
+      use atoms
+      use bound
+      use cell
+      use charge
+      use chgpot
+      use couple
+      use deriv
+      use energi
+      use group
+      use shunt
+      use usage
+      use virial
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'cell.i'
-      include 'charge.i'
-      include 'chgpot.i'
-      include 'couple.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'group.i'
-      include 'inter.i'
-      include 'molcul.i'
-      include 'shunt.i'
-      include 'usage.i'
-      include 'virial.i'
       integer i,j,k
-      integer ii,kk
-      integer in,kn
-      integer ic,kc
+      integer ii,in,ic
+      integer kk,kn,kc
       real*8 e,fgrp,de,dc
       real*8 f,fi,fik
       real*8 r,r2,rb,rb2
@@ -113,7 +120,7 @@ c     perform dynamic allocation of some local arrays
 c
       allocate (cscale(n))
 c
-c     set array needed to scale connected atom interactions
+c     initialize connected atom exclusion coefficients
 c
       do i = 1, n
          cscale(i) = 1.0d0
@@ -129,19 +136,20 @@ c     compute the charge interaction energy and first derivatives
 c
       do ii = 1, nion-1
          i = iion(ii)
-         in = jion(ii)
-         ic = kion(ii)
+         in = jion(i)
+         ic = kion(i)
          xic = x(ic)
          yic = y(ic)
          zic = z(ic)
          xi = x(i) - xic
          yi = y(i) - yic
          zi = z(i) - zic
-         fi = f * pchg(ii)
+         fi = f * pchg(i)
          usei = (use(i) .or. use(ic))
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
+         cscale(in) = c1scale
          do j = 1, n12(in)
             cscale(i12(j,in)) = c2scale
          end do
@@ -159,8 +167,8 @@ c     decide whether to compute the current interaction
 c
          do kk = ii+1, nion
             k = iion(kk)
-            kn = jion(kk)
-            kc = kion(kk)
+            kn = jion(k)
+            kc = kion(k)
             proceed = .true.
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
             if (proceed)  proceed = (usei .or. use(k) .or. use(kc))
@@ -181,7 +189,7 @@ c
                   r = sqrt(r2)
                   rb = r + ebuffer
                   rb2 = rb * rb
-                  fik = fi * pchg(kk) * cscale(kn)
+                  fik = fi * pchg(k) * cscale(kn)
                   e = fik / rb
                   de = -fik / rb2
                   dc = 0.0d0
@@ -262,18 +270,13 @@ c
                   vir(1,3) = vir(1,3) + vzx
                   vir(2,3) = vir(2,3) + vzy
                   vir(3,3) = vir(3,3) + vzz
-c
-c     increment the total intermolecular energy
-c
-                  if (molcule(i) .ne. molcule(k)) then
-                     einter = einter + e
-                  end if
                end if
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
+         cscale(in) = 1.0d0
          do j = 1, n12(in)
             cscale(i12(j,in)) = 1.0d0
          end do
@@ -297,19 +300,20 @@ c     calculate interaction energy with other unit cells
 c
       do ii = 1, nion
          i = iion(ii)
-         in = jion(ii)
-         ic = kion(ii)
-         usei = (use(i) .or. use(ic))
+         in = jion(i)
+         ic = kion(i)
          xic = x(ic)
          yic = y(ic)
          zic = z(ic)
          xi = x(i) - xic
          yi = y(i) - yic
          zi = z(i) - zic
-         fi = f * pchg(ii)
+         fi = f * pchg(i)
+         usei = (use(i) .or. use(ic))
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
+         cscale(in) = c1scale
          do j = 1, n12(in)
             cscale(i12(j,in)) = c2scale
          end do
@@ -336,7 +340,7 @@ c
 c     compute the energy contribution for this interaction
 c
             if (proceed) then
-               do j = 1, ncell
+               do j = 2, ncell
                   xc = xic - x(kc)
                   yc = yic - y(kc)
                   zc = zic - z(kc)
@@ -350,7 +354,7 @@ c
                      r = sqrt(r2)
                      rb = r + ebuffer
                      rb2 = rb * rb
-                     fik = fi * pchg(kk)
+                     fik = fi * pchg(k)
                      if (use_polymer) then
                         if (r2 .le. polycut2)  fik = fik * cscale(kn)
                      end if
@@ -437,17 +441,14 @@ c
                      vir(1,3) = vir(1,3) + vzx
                      vir(2,3) = vir(2,3) + vzy
                      vir(3,3) = vir(3,3) + vzz
-c
-c     increment the total intermolecular energy
-c
-                     einter = einter + e
                   end if
                end do
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
+         cscale(in) = 1.0d0
          do j = 1, n12(in)
             cscale(i12(j,in)) = 1.0d0
          end do
@@ -482,26 +483,24 @@ c     using the method of lights
 c
 c
       subroutine echarge1b
+      use atoms
+      use bound
+      use boxes
+      use cell
+      use charge
+      use chgpot
+      use couple
+      use deriv
+      use energi
+      use group
+      use light
+      use shunt
+      use usage
+      use virial
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'boxes.i'
-      include 'cell.i'
-      include 'charge.i'
-      include 'chgpot.i'
-      include 'couple.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'group.i'
-      include 'inter.i'
-      include 'light.i'
-      include 'molcul.i'
-      include 'shunt.i'
-      include 'usage.i'
-      include 'virial.i'
-      integer i,j,k,ii,kk
-      integer in,ic,kn,kc
+      integer i,j,k
+      integer ii,in,ic
+      integer kk,kn,kc
       integer kgy,kgz,kmap
       integer start,stop
       real*8 e,fgrp,de,dc
@@ -523,8 +522,8 @@ c
       real*8, allocatable :: xsort(:)
       real*8, allocatable :: ysort(:)
       real*8, allocatable :: zsort(:)
-      logical proceed,usei
-      logical prime,repeat
+      logical proceed,usei,prime
+      logical unique,repeat
       character*6 mode
 c
 c
@@ -545,7 +544,7 @@ c
       allocate (ysort(8*n))
       allocate (zsort(8*n))
 c
-c     set array needed to scale connected atom interactions
+c     initialize connected atom exclusion coefficients
 c
       do i = 1, n
          cscale(i) = 1.0d0
@@ -559,34 +558,37 @@ c
 c
 c     transfer the interaction site coordinates to sorting arrays
 c
-      do i = 1, nion
-         k = kion(i)
-         xsort(i) = x(k)
-         ysort(i) = y(k)
-         zsort(i) = z(k)
+      do ii = 1, nion
+         i = iion(ii)
+         ic = kion(i)
+         xsort(ii) = x(ic)
+         ysort(ii) = y(ic)
+         zsort(ii) = z(ic)
       end do
 c
 c     use the method of lights to generate neighbors
 c
-      call lights (off,nion,xsort,ysort,zsort)
+      unique = .true.
+      call lights (off,nion,xsort,ysort,zsort,unique)
 c
 c     loop over all atoms computing the interactions
 c
       do ii = 1, nion
          i = iion(ii)
-         in = jion(ii)
-         ic = kion(ii)
+         in = jion(i)
+         ic = kion(i)
          xic = xsort(rgx(ii))
          yic = ysort(rgy(ii))
          zic = zsort(rgz(ii))
          xi = x(i) - x(ic)
          yi = y(i) - y(ic)
          zi = z(i) - z(ic)
-         fi = f * pchg(ii)
+         fi = f * pchg(i)
          usei = (use(i) .or. use(ic))
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
+         cscale(in) = c1scale
          do j = 1, n12(in)
             cscale(i12(j,in)) = c2scale
          end do
@@ -628,8 +630,8 @@ c
             end if
             kmap = kk - ((kk-1)/nion)*nion
             k = iion(kmap)
-            kn = jion(kmap)
-            kc = kion(kmap)
+            kn = jion(k)
+            kc = kion(k)
             prime = (kk .le. nion)
 c
 c     decide whether to compute the current interaction
@@ -666,10 +668,10 @@ c
                   r = sqrt(r2)
                   rb = r + ebuffer
                   rb2 = rb * rb
-                  fik = fi * pchg(kmap)
+                  fik = fi * pchg(k)
                   if (prime)  fik = fik * cscale(kn)
                   if (use_polymer) then
-                     if (r2 .gt. polycut2)  fik = fi * pchg(kmap)
+                     if (r2 .gt. polycut2)  fik = fi * pchg(k)
                   end if
                   e = fik / rb
                   de = -fik / rb2
@@ -751,12 +753,6 @@ c
                   vir(1,3) = vir(1,3) + vzx
                   vir(2,3) = vir(2,3) + vzy
                   vir(3,3) = vir(3,3) + vzz
-c
-c     increment the total intermolecular energy
-c
-                  if (.not.prime .or. molcule(i).ne.molcule(k)) then
-                     einter = einter + e
-                  end if
                end if
             end if
    20       continue
@@ -768,8 +764,9 @@ c
             goto 10
          end if
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
+         cscale(in) = 1.0d0
          do j = 1, n12(in)
             cscale(i12(j,in)) = 1.0d0
          end do
@@ -807,25 +804,22 @@ c     using a pairwise neighbor list
 c
 c
       subroutine echarge1c
+      use atoms
+      use bound
+      use charge
+      use chgpot
+      use couple
+      use deriv
+      use energi
+      use group
+      use neigh
+      use shunt
+      use usage
+      use virial
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'charge.i'
-      include 'chgpot.i'
-      include 'couple.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'group.i'
-      include 'inter.i'
-      include 'molcul.i'
-      include 'neigh.i'
-      include 'shunt.i'
-      include 'usage.i'
-      include 'virial.i'
       integer i,j,k
-      integer ii,kk,kkk
-      integer in,kn,ic,kc
+      integer ii,in,ic
+      integer kk,kn,kc
       real*8 e,fgrp,de,dc
       real*8 f,fi,fik
       real*8 r,r2,rb,rb2
@@ -860,7 +854,7 @@ c     perform dynamic allocation of some local arrays
 c
       allocate (cscale(n))
 c
-c     set array needed to scale connected atom interactions
+c     initialize connected atom exclusion coefficients
 c
       do i = 1, n
          cscale(i) = 1.0d0
@@ -872,23 +866,34 @@ c
       mode = 'CHARGE'
       call switch (mode)
 c
+c     OpenMP directives for the major loop structure
+c
+!$OMP PARALLEL default(private) shared(nion,iion,jion,kion,use,
+!$OMP& x,y,z,f,pchg,nelst,elst,n12,n13,n14,n15,i12,i13,i14,i15,
+!$OMP& c1scale,c2scale,c3scale,c4scale,c5scale,use_group,use_bounds,
+!$OMP& off,off2,cut,cut2,c0,c1,c2,c3,c4,c5,f0,f1,f2,f3,f4,f5,
+!$OMP& f6,f7,ebuffer)
+!$OMP& firstprivate(cscale) shared (ec,dec,vir)
+!$OMP DO reduction(+:ec,dec,vir)
+c
 c     compute the charge interaction energy and first derivatives
 c
       do ii = 1, nion
          i = iion(ii)
-         in = jion(ii)
-         ic = kion(ii)
+         in = jion(i)
+         ic = kion(i)
          xic = x(ic)
          yic = y(ic)
          zic = z(ic)
          xi = x(i) - xic
          yi = y(i) - yic
          zi = z(i) - zic
-         fi = f * pchg(ii)
+         fi = f * pchg(i)
          usei = (use(i) .or. use(ic))
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
+         cscale(in) = c1scale
          do j = 1, n12(in)
             cscale(i12(j,in)) = c2scale
          end do
@@ -904,11 +909,10 @@ c
 c
 c     decide whether to compute the current interaction
 c
-         do kkk = 1, nelst(ii)
-            kk = elst(kkk,ii)
-            k = iion(kk)
-            kn = jion(kk)
-            kc = kion(kk)
+         do kk = 1, nelst(i)
+            k = elst(kk,i)
+            kn = jion(k)
+            kc = kion(k)
             proceed = .true.
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
             if (proceed)  proceed = (usei .or. use(k) .or. use(kc))
@@ -929,7 +933,7 @@ c
                   r = sqrt(r2)
                   rb = r + ebuffer
                   rb2 = rb * rb
-                  fik = fi * pchg(kk) * cscale(kn)
+                  fik = fi * pchg(k) * cscale(kn)
                   e = fik / rb
                   de = -fik / rb2
                   dc = 0.0d0
@@ -1010,18 +1014,13 @@ c
                   vir(1,3) = vir(1,3) + vzx
                   vir(2,3) = vir(2,3) + vzy
                   vir(3,3) = vir(3,3) + vzz
-c
-c     increment the total intermolecular energy
-c
-                  if (molcule(i) .ne. molcule(k)) then
-                     einter = einter + e
-                  end if
                end if
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
+         cscale(in) = 1.0d0
          do j = 1, n12(in)
             cscale(i12(j,in)) = 1.0d0
          end do
@@ -1035,6 +1034,11 @@ c
             cscale(i15(j,in)) = 1.0d0
          end do
       end do
+c
+c     OpenMP directives for the major loop structure
+c
+!$OMP END DO
+!$OMP END PARALLEL
 c
 c     perform deallocation of some local arrays
 c
@@ -1056,31 +1060,28 @@ c     using a particle mesh Ewald summation
 c
 c
       subroutine echarge1d
+      use atoms
+      use bound
+      use boxes
+      use cell
+      use charge
+      use chgpot
+      use couple
+      use deriv
+      use energi
+      use ewald
+      use group
+      use math
+      use pme
+      use shunt
+      use usage
+      use virial
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'boxes.i'
-      include 'cell.i'
-      include 'charge.i'
-      include 'chgpot.i'
-      include 'couple.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'ewald.i'
-      include 'group.i'
-      include 'inter.i'
-      include 'math.i'
-      include 'molcul.i'
-      include 'shunt.i'
-      include 'usage.i'
-      include 'virial.i'
       integer i,j,k
-      integer ii,kk
-      integer in,kn
-      real*8 e,de,efix
-      real*8 eintra
-      real*8 f,fi,fik,fs
+      integer ii,in
+      integer kk,kn
+      real*8 e,de,f
+      real*8 fi,fik,fs
       real*8 r,r2,rew
       real*8 rb,rb2
       real*8 fgrp,term
@@ -1088,7 +1089,7 @@ c
       real*8 xr,yr,zr
       real*8 xd,yd,zd
       real*8 erfc,erfterm
-      real*8 scale,scaleterm
+      real*8 sum,scale
       real*8 dedx,dedy,dedz
       real*8 vxx,vyy,vzz
       real*8 vyx,vzx,vzy
@@ -1108,19 +1109,23 @@ c
       end do
       if (nion .eq. 0)  return
 c
+c     set grid size, spline order and Ewald coefficient
+c
+      nfft1 = nefft1
+      nfft2 = nefft2
+      nfft3 = nefft3
+      bsorder = bseorder
+      aewald = aeewald
+c
 c     perform dynamic allocation of some local arrays
 c
       allocate (cscale(n))
 c
-c     set array needed to scale connected atom interactions
+c     initialize connected atom exclusion coefficients
 c
       do i = 1, n
          cscale(i) = 1.0d0
       end do
-c
-c     zero out the intramolecular portion of the Ewald energy
-c
-      eintra = 0.0d0
 c
 c     set conversion factor, cutoff and switching coefficients
 c
@@ -1130,11 +1135,23 @@ c
 c
 c     compute the Ewald self-energy term over all the atoms
 c
-      fs = -f * aewald / sqrtpi
+      fs = -f * aewald / rootpi
       do ii = 1, nion
-         e = fs * pchg(ii)**2
+         i = iion(ii)
+         e = fs * pchg(i)**2
          ec = ec + e
       end do
+c
+c     compute the uniform background charge correction term
+c
+      fs = -0.5d0 * f * pi / (volbox*aewald**2)
+      sum = 0.0d0
+      do ii = 1, nion
+         i = iion(ii)
+         sum = sum + pchg(i)
+      end do
+      e = fs * sum**2
+      ec = ec + e
 c
 c     compute the cell dipole boundary correction term
 c
@@ -1144,16 +1161,16 @@ c
          zd = 0.0d0
          do ii = 1, nion
             i = iion(ii)
-            xd = xd + pchg(ii)*x(i)
-            yd = yd + pchg(ii)*y(i)
-            zd = zd + pchg(ii)*z(i)
+            xd = xd + pchg(i)*x(i)
+            yd = yd + pchg(i)*y(i)
+            zd = zd + pchg(i)*z(i)
          end do
          term = (2.0d0/3.0d0) * f * (pi/volbox)
          e = term * (xd*xd+yd*yd+zd*zd)
          ec = ec + e
          do ii = 1, nion
             i = iion(ii)
-            de = 2.0d0 * term * pchg(ii)
+            de = 2.0d0 * term * pchg(i)
             dedx = de * xd
             dedy = de * yd
             dedz = de * zd
@@ -1171,15 +1188,16 @@ c     compute the real space Ewald energy and first derivatives
 c
       do ii = 1, nion-1
          i = iion(ii)
-         in = jion(ii)
-         usei = use(i)
+         in = jion(i)
          xi = x(i)
          yi = y(i)
          zi = z(i)
-         fi = f * pchg(ii)
+         fi = f * pchg(i)
+         usei = use(i)
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
+         cscale(in) = c1scale
          do j = 1, n12(in)
             cscale(i12(j,in)) = c2scale
          end do
@@ -1197,7 +1215,7 @@ c     decide whether to compute the current interaction
 c
          do kk = ii+1, nion
             k = iion(kk)
-            kn = jion(kk)
+            kn = jion(k)
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
             proceed = .true.
             if (proceed)  proceed = (usei .or. use(k))
@@ -1208,24 +1226,21 @@ c
                xr = xi - x(k)
                yr = yi - y(k)
                zr = zi - z(k)
-c
-c     find energy for interactions within real space cutoff
-c
                call image (xr,yr,zr)
                r2 = xr*xr + yr*yr + zr*zr
                if (r2 .le. off2) then
                   r = sqrt(r2)
                   rb = r + ebuffer
                   rb2 = rb * rb
-                  fik = fi * pchg(kk)
+                  fik = fi * pchg(k)
                   rew = aewald * r
                   erfterm = erfc (rew)
                   scale = cscale(kn)
                   if (use_group)  scale = scale * fgrp
-                  scaleterm = scale - 1.0d0
-                  e = (fik/rb) * (erfterm+scaleterm)
-                  de = -fik * ((erfterm+scaleterm)/rb2
-     &                    + (2.0d0*aewald/sqrtpi)*exp(-rew**2)/r)
+                  scale = scale - 1.0d0
+                  e = (fik/rb) * (erfterm+scale)
+                  de = -fik * ((erfterm+scale)/rb2
+     &                    + (2.0d0*aewald/rootpi)*exp(-rew**2)/rb)
 c
 c     form the chain rule terms for derivative expressions
 c
@@ -1261,19 +1276,13 @@ c
                   vir(1,3) = vir(1,3) + vzx
                   vir(2,3) = vir(2,3) + vzy
                   vir(3,3) = vir(3,3) + vzz
-c
-c     increment the total intramolecular energy
-c
-                  if (molcule(i) .eq. molcule(k)) then
-                     efix = (fik/rb) * scale
-                     eintra = eintra + efix
-                  end if
                end if
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
+         cscale(in) = 1.0d0
          do j = 1, n12(in)
             cscale(i12(j,in)) = 1.0d0
          end do
@@ -1297,15 +1306,16 @@ c     calculate real space portion involving other unit cells
 c
       do ii = 1, nion
          i = iion(ii)
-         in = jion(ii)
-         usei = use(i)
+         in = jion(i)
          xi = x(i)
          yi = y(i)
          zi = z(i)
-         fi = f * pchg(ii)
+         fi = f * pchg(i)
+         usei = use(i)
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
+         cscale(in) = c1scale
          do j = 1, n12(in)
             cscale(i12(j,in)) = c2scale
          end do
@@ -1323,7 +1333,7 @@ c     decide whether to compute the current interaction
 c
          do kk = ii, nion
             k = iion(kk)
-            kn = jion(kk)
+            kn = jion(k)
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
             proceed = .true.
             if (proceed)  proceed = (usei .or. use(k))
@@ -1331,7 +1341,7 @@ c
 c     compute the energy contribution for this interaction
 c
             if (proceed) then
-               do j = 1, ncell
+               do j = 2, ncell
                   xr = xi - x(k)
                   yr = yi - y(k)
                   zr = zi - z(k)
@@ -1344,7 +1354,7 @@ c
                      r = sqrt(r2)
                      rb = r + ebuffer
                      rb2 = rb * rb
-                     fik = fi * pchg(kk)
+                     fik = fi * pchg(k)
                      rew = aewald * r
                      erfterm = erfc (rew)
                      scale = 1.0d0
@@ -1354,10 +1364,10 @@ c
                            scale = scale * cscale(kn)
                         end if
                      end if
-                     scaleterm = scale - 1.0d0
-                     e = (fik/rb) * (erfterm+scaleterm)
-                     de = -fik * ((erfterm+scaleterm)/rb2
-     &                       + (2.0d0*aewald/sqrtpi)*exp(-rew**2)/r)
+                     scale = scale - 1.0d0
+                     e = (fik/rb) * (erfterm+scale)
+                     de = -fik * ((erfterm+scale)/rb2
+     &                       + (2.0d0*aewald/rootpi)*exp(-rew**2)/rb)
 c
 c     form the chain rule terms for derivative expressions
 c
@@ -1401,8 +1411,9 @@ c
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
+         cscale(in) = 1.0d0
          do j = 1, n12(in)
             cscale(i12(j,in)) = 1.0d0
          end do
@@ -1416,10 +1427,6 @@ c
             cscale(i15(j,in)) = 1.0d0
          end do
       end do
-c
-c     intermolecular energy is total minus intramolecular part
-c
-      einter = einter + ec - eintra
 c
 c     perform deallocation of some local arrays
 c
@@ -1441,33 +1448,31 @@ c     using a particle mesh Ewald summation and the method of lights
 c
 c
       subroutine echarge1e
+      use atoms
+      use bound
+      use boxes
+      use cell
+      use charge
+      use chgpot
+      use couple
+      use deriv
+      use energi
+      use ewald
+      use group
+      use light
+      use math
+      use pme
+      use shunt
+      use usage
+      use virial
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'boxes.i'
-      include 'cell.i'
-      include 'charge.i'
-      include 'chgpot.i'
-      include 'couple.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'ewald.i'
-      include 'group.i'
-      include 'inter.i'
-      include 'light.i'
-      include 'math.i'
-      include 'molcul.i'
-      include 'shunt.i'
-      include 'usage.i'
-      include 'virial.i'
       integer i,j,k
-      integer ii,kk,in,kn
+      integer ii,in,ic
+      integer kk,kn
       integer kgy,kgz,kmap
       integer start,stop
-      real*8 e,de,efix
-      real*8 eintra
-      real*8 f,fi,fik,fs
+      real*8 e,de,f
+      real*8 fi,fik,fs
       real*8 r,r2,rew
       real*8 rb,rb2
       real*8 fgrp,term
@@ -1475,7 +1480,7 @@ c
       real*8 xr,yr,zr
       real*8 xd,yd,zd
       real*8 erfc,erfterm
-      real*8 scale,scaleterm
+      real*8 sum,scale
       real*8 dedx,dedy,dedz
       real*8 vxx,vyy,vzz
       real*8 vyx,vzx,vzy
@@ -1483,8 +1488,8 @@ c
       real*8, allocatable :: xsort(:)
       real*8, allocatable :: ysort(:)
       real*8, allocatable :: zsort(:)
-      logical proceed,usei
-      logical prime,repeat
+      logical proceed,usei,prime
+      logical unique,repeat
       character*6 mode
       external erfc
 c
@@ -1499,6 +1504,14 @@ c
       end do
       if (nion .eq. 0)  return
 c
+c     set grid size, spline order and Ewald coefficient
+c
+      nfft1 = nefft1
+      nfft2 = nefft2
+      nfft3 = nefft3
+      bsorder = bseorder
+      aewald = aeewald
+c
 c     perform dynamic allocation of some local arrays
 c
       allocate (cscale(n))
@@ -1506,15 +1519,11 @@ c
       allocate (ysort(8*n))
       allocate (zsort(8*n))
 c
-c     set array needed to scale connected atom interactions
+c     initialize connected atom exclusion coefficients
 c
       do i = 1, n
          cscale(i) = 1.0d0
       end do
-c
-c     zero out the intramolecular portion of the Ewald energy
-c
-      eintra = 0.0d0
 c
 c     set conversion factor, cutoff and switching coefficients
 c
@@ -1524,11 +1533,23 @@ c
 c
 c     compute the Ewald self-energy term over all the atoms
 c
-      fs = -f * aewald / sqrtpi
+      fs = -f * aewald / rootpi
       do ii = 1, nion
-         e = fs * pchg(ii)**2
+         i = iion(ii)
+         e = fs * pchg(i)**2
          ec = ec + e
       end do
+c
+c     compute the uniform background charge correction term
+c
+      fs = -0.5d0 * f * pi / (volbox*aewald**2)
+      sum = 0.0d0
+      do ii = 1, nion
+         i = iion(ii)
+         sum = sum + pchg(i)
+      end do
+      e = fs * sum**2
+      ec = ec + e
 c
 c     compute the cell dipole boundary correction term
 c
@@ -1538,16 +1559,16 @@ c
          zd = 0.0d0
          do ii = 1, nion
             i = iion(ii)
-            xd = xd + pchg(ii)*x(i)
-            yd = yd + pchg(ii)*y(i)
-            zd = zd + pchg(ii)*z(i)
+            xd = xd + pchg(i)*x(i)
+            yd = yd + pchg(i)*y(i)
+            zd = zd + pchg(i)*z(i)
          end do
          term = (2.0d0/3.0d0) * f * (pi/volbox)
          e = term * (xd*xd+yd*yd+zd*zd)
          ec = ec + e
          do ii = 1, nion
             i = iion(ii)
-            de = 2.0d0 * term * pchg(ii)
+            de = 2.0d0 * term * pchg(i)
             dedx = de * xd
             dedy = de * yd
             dedz = de * zd
@@ -1564,30 +1585,33 @@ c
 c     compute the real space portion of the Ewald summation;
 c     transfer the interaction site coordinates to sorting arrays
 c
-      do i = 1, nion
-         k = iion(i)
-         xsort(i) = x(k)
-         ysort(i) = y(k)
-         zsort(i) = z(k)
+      do ii = 1, nion
+         i = iion(ii)
+         ic = kion(i)
+         xsort(ii) = x(ic)
+         ysort(ii) = y(ic)
+         zsort(ii) = z(ic)
       end do
 c
 c     use the method of lights to generate neighbors
 c
-      call lights (off,nion,xsort,ysort,zsort)
+      unique = .true.
+      call lights (off,nion,xsort,ysort,zsort,unique)
 c
 c     loop over all atoms computing the interactions
 c
       do ii = 1, nion
          i = iion(ii)
-         in = jion(ii)
+         in = jion(i)
          xi = xsort(rgx(ii))
          yi = ysort(rgy(ii))
          zi = zsort(rgz(ii))
-         fi = f * pchg(ii)
+         fi = f * pchg(i)
          usei = (use(i))
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
+         cscale(in) = c1scale
          do j = 1, n12(in)
             cscale(i12(j,in)) = c2scale
          end do
@@ -1629,7 +1653,7 @@ c
             end if
             kmap = kk - ((kk-1)/nion)*nion
             k = iion(kmap)
-            kn = jion(kmap)
+            kn = jion(k)
             prime = (kk .le. nion)
 c
 c     decide whether to compute the current interaction
@@ -1644,9 +1668,6 @@ c
                xr = xi - xsort(j)
                yr = yi - ysort(kgy)
                zr = zi - zsort(kgz)
-c
-c     find energy for interactions within real space cutoff
-c
                if (use_bounds) then
                   if (abs(xr) .gt. xcell2)  xr = xr - sign(xcell,xr)
                   if (abs(yr) .gt. ycell2)  yr = yr - sign(ycell,yr)
@@ -1670,14 +1691,14 @@ c
                   scale = 1.0d0
                   if (prime)  scale = cscale(kn)
                   if (use_group)  scale = scale * fgrp
-                  fik = fi * pchg(kmap)
+                  fik = fi * pchg(k)
                   if (use_polymer) then
-                     if (r2 .gt. polycut2)  fik = fi * pchg(kmap)
+                     if (r2 .gt. polycut2)  fik = fi * pchg(k)
                   end if
-                  scaleterm = scale - 1.0d0
-                  e = (fik/rb) * (erfterm+scaleterm)
-                  de = -fik * ((erfterm+scaleterm)/rb2
-     &                    + (2.0d0*aewald/sqrtpi)*exp(-rew**2)/r)
+                  scale = scale - 1.0d0
+                  e = (fik/rb) * (erfterm+scale)
+                  de = -fik * ((erfterm+scale)/rb2
+     &                    + (2.0d0*aewald/rootpi)*exp(-rew**2)/rb)
 c
 c     form the chain rule terms for derivative expressions
 c
@@ -1713,13 +1734,6 @@ c
                   vir(1,3) = vir(1,3) + vzx
                   vir(2,3) = vir(2,3) + vzy
                   vir(3,3) = vir(3,3) + vzz
-c
-c     increment the total intramolecular energy
-c
-                  if (prime .and. molcule(i).eq.molcule(k)) then
-                     efix = (fik/rb) * scale
-                     eintra = eintra + efix
-                  end if
                end if
             end if
    20       continue
@@ -1731,8 +1745,9 @@ c
             goto 10
          end if
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
+         cscale(in) = 1.0d0
          do j = 1, n12(in)
             cscale(i12(j,in)) = 1.0d0
          end do
@@ -1746,10 +1761,6 @@ c
             cscale(i15(j,in)) = 1.0d0
          end do
       end do
-c
-c     intermolecular energy is total minus intramolecular part
-c
-      einter = einter + ec - eintra
 c
 c     perform deallocation of some local arrays
 c
@@ -1774,31 +1785,28 @@ c     using a particle mesh Ewald summation and a neighbor list
 c
 c
       subroutine echarge1f
+      use atoms
+      use bound
+      use boxes
+      use charge
+      use chgpot
+      use couple
+      use deriv
+      use energi
+      use ewald
+      use group
+      use math
+      use neigh
+      use pme
+      use shunt
+      use usage
+      use virial
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'boxes.i'
-      include 'charge.i'
-      include 'chgpot.i'
-      include 'couple.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'ewald.i'
-      include 'group.i'
-      include 'inter.i'
-      include 'math.i'
-      include 'molcul.i'
-      include 'neigh.i'
-      include 'shunt.i'
-      include 'usage.i'
-      include 'virial.i'
       integer i,j,k
-      integer ii,kk,kkk
-      integer in,kn
-      real*8 e,de,efix
-      real*8 eintra
-      real*8 f,fi,fik,fs
+      integer ii,in
+      integer kk,kn
+      real*8 e,de,f
+      real*8 fi,fik,fs
       real*8 r,r2,rew
       real*8 rb,rb2
       real*8 fgrp,term
@@ -1806,15 +1814,11 @@ c
       real*8 xr,yr,zr
       real*8 xd,yd,zd
       real*8 erfc,erfterm
-      real*8 scale,scaleterm
+      real*8 sum,scale
       real*8 dedx,dedy,dedz
       real*8 vxx,vyy,vzz
       real*8 vyx,vzx,vzy
-      real*8 ect,eintrat
-      real*8 virt(3,3)
       real*8, allocatable :: cscale(:)
-      real*8, allocatable :: dect1(:,:)
-      real*8, allocatable :: dect2(:,:)
       logical proceed,usei
       character*6 mode
       external erfc
@@ -1830,21 +1834,23 @@ c
       end do
       if (nion .eq. 0)  return
 c
+c     set grid size, spline order and Ewald coefficient
+c
+      nfft1 = nefft1
+      nfft2 = nefft2
+      nfft3 = nefft3
+      bsorder = bseorder
+      aewald = aeewald
+c
 c     perform dynamic allocation of some local arrays
 c
       allocate (cscale(n))
-      allocate (dect1(3,n))
-      allocate (dect2(3,n))
 c
-c     set array needed to scale connected atom interactions
+c     initialize connected atom exclusion coefficients
 c
       do i = 1, n
          cscale(i) = 1.0d0
       end do
-c
-c     zero out the intramolecular portion of the Ewald energy
-c
-      eintra = 0.0d0
 c
 c     set conversion factor, cutoff and switching coefficients
 c
@@ -1854,11 +1860,23 @@ c
 c
 c     compute the Ewald self-energy term over all the atoms
 c
-      fs = -f * aewald / sqrtpi
+      fs = -f * aewald / rootpi
       do ii = 1, nion
-         e = fs * pchg(ii)**2
+         i = iion(ii)
+         e = fs * pchg(i)**2
          ec = ec + e
       end do
+c
+c     compute the uniform background charge correction term
+c
+      fs = -0.5d0 * f * pi / (volbox*aewald**2)
+      sum = 0.0d0
+      do ii = 1, nion
+         i = iion(ii)
+         sum = sum + pchg(i)
+      end do
+      e = fs * sum**2
+      ec = ec + e
 c
 c     compute the cell dipole boundary correction term
 c
@@ -1868,16 +1886,16 @@ c
          zd = 0.0d0
          do ii = 1, nion
             i = iion(ii)
-            xd = xd + pchg(ii)*x(i)
-            yd = yd + pchg(ii)*y(i)
-            zd = zd + pchg(ii)*z(i)
+            xd = xd + pchg(i)*x(i)
+            yd = yd + pchg(i)*y(i)
+            zd = zd + pchg(i)*z(i)
          end do
          term = (2.0d0/3.0d0) * f * (pi/volbox)
          e = term * (xd*xd+yd*yd+zd*zd)
          ec = ec + e
          do ii = 1, nion
             i = iion(ii)
-            de = 2.0d0 * term * pchg(ii)
+            de = 2.0d0 * term * pchg(i)
             dedx = de * xd
             dedy = de * yd
             dedz = de * zd
@@ -1891,47 +1909,28 @@ c     compute reciprocal space Ewald energy and first derivatives
 c
       call ecrecip1
 c
-c     initialize local variables for OpenMP calculation
+c     OpenMP directives for the major loop structure
 c
-      ect = ec
-      eintrat = eintra
-      do i = 1, n
-         dect1(1,i) = 0.0d0
-         dect1(2,i) = 0.0d0
-         dect1(3,i) = 0.0d0
-         dect2(1,i) = 0.0d0
-         dect2(2,i) = 0.0d0
-         dect2(3,i) = 0.0d0
-      end do
-      do i = 1, 3
-         virt(1,i) = vir(1,i)
-         virt(2,i) = vir(2,i)
-         virt(3,i) = vir(3,i)
-      end do
-c
-c     set OpenMP directives for the major loop structure
-c
-!$OMP PARALLEL default(private) shared(nion,iion,jion,use,
-!$OMP& x,y,z,f,pchg,nelst,elst,n12,n13,n14,n15,i12,i13,i14,
-!$OMP& i15,c2scale,c3scale,c4scale,c5scale,use_group,off2,
-!$OMP& aewald,molcule,ebuffer) firstprivate(cscale)
-!$OMP& shared(ect,eintrat,dect1,dect2,virt)
-!$OMP DO reduction(+:ect,eintrat,dect1,dect2,virt)
-!$OMP& schedule(dynamic)
+!$OMP PARALLEL default(private) shared(nion,iion,jion,use,x,y,z,
+!$OMP& f,pchg,nelst,elst,n12,n13,n14,n15,i12,i13,i14,i15,c1scale,
+!$OMP& c2scale,c3scale,c4scale,c5scale,use_group,off2,aewald,ebuffer)
+!$OMP& firstprivate(cscale) shared (ec,dec,vir)
+!$OMP DO reduction(+:ec,dec,vir)
 c
 c     compute the real space Ewald energy and first derivatives
-c	  
+c
       do ii = 1, nion
          i = iion(ii)
-         in = jion(ii)
-         usei = use(i)
+         in = jion(i)
          xi = x(i)
          yi = y(i)
          zi = z(i)
-         fi = f * pchg(ii)
+         fi = f * pchg(i)
+         usei = use(i)
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
+         cscale(in) = c1scale
          do j = 1, n12(in)
             cscale(i12(j,in)) = c2scale
          end do
@@ -1947,10 +1946,9 @@ c
 c
 c     decide whether to compute the current interaction
 c
-         do kkk = 1, nelst(ii)
-            kk = elst(kkk,ii)
-            k = iion(kk)
-            kn = jion(kk)
+         do kk = 1, nelst(i)
+            k = elst(kk,i)
+            kn = jion(k)
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
             proceed = .true.
             if (proceed)  proceed = (usei .or. use(k))
@@ -1970,15 +1968,15 @@ c
                   r = sqrt(r2)
                   rb = r + ebuffer
                   rb2 = rb * rb
-                  fik = fi * pchg(kk)
+                  fik = fi * pchg(k)
                   rew = aewald * r
                   erfterm = erfc (rew)
                   scale = cscale(kn)
                   if (use_group)  scale = scale * fgrp
-                  scaleterm = scale - 1.0d0
-                  e = (fik/rb) * (erfterm+scaleterm)
-                  de = -fik * ((erfterm+scaleterm)/rb2
-     &                    + (2.0d0*aewald/sqrtpi)*exp(-rew**2)/r)
+                  scale = scale - 1.0d0
+                  e = (fik/rb) * (erfterm+scale)
+                  de = -fik * ((erfterm+scale)/rb2
+     &                    + (2.0d0*aewald/rootpi)*exp(-rew**2)/rb)
 c
 c     form the chain rule terms for derivative expressions
 c
@@ -1989,13 +1987,13 @@ c
 c
 c     increment the overall energy and derivative expressions
 c
-                 ect = ect + e
-                 dect1(1,i) = dect1(1,i) + dedx
-                 dect1(2,i) = dect1(2,i) + dedy
-                 dect1(3,i) = dect1(3,i) + dedz
-                 dect2(1,k) = dect2(1,k) - dedx
-                 dect2(2,k) = dect2(2,k) - dedy
-                 dect2(3,k) = dect2(3,k) - dedz
+                  ec = ec + e
+                  dec(1,i) = dec(1,i) + dedx
+                  dec(2,i) = dec(2,i) + dedy
+                  dec(3,i) = dec(3,i) + dedz
+                  dec(1,k) = dec(1,k) - dedx
+                  dec(2,k) = dec(2,k) - dedy
+                  dec(3,k) = dec(3,k) - dedz
 c
 c     increment the internal virial tensor components
 c
@@ -2005,28 +2003,22 @@ c
                   vyy = yr * dedy
                   vzy = zr * dedy
                   vzz = zr * dedz
-                  virt(1,1) = virt(1,1) + vxx
-                  virt(2,1) = virt(2,1) + vyx
-                  virt(3,1) = virt(3,1) + vzx
-                  virt(1,2) = virt(1,2) + vyx
-                  virt(2,2) = virt(2,2) + vyy
-                  virt(3,2) = virt(3,2) + vzy
-                  virt(1,3) = virt(1,3) + vzx
-                  virt(2,3) = virt(2,3) + vzy
-                  virt(3,3) = virt(3,3) + vzz
-c
-c     increment the total intramolecular energy
-c
-                  if (molcule(i) .eq. molcule(k)) then
-                     efix = (fik/rb) * scale
-                     eintrat = eintrat + efix
-                  end if
+                  vir(1,1) = vir(1,1) + vxx
+                  vir(2,1) = vir(2,1) + vyx
+                  vir(3,1) = vir(3,1) + vzx
+                  vir(1,2) = vir(1,2) + vyx
+                  vir(2,2) = vir(2,2) + vyy
+                  vir(3,2) = vir(3,2) + vzy
+                  vir(1,3) = vir(1,3) + vzx
+                  vir(2,3) = vir(2,3) + vzy
+                  vir(3,3) = vir(3,3) + vzz
                end if
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
+         cscale(in) = 1.0d0
          do j = 1, n12(in)
             cscale(i12(j,in)) = 1.0d0
          end do
@@ -2041,35 +2033,14 @@ c
          end do
       end do
 c
-c     end OpenMP directives for the major loop structure
+c     OpenMP directives for the major loop structure
 c
 !$OMP END DO
 !$OMP END PARALLEL
 c
-c     add local copies to global variables for OpenMP calculation
-c
-      ec = ect
-      eintra = eintrat
-      do i = 1, n
-         dec(1,i) = dec(1,i) + dect1(1,i) + dect2(1,i)
-         dec(2,i) = dec(2,i) + dect1(2,i) + dect2(2,i)
-         dec(3,i) = dec(3,i) + dect1(3,i) + dect2(3,i)
-      end do
-      do i = 1, 3
-         vir(1,i) = virt(1,i)
-         vir(2,i) = virt(2,i)
-         vir(3,i) = virt(3,i)
-      end do	  
-c
-c     intermolecular energy is total minus intramolecular part
-c
-      einter = einter + ec - eintra
-c
 c     perform deallocation of some local arrays
 c
       deallocate (cscale)
-      deallocate (dect1)
-      deallocate (dect2)
       return
       end
 c
@@ -2087,23 +2058,20 @@ c     for use with potential smoothing methods
 c
 c
       subroutine echarge1g
+      use atoms
+      use charge
+      use chgpot
+      use couple
+      use deriv
+      use energi
+      use group
+      use math
+      use usage
+      use warp
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'charge.i'
-      include 'chgpot.i'
-      include 'couple.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'group.i'
-      include 'inter.i'
-      include 'math.i'
-      include 'molcul.i'
-      include 'usage.i'
-      include 'warp.i'
       integer i,j,k
-      integer ii,kk
-      integer in,kn
+      integer ii,in
+      integer kk,kn
       real*8 e,de,fgrp
       real*8 r,r2,rb,rb2
       real*8 f,fi,fik
@@ -2133,7 +2101,7 @@ c     perform dynamic allocation of some local arrays
 c
       allocate (cscale(n))
 c
-c     set array needed to scale connected atom interactions
+c     initialize connected atom exclusion coefficients
 c
       do i = 1, n
          cscale(i) = 1.0d0
@@ -2159,15 +2127,16 @@ c     compute the charge interaction energy and first derivatives
 c
       do ii = 1, nion-1
          i = iion(ii)
-         in = jion(ii)
-         usei = (use(i))
+         in = jion(i)
          xi = x(i)
          yi = y(i)
          zi = z(i)
-         fi = f * pchg(ii)
+         fi = f * pchg(i)
+         usei = (use(i))
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
+         cscale(in) = c1scale
          do j = 1, n12(in)
             cscale(i12(j,in)) = c2scale
          end do
@@ -2185,7 +2154,7 @@ c     decide whether to compute the current interaction
 c
          do kk = ii+1, nion
             k = iion(kk)
-            kn = jion(kk)
+            kn = jion(k)
             proceed = .true.
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
             if (proceed)  proceed = (usei .or. use(k))
@@ -2200,7 +2169,7 @@ c
                r = sqrt(r2)
                rb = r + ebuffer
                rb2 = rb * rb
-               fik = fi * pchg(kk) * cscale(kn)
+               fik = fi * pchg(k) * cscale(kn)
                e = fik / rb
                de = -fik / rb2
 c
@@ -2212,7 +2181,7 @@ c
                      expterm = -rb2 * width2
                      if (expterm .gt. expcut) then
                         expterm = 2.0d0*fik*width*exp(expterm)
-     &                               / (sqrtpi*rb)
+     &                               / (rootpi*rb)
                      else
                         expterm = 0.0d0
                      end if
@@ -2227,7 +2196,7 @@ c
                      expterm = -rb2 * width * width
                      if (expterm .gt. expcut) then
                         expterm = 2.0d0*fik*width*exp(expterm)
-     &                               / (sqrtpi*rb)
+     &                               / (rootpi*rb)
                      else
                         expterm = 0.0d0
                      end if
@@ -2271,14 +2240,12 @@ c
 c
 c     increment the total intermolecular energy
 c
-               if (molcule(i) .ne. molcule(k)) then
-                  einter = einter + e
-               end if
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
+         cscale(in) = 1.0d0
          do j = 1, n12(in)
             cscale(i12(j,in)) = 1.0d0
          end do
@@ -2302,7 +2269,7 @@ c
 c
 c     #################################################################
 c     ##                                                             ##
-c     ##  subroutine ecrecip1  --  PME recip energy and derivatives  ##
+c     ##  subroutine ecrecip1  --  PME recip charge energy & derivs  ##
 c     ##                                                             ##
 c     #################################################################
 c
@@ -2316,78 +2283,90 @@ c     U. Essmann, L. Perera, M. L Berkowitz, T. Darden, H. Lee and
 c     L. G. Pedersen, "A Smooth Particle Mesh Ewald Method", Journal
 c     of Chemical Physics, 103, 8577-8593 (1995)
 c
+c     W. Smith and D. Fincham, "The Ewald Sum in Truncated Octahedral
+c     and Rhombic Dodecahedral Boundary Conditions", Molecular
+c     Simulation, 10, 67-71 (1993)
+c
 c     modifications for nonperiodic systems suggested by Tom Darden
 c     during May 2007
 c
 c
       subroutine ecrecip1
+      use atoms
+      use bound
+      use boxes
+      use charge
+      use chgpot
+      use deriv
+      use energi
+      use ewald
+      use math
+      use pme
+      use virial
       implicit none
-      include 'sizes.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'boxes.i'
-      include 'charge.i'
-      include 'chgpot.i'
-      include 'deriv.i'
-      include 'energi.i'
-      include 'ewald.i'
-      include 'math.i'
-      include 'pme.i'
-      include 'virial.i'
-      integer i,j,k
-      integer isite,iatm
-      integer i0,j0,k0
-      integer it1,it2,it3
+      integer i,j,ii
       integer k1,k2,k3
       integer m1,m2,m3
       integer nf1,nf2,nf3
-      integer nff,npoint
-      integer igrd0,jgrd0,kgrd0
-      real*8 e,term,expterm
+      integer nff,ntot
+      real*8 e,term,eterm
+      real*8 expterm
       real*8 vterm,pterm
       real*8 volterm
+      real*8 vxx,vyy,vzz
+      real*8 vxy,vxz,vyz
       real*8 f,fi,denom
       real*8 hsq,struc2
-      real*8 de1,de2,de3
-      real*8 dn1,dn2,dn3
-      real*8 t1,t2,t3
-      real*8 dt1,dt2,dt3
       real*8 h1,h2,h3
       real*8 r1,r2,r3
+      real*8 f1,f2,f3
+      real*8, allocatable :: fphi(:,:)
 c
 c
-c     zero out the particle mesh Ewald charge grid
+c     return if the Ewald coefficient is zero
 c
-      do k = 1, nfft3
-         do j = 1, nfft2
-            do i = 1, nfft1
-               qgrid(1,i,j,k) = 0.0d0
-               qgrid(2,i,j,k) = 0.0d0
-            end do
-         end do
-      end do
+      if (aewald .lt. 1.0d-6)  return
+      f = electric / dielec
 c
-c     get B-spline coefficients and put charges onto grid
+c     perform dynamic allocation of some global arrays
 c
+      ntot = nfft1 * nfft2 * nfft3
+      if (allocated(qgrid)) then
+         if (size(qgrid) .ne. 2*ntot)  call fftclose
+      end if
+      if (.not. allocated(qgrid))  call fftsetup
+c
+c     setup spatial decomposition and B-spline coefficients
+c
+      call getchunk
+      call moduli
       call bspline_fill
       call table_fill
+c
+c     assign PME grid and perform 3-D FFT forward transform
+c
       call grid_pchg
-c
-c     perform the 3-D FFT forward transformation
-c
       call fftfront
+c
+c     zero out the temporary virial accumulation variables
+c
+      vxx = 0.0d0
+      vxy = 0.0d0
+      vxz = 0.0d0
+      vyy = 0.0d0
+      vyz = 0.0d0
+      vzz = 0.0d0
 c
 c     use scalar sum to get reciprocal space energy and virial
 c
-      f = 0.5d0 * electric / dielec
-      npoint = nfft1 * nfft2 * nfft3
       pterm = (pi/aewald)**2
       volterm = pi * volbox
-      nff = nfft1 * nfft2
       nf1 = (nfft1+1) / 2
       nf2 = (nfft2+1) / 2
       nf3 = (nfft3+1) / 2
-      do i = 1, npoint-1
+      nff = nfft1 * nfft2
+      ntot = nff * nfft3
+      do i = 1, ntot-1
          k3 = i/nff + 1
          j = i - (k3-1)*nff
          k2 = j/nfft1 + 1
@@ -2412,34 +2391,41 @@ c
             expterm = exp(term) / denom
             if (.not. use_bounds) then
                expterm = expterm * (1.0d0-cos(pi*xbox*sqrt(hsq)))
-            else if (octahedron) then
+            else if (nonprism) then
                if (mod(m1+m2+m3,2) .ne. 0)  expterm = 0.0d0
             end if
             struc2 = qgrid(1,k1,k2,k3)**2 + qgrid(2,k1,k2,k3)**2
-            e = f * expterm * struc2
-            ec = ec + e
-            vterm = (2.0d0/hsq) * (1.0d0-term) * e
-            vir(1,1) = vir(1,1) + h1*h1*vterm - e
-            vir(2,1) = vir(2,1) + h1*h2*vterm
-            vir(3,1) = vir(3,1) + h1*h3*vterm
-            vir(1,2) = vir(1,2) + h2*h1*vterm
-            vir(2,2) = vir(2,2) + h2*h2*vterm - e
-            vir(3,2) = vir(3,2) + h2*h3*vterm
-            vir(1,3) = vir(1,3) + h3*h1*vterm
-            vir(2,3) = vir(2,3) + h3*h2*vterm
-            vir(3,3) = vir(3,3) + h3*h3*vterm - e
+            eterm = 0.5d0 * f * expterm * struc2
+            vterm = (2.0d0/hsq) * (1.0d0-term) * eterm
+            vxx = vxx + h1*h1*vterm - eterm
+            vxy = vxy + h1*h2*vterm
+            vxz = vxz + h1*h3*vterm
+            vyy = vyy + h2*h2*vterm - eterm
+            vyz = vyz + h2*h3*vterm
+            vzz = vzz + h3*h3*vterm - eterm
          end if
          qgrid(1,k1,k2,k3) = expterm * qgrid(1,k1,k2,k3)
          qgrid(2,k1,k2,k3) = expterm * qgrid(2,k1,k2,k3)
       end do
 c
-c     account for the zeroth grid point for a finite system
+c     increment the total internal virial tensor components
 c
+      vir(1,1) = vir(1,1) + vxx
+      vir(2,1) = vir(2,1) + vxy
+      vir(3,1) = vir(3,1) + vxz
+      vir(1,2) = vir(1,2) + vxy
+      vir(2,2) = vir(2,2) + vyy
+      vir(3,2) = vir(3,2) + vyz
+      vir(1,3) = vir(1,3) + vxz
+      vir(2,3) = vir(2,3) + vyz
+      vir(3,3) = vir(3,3) + vzz
+c
+c     account for zeroth grid point for nonperiodic system
+c
+      qgrid(1,1,1,1) = 0.0d0
+      qgrid(2,1,1,1) = 0.0d0
       if (.not. use_bounds) then
          expterm = 0.5d0 * pi / xbox
-         struc2 = qgrid(1,1,1,1)**2 + qgrid(2,1,1,1)**2
-         e = f * expterm * struc2
-         ec = ec + e
          qgrid(1,1,1,1) = expterm * qgrid(1,1,1,1)
          qgrid(2,1,1,1) = expterm * qgrid(2,1,1,1)
       end if
@@ -2448,52 +2434,36 @@ c     perform the 3-D FFT backward transformation
 c
       call fftback
 c
-c     get first derivatives of the reciprocal space energy
+c     perform dynamic allocation of some local arrays
 c
-      f = electric / dielec
-      dn1 = dble(nfft1)
-      dn2 = dble(nfft2)
-      dn3 = dble(nfft3)
-      do isite = 1, nion
-         iatm = iion(isite)
-         igrd0 = igrid(1,iatm)
-         jgrd0 = igrid(2,iatm)
-         kgrd0 = igrid(3,iatm)
-         fi = f * pchg(isite)
-         de1 = 0.0d0
-         de2 = 0.0d0
-         de3 = 0.0d0
-         k0 = kgrd0
-         do it3 = 1, bsorder
-            k0 = k0 + 1
-            k = k0 + 1 + (nfft3-sign(nfft3,k0))/2
-            t3 = thetai3(1,it3,iatm)
-            dt3 = dn3 * thetai3(2,it3,iatm)
-            j0 = jgrd0
-            do it2 = 1, bsorder
-               j0 = j0 + 1
-               j = j0 + 1 + (nfft2-sign(nfft2,j0))/2
-               t2 = thetai2(1,it2,iatm)
-               dt2 = dn2 * thetai2(2,it2,iatm)
-               i0 = igrd0
-               do it1 = 1, bsorder
-                  i0 = i0 + 1
-                  i = i0 + 1 + (nfft1-sign(nfft1,i0))/2
-                  t1 = thetai1(1,it1,iatm)
-                  dt1 = dn1 * thetai1(2,it1,iatm)
-                  term = qgrid(1,i,j,k)
-                  de1 = de1 + term*dt1*t2*t3
-                  de2 = de2 + term*dt2*t1*t3
-                  de3 = de3 + term*dt3*t1*t2
-               end do
-            end do
-         end do
-         dec(1,iatm) = dec(1,iatm) + fi*(recip(1,1)*de1+recip(1,2)*de2
-     &                                      +recip(1,3)*de3)
-         dec(2,iatm) = dec(2,iatm) + fi*(recip(2,1)*de1+recip(2,2)*de2
-     &                                      +recip(2,3)*de3)
-         dec(3,iatm) = dec(3,iatm) + fi*(recip(3,1)*de1+recip(3,2)*de2
-     &                                      +recip(3,3)*de3)
+      allocate (fphi(4,n))
+c
+c     extract the partial charge electrostatic potential
+c
+      call fphi_pchg (fphi)
+c
+c     increment partial charge energy and gradient components
+c
+      e = 0.0d0
+      do ii = 1, nion
+         i = iion(ii)
+         fi = f * pchg(i)
+         e = e + fi*fphi(1,i)
+         f1 = fi * dble(nfft1) * fphi(2,i)
+         f2 = fi * dble(nfft2) * fphi(3,i)
+         f3 = fi * dble(nfft3) * fphi(4,i)
+         h1 = recip(1,1)*f1 + recip(1,2)*f2 + recip(1,3)*f3
+         h2 = recip(2,1)*f1 + recip(2,2)*f2 + recip(2,3)*f3
+         h3 = recip(3,1)*f1 + recip(3,2)*f2 + recip(3,3)*f3
+         dec(1,i) = dec(1,i) + h1
+         dec(2,i) = dec(2,i) + h2
+         dec(3,i) = dec(3,i) + h3
       end do
+      e = 0.5d0 * e
+      ec = ec + e
+c
+c     perform deallocation of some local arrays
+c
+      deallocate (fphi)
       return
       end

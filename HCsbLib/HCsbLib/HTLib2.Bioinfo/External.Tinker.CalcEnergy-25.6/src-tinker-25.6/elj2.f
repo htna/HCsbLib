@@ -16,24 +16,20 @@ c     "elj2" calculates the Lennard-Jones 6-12 van der Waals second
 c     derivatives for a single atom at a time
 c
 c
-      subroutine elj2 (i,xred,yred,zred)
+      subroutine elj2 (i)
+      use warp
       implicit none
-      include 'sizes.i'
-      include 'warp.i'
       integer i
-      real*8 xred(*)
-      real*8 yred(*)
-      real*8 zred(*)
 c
 c
 c     choose the method for summing over pairwise interactions
 c
       if (use_stophat) then
-         call elj2c (i,xred,yred,zred)
+         call elj2c (i)
       else if (use_smooth) then
-         call elj2b (i,xred,yred,zred)
+         call elj2b (i)
       else
-         call elj2a (i,xred,yred,zred)
+         call elj2a (i)
       end if
       return
       end
@@ -50,27 +46,27 @@ c     "elj2a" calculates the Lennard-Jones 6-12 van der Waals second
 c     derivatives using a double loop over relevant atom pairs
 c
 c
-      subroutine elj2a (iatom,xred,yred,zred)
+      subroutine elj2a (iatom)
+      use atomid
+      use atoms
+      use bound
+      use cell
+      use couple
+      use group
+      use hessn
+      use shunt
+      use vdw
+      use vdwpot
       implicit none
-      include 'sizes.i'
-      include 'atmtyp.i'
-      include 'atoms.i'
-      include 'bound.i'
-      include 'cell.i'
-      include 'couple.i'
-      include 'group.i'
-      include 'hessn.i'
-      include 'shunt.i'
-      include 'vdw.i'
-      include 'vdwpot.i'
       integer i,j,k
-      integer ii,iv,it
-      integer kk,kv,kt
+      integer ii,it,iv
+      integer kk,kt,kv
       integer iatom,jcell
       integer nlist,list(5)
       integer, allocatable :: iv14(:)
-      real*8 e,de,d2e,fgrp
-      real*8 p6,p12,eps,rv
+      real*8 e,de,d2e
+      real*8 fgrp,p6,p12
+      real*8 eps,rv,rdn
       real*8 xi,yi,zi
       real*8 xr,yr,zr
       real*8 redi,rediv
@@ -85,9 +81,6 @@ c
       real*8 d2taper
       real*8 d2edx,d2edy,d2edz
       real*8 term(3,3)
-      real*8 xred(*)
-      real*8 yred(*)
-      real*8 zred(*)
       real*8, allocatable :: vscale(:)
       logical proceed
       character*6 mode
@@ -123,6 +116,17 @@ c
       return
    10 continue
 c
+c     apply any reduction factor to the atomic coordinates
+c
+      do k = 1, nvdw
+         i = ivdw(k)
+         iv = ired(i)
+         rdn = kred(i)
+         xred(i) = rdn*(x(i)-x(iv)) + x(iv)
+         yred(i) = rdn*(y(i)-y(iv)) + y(iv)
+         zred(i) = rdn*(z(i)-z(iv)) + z(iv)
+      end do
+c
 c     determine the atoms involved via reduction factors
 c
       nlist = 1
@@ -139,6 +143,7 @@ c     find van der Waals Hessian elements for involved atoms
 c
       do ii = 1, nlist
          i = list(ii)
+         it = jvdw(i)
          iv = ired(i)
          redi = kred(i)
          if (i .ne. iv) then
@@ -147,12 +152,11 @@ c
             rediv2 = rediv * rediv
             rediiv = redi * rediv
          end if
-         it = jvdw(i)
          xi = xred(i)
          yi = yred(i)
          zi = zred(i)
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = v2scale
@@ -172,6 +176,7 @@ c     decide whether to compute the current interaction
 c
          do kk = 1, nvdw
             k = ivdw(kk)
+            kt = jvdw(k)
             kv = ired(k)
             proceed = .true.
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
@@ -180,7 +185,6 @@ c
 c     compute the Hessian elements for this interaction
 c
             if (proceed) then
-               kt = jvdw(k)
                xr = xi - xred(k)
                yr = yi - yred(k)
                zr = zi - zred(k)
@@ -244,7 +248,7 @@ c
                   term(3,2) = term(2,3)
                   term(3,3) = d2edz*zr + de
 c
-c     increment diagonal and non-diagonal Hessian elements
+c     increment diagonal and off-diagonal Hessian elements
 c
                   if (i .eq. iatom) then
                      if (i.eq.iv .and. k.eq.kv) then
@@ -340,7 +344,7 @@ c
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = 1.0d0
@@ -365,6 +369,7 @@ c     calculate interaction energy with other unit cells
 c
       do ii = 1, nlist
          i = list(ii)
+         it = jvdw(i)
          iv = ired(i)
          redi = kred(i)
          if (i .ne. iv) then
@@ -373,12 +378,11 @@ c
             rediv2 = rediv * rediv
             rediiv = redi * rediv
          end if
-         it = jvdw(i)
          xi = xred(i)
          yi = yred(i)
          zi = zred(i)
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = v2scale
@@ -398,6 +402,7 @@ c     decide whether to compute the current interaction
 c
          do kk = 1, nvdw
             k = ivdw(kk)
+            kt = jvdw(k)
             kv = ired(k)
             proceed = .true.
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
@@ -405,8 +410,7 @@ c
 c     compute the Hessian elements for this interaction
 c
             if (proceed) then
-               kt = jvdw(k)
-               do jcell = 1, ncell
+               do jcell = 2, ncell
                   xr = xi - xred(k)
                   yr = yi - yred(k)
                   zr = zi - zred(k)
@@ -474,7 +478,7 @@ c
                      term(3,2) = term(2,3)
                      term(3,3) = d2edz*zr + de
 c
-c     increment diagonal and non-diagonal Hessian elements
+c     increment diagonal and off-diagonal Hessian elements
 c
                      if (i .eq. iatom) then
                         if (i.eq.iv .and. k.eq.kv) then
@@ -592,7 +596,7 @@ c
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = 1.0d0
@@ -628,15 +632,11 @@ c     derivatives via a Gaussian approximation for use with potential
 c     energy smoothing
 c
 c
-      subroutine elj2b (i,xred,yred,zred)
+      subroutine elj2b (i)
+      use math
+      use vdwpot
       implicit none
-      include 'sizes.i'
-      include 'math.i'
-      include 'vdwpot.i'
       integer i
-      real*8 xred(*)
-      real*8 yred(*)
-      real*8 zred(*)
 c
 c
 c     set coefficients for a two-Gaussian fit to Lennard-Jones
@@ -649,7 +649,7 @@ c
 c
 c     compute Gaussian approximation to Lennard-Jones potential
 c
-      call egauss2 (i,xred,yred,zred)
+      call egauss2 (i)
       return
       end
 c
@@ -665,25 +665,24 @@ c     "elj2c" calculates the Lennard-Jones 6-12 van der Waals second
 c     derivatives for use with stophat potential energy smoothing
 c
 c
-      subroutine elj2c (iatom,xred,yred,zred)
+      subroutine elj2c (iatom)
+      use atomid
+      use atoms
+      use couple
+      use group
+      use hessn
+      use vdw
+      use vdwpot
+      use warp
       implicit none
-      include 'sizes.i'
-      include 'atmtyp.i'
-      include 'atoms.i'
-      include 'couple.i'
-      include 'group.i'
-      include 'hessn.i'
-      include 'vdw.i'
-      include 'vdwpot.i'
-      include 'warp.i'
       integer i,j,k,iatom
-      integer ii,iv,it
-      integer kk,kv,kt
+      integer ii,it,iv
+      integer kk,kt,kv
       integer nlist,list(5)
       integer, allocatable :: iv14(:)
       real*8 de,d2e
-      real*8 p6,denom
-      real*8 eps,rv,fgrp
+      real*8 fgrp,p6,denom
+      real*8 eps,rv,rdn
       real*8 xi,yi,zi
       real*8 xr,yr,zr
       real*8 redi,rediv
@@ -702,9 +701,6 @@ c
       real*8 width7,width8
       real*8 d2edx,d2edy,d2edz
       real*8 term(3,3)
-      real*8 xred(*)
-      real*8 yred(*)
-      real*8 zred(*)
       real*8, allocatable :: vscale(:)
       logical proceed
 c
@@ -734,6 +730,17 @@ c
       return
    10 continue
 c
+c     apply any reduction factor to the atomic coordinates
+c
+      do k = 1, nvdw
+         i = ivdw(k)
+         iv = ired(i)
+         rdn = kred(i)
+         xred(i) = rdn*(x(i)-x(iv)) + x(iv)
+         yred(i) = rdn*(y(i)-y(iv)) + y(iv)
+         zred(i) = rdn*(z(i)-z(iv)) + z(iv)
+      end do
+c
 c     determine the atoms involved via reduction factors
 c
       nlist = 1
@@ -761,6 +768,7 @@ c     find van der Waals Hessian elements for involved atoms
 c
       do ii = 1, nlist
          i = list(ii)
+         it = jvdw(i)
          iv = ired(i)
          redi = kred(i)
          if (i .ne. iv) then
@@ -769,12 +777,11 @@ c
             rediv2 = rediv * rediv
             rediiv = redi * rediv
          end if
-         it = jvdw(i)
          xi = xred(i)
          yi = yred(i)
          zi = zred(i)
 c
-c     set interaction scaling coefficients for connected atoms
+c     set exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = v2scale
@@ -794,6 +801,7 @@ c     decide whether to compute the current interaction
 c
          do kk = 1, nvdw
             k = ivdw(kk)
+            kt = jvdw(k)
             kv = ired(k)
             proceed = .true.
             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)
@@ -802,7 +810,6 @@ c
 c     compute the Hessian elements for this interaction
 c
             if (proceed) then
-               kt = jvdw(k)
                xr = xi - xred(k)
                yr = yi - yred(k)
                zr = zi - zred(k)
@@ -873,7 +880,7 @@ c
                term(3,2) = term(2,3)
                term(3,3) = d2edz*zr + de
 c
-c     increment diagonal and non-diagonal Hessian elements
+c     increment diagonal and off-diagonal Hessian elements
 c
                if (i .eq. iatom) then
                   if (i.eq.iv .and. k.eq.kv) then
@@ -968,7 +975,7 @@ c
             end if
          end do
 c
-c     reset interaction scaling coefficients for connected atoms
+c     reset exclusion coefficients for connected atoms
 c
          do j = 1, n12(i)
             vscale(i12(j,i)) = 1.0d0
