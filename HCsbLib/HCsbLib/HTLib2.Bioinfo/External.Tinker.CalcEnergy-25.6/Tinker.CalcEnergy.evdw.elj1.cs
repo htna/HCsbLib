@@ -15,22 +15,23 @@ namespace HTLib2.Bioinfo
             public partial class evdw
             {
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static (SVector3 forc_i, SVector3 forc_j, double enrg) elj1
-                    ( double[]  coord_i, double rmin2_i, double epsilon_i, double rmin2_14_i, double eps_14_i
-                    , double[]  coord_j, double rmin2_j, double epsilon_j, double rmin2_14_j, double eps_14_j
+                public static void elj1
+                    ( (double[] coord, Tinker.Prm.Vdw vdw, Tinker.Prm.Vdw14 vdw14) i
+                    , (double[] coord, Tinker.Prm.Vdw vdw, Tinker.Prm.Vdw14 vdw14) j
                     , InterType intertype
+                    , ref SVector3 grad_i, ref SVector3 grad_j, ref double enrg
                     )
                 {
-                    SVector3 forc_i = default;
-                    SVector3 forc_j = default;
-                    double   enrg   = default;
+                    double i_vdw14_rmin2 = (i.vdw14 != null) ? i.vdw14.Rmin2_14 : i.vdw.Rmin2;
+                    double i_vdw14_eps   = (i.vdw14 != null) ? i.vdw14.Eps_14   : i.vdw.Epsilon;
+                    double j_vdw14_rmin2 = (j.vdw14 != null) ? j.vdw14.Rmin2_14 : j.vdw.Rmin2;
+                    double j_vdw14_eps   = (j.vdw14 != null) ? j.vdw14.Eps_14   : j.vdw.Epsilon;
                     elj1
-                    ( coord_i, rmin2_i, epsilon_i, rmin2_14_i, eps_14_i
-                    , coord_j, rmin2_j, epsilon_j, rmin2_14_j, eps_14_j
+                    ( i.coord, i.vdw.Rmin2, Math.Abs(i.vdw.Epsilon), i_vdw14_rmin2, Math.Abs(i_vdw14_eps)   // some force-fields use positive eps
+                    , j.coord, j.vdw.Rmin2, Math.Abs(j.vdw.Epsilon), j_vdw14_rmin2, Math.Abs(j_vdw14_eps)   // some force-fields use positive eps
                     , intertype
-                    , ref forc_i, ref forc_j, ref enrg
+                    , ref grad_i, ref grad_j, ref enrg
                     );
-                    return (forc_i, forc_j, enrg);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.

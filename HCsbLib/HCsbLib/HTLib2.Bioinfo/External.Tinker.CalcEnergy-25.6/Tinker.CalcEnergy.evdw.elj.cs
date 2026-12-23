@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace HTLib2.Bioinfo
@@ -11,6 +12,23 @@ namespace HTLib2.Bioinfo
         {
             public partial class evdw
             {
+                [MethodImpl(MethodImplOptions.AggressiveInlining)]
+                public static double elj
+                    ( (double[] coord, Tinker.Prm.Vdw vdw, Tinker.Prm.Vdw14 vdw14) i
+                    , (double[] coord, Tinker.Prm.Vdw vdw, Tinker.Prm.Vdw14 vdw14) j
+                    , InterType intertype
+                    )
+                {
+                    double i_vdw14_rmin2 = (i.vdw14 != null) ? i.vdw14.Rmin2_14 : i.vdw.Rmin2;
+                    double i_vdw14_eps   = (i.vdw14 != null) ? i.vdw14.Eps_14   : i.vdw.Epsilon;
+                    double j_vdw14_rmin2 = (j.vdw14 != null) ? j.vdw14.Rmin2_14 : j.vdw.Rmin2;
+                    double j_vdw14_eps   = (j.vdw14 != null) ? j.vdw14.Eps_14   : j.vdw.Epsilon;
+                    return elj
+                    ( i.coord, i.vdw.Rmin2, Math.Abs(i.vdw.Epsilon), i_vdw14_rmin2, Math.Abs(i_vdw14_eps)   // some force-fields use positive eps
+                    , j.coord, j.vdw.Rmin2, Math.Abs(j.vdw.Epsilon), j_vdw14_rmin2, Math.Abs(j_vdw14_eps)   // some force-fields use positive eps
+                    , intertype
+                    );
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
 /// c                                                                           */

@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
+using static HTLib2.Bioinfo.Tinker.Prm;
 
 namespace HTLib2.Bioinfo
 {
@@ -11,6 +13,15 @@ namespace HTLib2.Bioinfo
         {
             public partial class echg
             {
+                [MethodImpl(MethodImplOptions.AggressiveInlining)]
+                public static double echarge
+                    ( (double[] coord, Tinker.Prm.Charge charge) i
+                    , (double[] coord, Tinker.Prm.Charge charge) j
+                    , InterType intertype
+                    )
+                {
+                    return echarge(i.coord, i.charge.pch, j.coord, j.charge.pch, intertype);
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // This is the direct pair branch with charge centers equal to the supplied sites.
@@ -84,8 +95,8 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine echarge0a                                                   */  public static double echarge
-/*       use atoms                                                              */      ( double[] coord_i, double[] coord_j
-/*       use bound                                                              */      , double    pchg_i, double    pchg_j
+/*       use atoms                                                              */      ( double[] coord_i, double pchg_i
+/*       use bound                                                              */      , double[] coord_j, double pchg_j
 /*       use cell                                                               */      , InterType intertype
 /*       use charge                                                             */      )
 /*       use chgpot                                                             */  {

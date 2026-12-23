@@ -16,21 +16,19 @@ namespace HTLib2.Bioinfo
             {
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
                 public static void echarge2
-                    ( double[] coord_i, double[] coord_j
-                    , double    pchg_i, double    pchg_j
+                    ( (double[] coord, Tinker.Prm.Charge charge) i
+                    , (double[] coord, Tinker.Prm.Charge charge) j
                     , InterType intertype
-                    , double electric
                     , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
                     , ref SMatrix3x3 j_hess_i, ref SMatrix3x3 j_hess_j
                     )
                 {
                     SMatrix3x3 i0_hess_i0 = default, i0_hess_j0 = default;
                     echarge2
-                    ( coord_i, coord_j
-                    , pchg_i, pchg_j
+                    ( i.coord, i.charge.pch
+                    , j.coord, j.charge.pch
                     , intertype
                     , ref i0_hess_i0, ref i0_hess_j0
-                    , electric
                     );
                     i_hess_i.UpdateByAdd(i0_hess_i0);
                     i_hess_j.UpdateByAdd(i0_hess_j0);
@@ -96,14 +94,13 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine echarge2a (i)                                               */  public static void echarge2
-/*       use atoms                                                              */      ( double[] coord_i, double[] coord_j
-/*       use bound                                                              */      , double pchg_i, double pchg_j
+/*       use atoms                                                              */      ( double[] coord_i, double pchg_i
+/*       use bound                                                              */      , double[] coord_j, double pchg_j
 /*       use cell                                                               */      , InterType intertype
 /*       use charge                                                             */      , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
-/*       use chgpot                                                             */      , double electric
-/*       use couple                                                             */      )
-/*       use group                                                              */  {
-/*                                                                              */      double x_i = coord_i[0];
+/*       use chgpot                                                             */      )
+/*       use couple                                                             */  {
+/*       use group                                                              */      double x_i = coord_i[0];
 /*       use hessn                                                              */      double y_i = coord_i[1];
 /*       use shunt                                                              */      double z_i = coord_i[2];
 /*       implicit none                                                          */      double x_k = coord_j[0]; double x_kc = coord_j[0];

@@ -13,57 +13,18 @@ namespace HTLib2.Bioinfo
             public partial class echg
             {
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static (SVector3 forc_i, SVector3 forc_j, double enrg) echarge1
-                    ( double[] coord_i, double[] coord_j
-                    , double    pchg_i, double    pchg_j
-                    , InterType intertype
-                    )
-                {
-                    SVector3 forc_i = default;
-                    SVector3 forc_j = default;
-                    double   enrg   = default;
-                    echarge1
-                    ( coord_i, coord_j
-                    , pchg_i,  pchg_j
-                    , intertype
-                    , ref forc_i, ref forc_j, ref enrg
-                    , electric
-                    );
-                    return (forc_i, forc_j, enrg);
-                }
-                [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static (SVector3 forc_i, SVector3 forc_j, double enrg) echarge1
-                    ( double[] coord_i, double[] coord_j
-                    , double    pchg_i, double    pchg_j
-                    , InterType intertype
-                    , double electric
-                    )
-                {
-                    SVector3 forc_i = default;
-                    SVector3 forc_j = default;
-                    double   enrg   = default;
-                    echarge1
-                    ( coord_i, coord_j
-                    , pchg_i,  pchg_j
-                    , intertype
-                    , ref forc_i, ref forc_j, ref enrg
-                    , electric
-                    );
-                    return (forc_i, forc_j, enrg);
-                }
                 public static void echarge1
-                    ( double[] coord_i, double[] coord_j
-                    , double    pchg_i, double    pchg_j
+                    ( (double[] coord, Tinker.Prm.Charge charge) i
+                    , (double[] coord, Tinker.Prm.Charge charge) j
                     , InterType intertype
                     , ref SVector3 grad_i, ref SVector3 grad_j, ref double enrg
                     )
                 {
                     echarge1
-                    ( coord_i, coord_j
-                    , pchg_i, pchg_j
+                    ( i.coord, i.charge.pch
+                    , j.coord, j.charge.pch
                     , intertype
                     , ref grad_i, ref grad_j, ref enrg
-                    , electric
                     );
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
@@ -142,11 +103,11 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine echarge1a                                                   */  public static void echarge1
-/*       use atoms                                                              */      ( double[] coord_i, double[] coord_j
-/*       use bound                                                              */      , double    pchg_i, double    pchg_j
+/*       use atoms                                                              */      ( double[] coord_i, double pchg_i
+/*       use bound                                                              */      , double[] coord_j, double pchg_j
 /*       use cell                                                               */      , InterType intertype
 /*       use charge                                                             */      , ref SVector3 grad_i, ref SVector3 grad_j, ref double enrg
-/*       use chgpot                                                             */      , double electric )
+/*       use chgpot                                                             */      )
 /*       use couple                                                             */  {
 /*       use deriv                                                              */      double x_i = coord_i[0];
 /*       use energi                                                             */      double y_i = coord_i[1];

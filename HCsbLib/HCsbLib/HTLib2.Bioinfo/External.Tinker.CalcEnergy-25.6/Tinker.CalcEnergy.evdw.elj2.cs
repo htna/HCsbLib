@@ -14,17 +14,21 @@ namespace HTLib2.Bioinfo
             {
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
                 public static void elj2
-                    ( double[]  coord_i, double rmin2_i, double epsilon_i, double rmin2_14_i, double eps_14_i
-                    , double[]  coord_j, double rmin2_j, double epsilon_j, double rmin2_14_j, double eps_14_j
+                    ( (double[] coord, Tinker.Prm.Vdw vdw, Tinker.Prm.Vdw14 vdw14) i
+                    , (double[] coord, Tinker.Prm.Vdw vdw, Tinker.Prm.Vdw14 vdw14) j
                     , InterType intertype
                     , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
                     , ref SMatrix3x3 j_hess_i, ref SMatrix3x3 j_hess_j
                     )
                 {
                     SMatrix3x3 i0_hess_i0 = default, i0_hess_j0 = default;
+                    double i_vdw14_rmin2 = (i.vdw14 != null) ? i.vdw14.Rmin2_14 : i.vdw.Rmin2;
+                    double i_vdw14_eps   = (i.vdw14 != null) ? i.vdw14.Eps_14   : i.vdw.Epsilon;
+                    double j_vdw14_rmin2 = (j.vdw14 != null) ? j.vdw14.Rmin2_14 : j.vdw.Rmin2;
+                    double j_vdw14_eps   = (j.vdw14 != null) ? j.vdw14.Eps_14   : j.vdw.Epsilon;
                     elj2
-                    ( coord_i, rmin2_i, epsilon_i, rmin2_14_i, eps_14_i
-                    , coord_j, rmin2_j, epsilon_j, rmin2_14_j, eps_14_j
+                    ( i.coord, i.vdw.Rmin2, Math.Abs(i.vdw.Epsilon), i_vdw14_rmin2, Math.Abs(i_vdw14_eps)   // some force-fields use positive eps
+                    , j.coord, j.vdw.Rmin2, Math.Abs(j.vdw.Epsilon), j_vdw14_rmin2, Math.Abs(j_vdw14_eps)   // some force-fields use positive eps
                     , intertype
                     , ref i0_hess_i0, ref i0_hess_j0
                     );
