@@ -13,20 +13,20 @@ namespace HTLib2.Bioinfo
             public partial class evdw
             {
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static SMatrix3x3 elj2
+                public static (SMatrix3x3 i_hess_i, SMatrix3x3 i_hess_j) elj2
                     ( double[]  coord_i, double rmin2_i, double epsilon_i, double rmin2_14_i, double eps_14_i
                     , double[]  coord_j, double rmin2_j, double epsilon_j, double rmin2_14_j, double eps_14_j
                     , InterType intertype
                     )
                 {
-                    SMatrix3x3 i_hess_j = default;
+                    SMatrix3x3 i_hess_i = default, i_hess_j = default;
                     elj2
                     ( coord_i, rmin2_i, epsilon_i, rmin2_14_i, eps_14_i
                     , coord_j, rmin2_j, epsilon_j, rmin2_14_j, eps_14_j
                     , intertype
-                    , ref i_hess_j
+                    , ref i_hess_i, ref i_hess_j
                     );
-                    return i_hess_j;
+                    return (i_hess_i, i_hess_j);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
@@ -82,7 +82,7 @@ namespace HTLib2.Bioinfo
 /*       use atomid                                                             */      ( double[]  coord_i, double rmin2_i, double epsilon_i, double rmin2_14_i, double eps_14_i
 /*       use atoms                                                              */      , double[]  coord_j, double rmin2_j, double epsilon_j, double rmin2_14_j, double eps_14_j
 /*       use bound                                                              */      , InterType intertype
-/*       use cell                                                               */      , ref SMatrix3x3 i_hess_j
+/*       use cell                                                               */      , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
 /*       use couple                                                             */      )
 /*       use group                                                              */  {
 /*       use hessn                                                              */      double xred_k = coord_j[0];
@@ -283,16 +283,16 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c     increment diagonal and off-diagonal Hessian elements                  */
 /// c                                                                           */
-/*                   if (i .eq. iatom) then                                     */          i_hess_j[0,0] -= term[0,0];
-/*                      if (i.eq.iv .and. k.eq.kv) then                         */          i_hess_j[0,1] -= term[0,1];
-/*                         do j = 1, 3                                          */          i_hess_j[0,2] -= term[0,2];
-/*                            hessx(j,i) = hessx(j,i) + term(1,j)               */          i_hess_j[1,0] -= term[1,0];
-/*                            hessy(j,i) = hessy(j,i) + term(2,j)               */          i_hess_j[1,1] -= term[1,1];
-/*                            hessz(j,i) = hessz(j,i) + term(3,j)               */          i_hess_j[1,2] -= term[1,2];
-/*                            hessx(j,k) = hessx(j,k) - term(1,j)               */          i_hess_j[2,0] -= term[2,0];
-/*                            hessy(j,k) = hessy(j,k) - term(2,j)               */          i_hess_j[2,1] -= term[2,1];
-/*                            hessz(j,k) = hessz(j,k) - term(3,j)               */          i_hess_j[2,2] -= term[2,2];
-/*                         end do                                               */
+/*                   if (i .eq. iatom) then                                     */
+/*                      if (i.eq.iv .and. k.eq.kv) then                         */
+/*                         do j = 1, 3                                          */          for(int j=0; j<3; j++) {
+/*                            hessx(j,i) = hessx(j,i) + term(1,j)               */              i_hess_i[1-1,j] = i_hess_i[1-1,j] + term[1-1,j];
+/*                            hessy(j,i) = hessy(j,i) + term(2,j)               */              i_hess_i[2-1,j] = i_hess_i[2-1,j] + term[2-1,j];
+/*                            hessz(j,i) = hessz(j,i) + term(3,j)               */              i_hess_i[3-1,j] = i_hess_i[3-1,j] + term[3-1,j];
+/*                            hessx(j,k) = hessx(j,k) - term(1,j)               */              i_hess_j[1-1,j] = i_hess_j[1-1,j] - term[1-1,j];
+/*                            hessy(j,k) = hessy(j,k) - term(2,j)               */              i_hess_j[2-1,j] = i_hess_j[2-1,j] - term[2-1,j];
+/*                            hessz(j,k) = hessz(j,k) - term(3,j)               */              i_hess_j[3-1,j] = i_hess_j[3-1,j] - term[3-1,j];
+/*                         end do                                               */          }
 /*                      else if (k .eq. kv) then                                */
 /*                         do j = 1, 3                                          */
 /*                            hessx(j,i) = hessx(j,i) + term(1,j)*redi2         */

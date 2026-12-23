@@ -13,9 +13,10 @@ namespace HTLib2.Bioinfo
             {
                 public static void ebond2
                     ( double[] coord_i, double[] coord_j, Tinker.Prm.Bond bond
-                    , ref SMatrix3x3 i_hess_j )
+                    , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
+                    )
                 {
-                    ebond2(coord_i, coord_j, bond.Kb, bond.b0, ref i_hess_j );
+                    ebond2(coord_i, coord_j, bond.Kb, bond.b0, ref i_hess_i, ref i_hess_j);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
@@ -40,7 +41,7 @@ namespace HTLib2.Bioinfo
 /*       subroutine ebond2 (i)                                                  */  public static void ebond2
 /*       use atmlst                                                             */      ( double[] coord_i, double[] coord_j
 /*       use atoms                                                              */      , double bond_Kb, double bond_b0
-/*       use bndpot                                                             */      , ref SMatrix3x3 i_hess_j
+/*       use bndpot                                                             */      , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
 /*       use bndstr                                                             */      )
 /*       use bound                                                              */  {
 /*                                                                              */      double x_ia = coord_i[0];
@@ -142,15 +143,15 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c     increment diagonal and off-diagonal Hessian elements                  */
 /// c                                                                           */
-/*             do j = 1, 3                                                      */      i_hess_j[0,0] -= d2e[0,0];
-/*                hessx(j,ia) = hessx(j,ia) + d2e(1,j)                          */      i_hess_j[0,1] -= d2e[0,1];
-/*                hessy(j,ia) = hessy(j,ia) + d2e(2,j)                          */      i_hess_j[0,2] -= d2e[0,2];
-/*                hessz(j,ia) = hessz(j,ia) + d2e(3,j)                          */      i_hess_j[1,0] -= d2e[1,0];
-/*                hessx(j,ib) = hessx(j,ib) - d2e(1,j)                          */      i_hess_j[1,1] -= d2e[1,1];
-/*                hessy(j,ib) = hessy(j,ib) - d2e(2,j)                          */      i_hess_j[1,2] -= d2e[1,2];
-/*                hessz(j,ib) = hessz(j,ib) - d2e(3,j)                          */      i_hess_j[2,0] -= d2e[2,0];
-/*             end do                                                           */      i_hess_j[2,1] -= d2e[2,1];
-/*          end if                                                              */      i_hess_j[2,2] -= d2e[2,2];
+/*             do j = 1, 3                                                      */      for(int j=0; j<3; j++) {
+/*                hessx(j,ia) = hessx(j,ia) + d2e(1,j)                          */          i_hess_i[1-1,j] = i_hess_i[1-1,j] + d2e[1-1,j];
+/*                hessy(j,ia) = hessy(j,ia) + d2e(2,j)                          */          i_hess_i[2-1,j] = i_hess_i[2-1,j] + d2e[2-1,j];
+/*                hessz(j,ia) = hessz(j,ia) + d2e(3,j)                          */          i_hess_i[3-1,j] = i_hess_i[3-1,j] + d2e[3-1,j];
+/*                hessx(j,ib) = hessx(j,ib) - d2e(1,j)                          */          i_hess_j[1-1,j] = i_hess_j[1-1,j] - d2e[1-1,j];
+/*                hessy(j,ib) = hessy(j,ib) - d2e(2,j)                          */          i_hess_j[2-1,j] = i_hess_j[2-1,j] - d2e[2-1,j];
+/*                hessz(j,ib) = hessz(j,ib) - d2e(3,j)                          */          i_hess_j[3-1,j] = i_hess_j[3-1,j] - d2e[3-1,j];
+/*             end do                                                           */      }
+/*          end if                                                              */
 /*       end do                                                                 */
 /*       return                                                                 */
 /*       end                                                                    */  }

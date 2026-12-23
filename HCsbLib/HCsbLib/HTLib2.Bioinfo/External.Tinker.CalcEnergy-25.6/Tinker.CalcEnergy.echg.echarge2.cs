@@ -15,52 +15,52 @@ namespace HTLib2.Bioinfo
             public partial class echg
             {
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static SMatrix3x3 echarge2
+                public static (SMatrix3x3 i_hess_i, SMatrix3x3 i_hess_j) echarge2
                     ( double[] coord_i, double[] coord_j
                     , double    pchg_i, double    pchg_j
                     , InterType intertype
                     )
                 {
-                    SMatrix3x3 i_hess_j = default;
+                    SMatrix3x3 i_hess_i = default, i_hess_j = default;
                     echarge2
                     ( coord_i, coord_j
                     , pchg_i, pchg_j
                     , intertype
-                    , ref i_hess_j
+                    , ref i_hess_i, ref i_hess_j
                     );
-                    return i_hess_j;
+                    return (i_hess_i, i_hess_j);
                 }
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static SMatrix3x3 echarge2
+                public static (SMatrix3x3 i_hess_i, SMatrix3x3 i_hess_j) echarge2
                     ( double[] coord_i, double[] coord_j
                     , double    pchg_i, double    pchg_j
                     , InterType intertype
                     , double electric
                     )
                 {
-                    SMatrix3x3 i_hess_j = default;
+                    SMatrix3x3 i_hess_i = default, i_hess_j = default;
                     echarge2
                     ( coord_i, coord_j
                     , pchg_i, pchg_j
                     , intertype
-                    , ref i_hess_j
+                    , ref i_hess_i, ref i_hess_j
                     , electric
                     );
-                    return i_hess_j;
+                    return (i_hess_i, i_hess_j);
                 }
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
                 public static void echarge2
                     ( double[] coord_i, double[] coord_j
                     , double    pchg_i, double    pchg_j
                     , InterType intertype
-                    , ref SMatrix3x3 i_hess_j
+                    , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
                     )
                 {
                     echarge2
                     ( coord_i, coord_j
                     , pchg_i, pchg_j
                     , intertype
-                    , ref i_hess_j
+                    , ref i_hess_i, ref i_hess_j
                     , electric
                     );
                 }
@@ -126,7 +126,7 @@ namespace HTLib2.Bioinfo
 /*       use atoms                                                              */      ( double[] coord_i, double[] coord_j
 /*       use bound                                                              */      , double pchg_i, double pchg_j
 /*       use cell                                                               */      , InterType intertype
-/*       use charge                                                             */      , ref SMatrix3x3 i_hess_j
+/*       use charge                                                             */      , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
 /*       use chgpot                                                             */      , double electric
 /*       use couple                                                             */      )
 /*       use group                                                              */  {
@@ -306,9 +306,9 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /*                do j = 1, 3                                                   */          for(int j=0; j<3; j++)
 /*                                                                              */          {
-/*                   hessx(j,i) = hessx(j,i) + term(1,j)                        */
-/*                   hessy(j,i) = hessy(j,i) + term(2,j)                        */
-/*                   hessz(j,i) = hessz(j,i) + term(3,j)                        */
+/*                   hessx(j,i) = hessx(j,i) + term(1,j)                        */              i_hess_i[1-1,j] = i_hess_i[1-1,j] + term[1-1,j];
+/*                   hessy(j,i) = hessy(j,i) + term(2,j)                        */              i_hess_i[2-1,j] = i_hess_i[2-1,j] + term[2-1,j];
+/*                   hessz(j,i) = hessz(j,i) + term(3,j)                        */              i_hess_i[3-1,j] = i_hess_i[3-1,j] + term[3-1,j];
 /*                   hessx(j,k) = hessx(j,k) - term(1,j)                        */              i_hess_j[1-1,j] = i_hess_j[1-1,j] - term[1-1,j];
 /*                   hessy(j,k) = hessy(j,k) - term(2,j)                        */              i_hess_j[2-1,j] = i_hess_j[2-1,j] - term[2-1,j];
 /*                   hessz(j,k) = hessz(j,k) - term(3,j)                        */              i_hess_j[3-1,j] = i_hess_j[3-1,j] - term[3-1,j];
