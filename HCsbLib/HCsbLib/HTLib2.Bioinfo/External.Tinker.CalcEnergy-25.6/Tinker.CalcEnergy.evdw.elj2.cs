@@ -85,12 +85,9 @@ namespace HTLib2.Bioinfo
 /*       use cell                                                               */      , ref SMatrix3x3 i_hess_j
 /*       use couple                                                             */      )
 /*       use group                                                              */  {
-/*                                                                              */      double xred_k = coord_j[0];
-/*                                                                              */      double yred_k = coord_j[1];
-/*                                                                              */      double zred_k = coord_j[2];
-/*       use hessn                                                              */
-/*       use shunt                                                              */
-/*       use vdw                                                                */
+/*       use hessn                                                              */      double xred_k = coord_j[0];
+/*       use shunt                                                              */      double yred_k = coord_j[1];
+/*       use vdw                                                                */      double zred_k = coord_j[2];
 /*       use vdwpot                                                             */
 /*       implicit none                                                          */
 /*       integer i,j,k                                                          */

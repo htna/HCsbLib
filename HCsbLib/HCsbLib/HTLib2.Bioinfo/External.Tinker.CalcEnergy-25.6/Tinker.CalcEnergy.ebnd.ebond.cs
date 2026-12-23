@@ -42,14 +42,10 @@ namespace HTLib2.Bioinfo
 /*       use bound                                                              */  {
 /*                                                                              */      double x_ia = coordi[0];
 /*                                                                              */      double y_ia = coordi[1];
-/*                                                                              */      double z_ia = coordi[2];
-/*                                                                              */      double x_ib = coordj[0];
-/*                                                                              */      double y_ib = coordj[1];
-/*                                                                              */      double z_ib = coordj[2];
-/*       use energi                                                             */
-/*       use group                                                              */
-/*       use usage                                                              */
-/*       implicit none                                                          */
+/*       use energi                                                             */      double z_ia = coordi[2];
+/*       use group                                                              */      double x_ib = coordj[0];
+/*       use usage                                                              */      double y_ib = coordj[1];
+/*       implicit none                                                          */      double z_ib = coordj[2];
 /*       integer i,ia,ib                                                        */
 /*       real*8 e,ideal,force                                                   */      double e,ideal,force;
 /*       real*8 expterm,bde                                                     */

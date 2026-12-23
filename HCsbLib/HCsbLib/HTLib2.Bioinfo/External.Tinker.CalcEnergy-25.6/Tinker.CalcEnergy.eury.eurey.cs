@@ -42,14 +42,10 @@ namespace HTLib2.Bioinfo
 /*       use group                                                              */  {
 /*                                                                              */      double x_ia = coord_a[0];
 /*                                                                              */      double y_ia = coord_a[1];
-/*                                                                              */      double z_ia = coord_a[2];
-/*                                                                              */      double x_ic = coord_c[0];
-/*                                                                              */      double y_ic = coord_c[1];
-/*                                                                              */      double z_ic = coord_c[2];
-/*       use urey                                                               */
-/*       use urypot                                                             */
-/*       use usage                                                              */
-/*       implicit none                                                          */
+/*       use urey                                                               */      double z_ia = coord_a[2];
+/*       use urypot                                                             */      double x_ic = coord_c[0];
+/*       use usage                                                              */      double y_ic = coord_c[1];
+/*       implicit none                                                          */      double z_ic = coord_c[2];
 /*       integer i,ia,ic                                                        */
 /*       real*8 e,ideal,force                                                   */      double e,ideal,force;
 /*       real*8 dt,dt2,fgrp                                                     */      double dt,dt2;

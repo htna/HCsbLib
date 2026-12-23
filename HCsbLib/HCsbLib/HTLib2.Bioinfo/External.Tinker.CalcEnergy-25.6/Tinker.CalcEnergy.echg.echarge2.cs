@@ -131,16 +131,11 @@ namespace HTLib2.Bioinfo
 /*       use couple                                                             */      )
 /*       use group                                                              */  {
 /*                                                                              */      double x_i = coord_i[0];
-/*                                                                              */      double y_i = coord_i[1];
-/*                                                                              */      double z_i = coord_i[2];
-/*                                                                              */      double x_k = coord_j[0]; double x_kc = coord_j[0];
-/*                                                                              */      double y_k = coord_j[1]; double y_kc = coord_j[1];
-/*                                                                              */      double z_k = coord_j[2]; double z_kc = coord_j[2];
-/*       use hessn                                                              */
-/*       use shunt                                                              */
-/*       implicit none                                                          */
-/*       integer i,j,k,kk                                                       */
-/*       integer in,ic,kn,kc                                                    */
+/*       use hessn                                                              */      double y_i = coord_i[1];
+/*       use shunt                                                              */      double z_i = coord_i[2];
+/*       implicit none                                                          */      double x_k = coord_j[0]; double x_kc = coord_j[0];
+/*       integer i,j,k,kk                                                       */      double y_k = coord_j[1]; double y_kc = coord_j[1];
+/*       integer in,ic,kn,kc                                                    */      double z_k = coord_j[2]; double z_kc = coord_j[2];
 /*       integer jcell                                                          */
 /*       real*8 e,de,d2e                                                        */      double e,de,d2e;
 /*       real*8 fi,fik,fgrp                                                     */      double fi,fik,fgrp;

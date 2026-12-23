@@ -110,12 +110,9 @@ namespace HTLib2.Bioinfo
 /*       use cell                                                               */      , ref SVector3 forc_i, ref SVector3 forc_j, ref double enrg
 /*       use couple                                                             */      )
 /*       use deriv                                                              */  {
-/*                                                                              */      double xred_k = coord_j[0];
-/*                                                                              */      double yred_k = coord_j[1];
-/*                                                                              */      double zred_k = coord_j[2];
-/*       use energi                                                             */
-/*       use group                                                              */
-/*       use mutant                                                             */
+/*       use energi                                                             */      double xred_k = coord_j[0];
+/*       use group                                                              */      double yred_k = coord_j[1];
+/*       use mutant                                                             */      double zred_k = coord_j[2];
 /*       use shunt                                                              */
 /*       use usage                                                              */
 /*       use vdw                                                                */

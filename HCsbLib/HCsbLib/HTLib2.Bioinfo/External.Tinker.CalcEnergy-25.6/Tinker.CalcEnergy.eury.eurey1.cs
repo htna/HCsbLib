@@ -43,18 +43,12 @@ namespace HTLib2.Bioinfo
 /*       use bound                                                              */      , double ureybrad_Kub, double ureybrad_S0
 /*       use deriv                                                              */      , ref SVector3 forc_a, ref SVector3 forc_c, ref double enrg)
 /*       use energi                                                             */  {
-/*                                                                              */      double x_ia = coord_a[0];
-/*                                                                              */      double y_ia = coord_a[1];
-/*                                                                              */      double z_ia = coord_a[2];
-/*                                                                              */      double x_ic = coord_c[0];
-/*                                                                              */      double y_ic = coord_c[1];
-/*                                                                              */      double z_ic = coord_c[2];
-/*       use group                                                              */
-/*       use urey                                                               */
-/*       use urypot                                                             */
-/*       use usage                                                              */
-/*       use virial                                                             */
-/*       implicit none                                                          */
+/*       use group                                                              */      double x_ia = coord_a[0];
+/*       use urey                                                               */      double y_ia = coord_a[1];
+/*       use urypot                                                             */      double z_ia = coord_a[2];
+/*       use usage                                                              */      double x_ic = coord_c[0];
+/*       use virial                                                             */      double y_ic = coord_c[1];
+/*       implicit none                                                          */      double z_ic = coord_c[2];
 /*       integer i,ia,ic                                                        */
 /*       real*8 e,de                                                            */      double e,de;
 /*       real*8 ideal,force                                                     */      double ideal,force;

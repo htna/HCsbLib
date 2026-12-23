@@ -82,12 +82,9 @@ namespace HTLib2.Bioinfo
 /*       use bound                                                              */      , InterType intertype
 /*       use cell                                                               */      )
 /*       use couple                                                             */  {
-/*                                                                              */      double xred_k = coord_j[0];
-/*                                                                              */      double yred_k = coord_j[1];
-/*                                                                              */      double zred_k = coord_j[2];
-/*       use energi                                                             */
-/*       use group                                                              */
-/*       use mutant                                                             */
+/*       use energi                                                             */      double xred_k = coord_j[0];
+/*       use group                                                              */      double yred_k = coord_j[1];
+/*       use mutant                                                             */      double zred_k = coord_j[2];
 /*       use shunt                                                              */
 /*       use usage                                                              */
 /*       use vdw                                                                */

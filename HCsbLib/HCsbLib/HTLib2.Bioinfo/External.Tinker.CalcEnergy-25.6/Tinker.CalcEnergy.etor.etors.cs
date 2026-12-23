@@ -97,8 +97,7 @@ namespace HTLib2.Bioinfo
 /*       use tors                                                               */      , double Kchi5, double delta5 // for (n == 1)
 /*       use usage                                                              */      , double Kchi6, double delta6 // for (n == 1)
 /*       implicit none                                                          */      )
-/*                                                                              */  {
-/*       integer i,ia,ib,ic,id                                                  */
+/*       integer i,ia,ib,ic,id                                                  */  {
 /*       real*8 e,eps,rcb,fgrp                                                  */      double e=0,eps,rcb;
 /*       real*8 xt,yt,zt,rt2                                                    */      double xt,yt,zt,rt2;
 /*       real*8 xu,yu,zu,ru2                                                    */      double xu,yu,zu,ru2;

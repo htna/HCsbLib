@@ -89,18 +89,12 @@ namespace HTLib2.Bioinfo
 /*       use cell                                                               */      , InterType intertype
 /*       use charge                                                             */      )
 /*       use chgpot                                                             */  {
-/*       use couple                                                             */
-/*       use energi                                                             */
-/*       use group                                                              */
-/*       use shunt                                                              */
-/*       use usage                                                              */
-/*       implicit none                                                          */
-/*                                                                              */      double x_i = coord_i[0];
-/*                                                                              */      double y_i = coord_i[1];
-/*                                                                              */      double z_i = coord_i[2];
-/*                                                                              */      double x_k = coord_j[0]; double x_kc = coord_j[0];
-/*                                                                              */      double y_k = coord_j[1]; double y_kc = coord_j[1];
-/*                                                                              */      double z_k = coord_j[2]; double z_kc = coord_j[2];
+/*       use couple                                                             */      double x_i = coord_i[0];
+/*       use energi                                                             */      double y_i = coord_i[1];
+/*       use group                                                              */      double z_i = coord_i[2];
+/*       use shunt                                                              */      double x_k = coord_j[0]; double x_kc = coord_j[0];
+/*       use usage                                                              */      double y_k = coord_j[1]; double y_kc = coord_j[1];
+/*       implicit none                                                          */      double z_k = coord_j[2]; double z_kc = coord_j[2];
 /*       integer i,j,k                                                          */
 /*       integer ii,in,ic                                                       */
 /*       integer kk,kn,kc                                                       */

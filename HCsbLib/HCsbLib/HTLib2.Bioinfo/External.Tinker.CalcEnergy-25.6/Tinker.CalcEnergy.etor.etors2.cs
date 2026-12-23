@@ -115,10 +115,8 @@ namespace HTLib2.Bioinfo
 /*                                                                              */      , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic, ref SMatrix3x3 ib_hess_id
 /*                                                                              */      , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic, ref SMatrix3x3 ic_hess_id
 /*                                                                              */      , ref SMatrix3x3 id_hess_ia, ref SMatrix3x3 id_hess_ib, ref SMatrix3x3 id_hess_ic, ref SMatrix3x3 id_hess_id
-/*                                                                              */      )
-/*                                                                              */  {
-/*       integer i,ktors                                                        */
-/*       integer ia,ib,ic,id                                                    */
+/*       integer i,ktors                                                        */      )
+/*       integer ia,ib,ic,id                                                    */  {
 /*       real*8 eps,fgrp                                                        */      double eps,fgrp;
 /*       real*8 dedphi,d2edphi2                                                 */      double dedphi,d2edphi2;
 /*       real*8 v1,v2,v3,v4,v5,v6                                               */      double v1,v2,v3,v4,v5,v6;

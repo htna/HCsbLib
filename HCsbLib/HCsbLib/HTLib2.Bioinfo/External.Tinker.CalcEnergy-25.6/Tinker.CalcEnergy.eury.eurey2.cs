@@ -45,14 +45,10 @@ namespace HTLib2.Bioinfo
 /*       use group                                                              */  {
 /*                                                                              */      double x_ia = coord_a[0];
 /*                                                                              */      double y_ia = coord_a[1];
-/*                                                                              */      double z_ia = coord_a[2];
-/*                                                                              */      double x_ic = coord_c[0];
-/*                                                                              */      double y_ic = coord_c[1];
-/*                                                                              */      double z_ic = coord_c[2];
-/*       use hessn                                                              */
-/*       use urey                                                               */
-/*       use urypot                                                             */
-/*       implicit none                                                          */
+/*       use hessn                                                              */      double z_ia = coord_a[2];
+/*       use urey                                                               */      double x_ic = coord_c[0];
+/*       use urypot                                                             */      double y_ic = coord_c[1];
+/*       implicit none                                                          */      double z_ic = coord_c[2];
 /*       integer i,j,ia,ic,iurey                                                */
 /*       real*8 ideal,force,fgrp                                                */      double ideal,force;
 /*       real*8 xac,yac,zac                                                     */      double xac,yac,zac;

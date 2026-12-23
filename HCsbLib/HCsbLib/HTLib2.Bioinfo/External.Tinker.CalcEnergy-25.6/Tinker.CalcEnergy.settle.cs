@@ -728,14 +728,10 @@ namespace HTLib2.Bioinfo
 /*                                                                              */      double z_ib = coord_h1[2];
 /*                                                                              */      double x_ic = coord_h2[0];
 /*                                                                              */      double y_ic = coord_h2[1];
-/*                                                                              */      double z_ic = coord_h2[2];
-/*                                                                              */      ref double x_id = ref coord_m.v0;
-/*                                                                              */      ref double y_id = ref coord_m.v1;
-/*                                                                              */      ref double z_id = ref coord_m.v2;
-/*       integer i                                                              */
-/*       integer ia,ib,ic,id                                                    */
-/*       real*8 dt                                                              */
-/*       real*8 oterm,hterm                                                     */
+/*       integer i                                                              */      double z_ic = coord_h2[2];
+/*       integer ia,ib,ic,id                                                    */      ref double x_id = ref coord_m.v0;
+/*       real*8 dt                                                              */      ref double y_id = ref coord_m.v1;
+/*       real*8 oterm,hterm                                                     */      ref double z_id = ref coord_m.v2;
 /// c                                                                           */
 /// c                                                                           */
 /// c     OpenMP directives for the major loop structure                        */

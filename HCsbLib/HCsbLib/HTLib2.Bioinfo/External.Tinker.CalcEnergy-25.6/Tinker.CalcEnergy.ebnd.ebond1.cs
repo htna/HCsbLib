@@ -43,18 +43,12 @@ namespace HTLib2.Bioinfo
 /*       use bndpot                                                             */      , double bond_Kb, double bond_b0
 /*       use bndstr                                                             */      , ref SVector3 forci, ref SVector3 forcj, ref double enrg)
 /*       use bound                                                              */  {
-/*                                                                              */      double x_ia = coordi[0];
-/*                                                                              */      double y_ia = coordi[1];
-/*                                                                              */      double z_ia = coordi[2];
-/*                                                                              */      double x_ib = coordj[0];
-/*                                                                              */      double y_ib = coordj[1];
-/*                                                                              */      double z_ib = coordj[2];
-/*       use deriv                                                              */
-/*       use energi                                                             */
-/*       use group                                                              */
-/*       use usage                                                              */
-/*       use virial                                                             */
-/*       implicit none                                                          */
+/*       use deriv                                                              */      double x_ia = coordi[0];
+/*       use energi                                                             */      double y_ia = coordi[1];
+/*       use group                                                              */      double z_ia = coordi[2];
+/*       use usage                                                              */      double x_ib = coordj[0];
+/*       use virial                                                             */      double y_ib = coordj[1];
+/*       implicit none                                                          */      double z_ib = coordj[2];
 /*       integer i,ia,ib                                                        */
 /*       real*8 e,ideal,force                                                   */      double e,ideal,force;
 /*       real*8 expterm,bde,fgrp                                                */

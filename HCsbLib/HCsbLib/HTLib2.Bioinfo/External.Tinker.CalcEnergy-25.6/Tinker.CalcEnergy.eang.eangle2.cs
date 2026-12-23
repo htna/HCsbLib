@@ -202,8 +202,8 @@ namespace HTLib2.Bioinfo
 /*       use atoms                                                              */      , ref SMatrix3x3 ia_hess_ia, ref SMatrix3x3 ia_hess_ib, ref SMatrix3x3 ia_hess_ic
 /*       use bound                                                              */      , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic
 /*       use group                                                              */      , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic
-/*       use hessn                                                              */  ) {
-/*       use math                                                               */
+/*       use hessn                                                              */      )
+/*       use math                                                               */  {
 /*       implicit none                                                          */
 /*       integer i,iatom                                                        */
 /*       integer ia,ib,ic                                                       */

@@ -156,10 +156,8 @@ namespace HTLib2.Bioinfo
 /*       use virial                                                             */      double x_k = coord_j[0]; double x_kc = coord_j[0];
 /*       implicit none                                                          */      double y_k = coord_j[1]; double y_kc = coord_j[1];
 /*                                                                              */      double z_k = coord_j[2]; double z_kc = coord_j[2];
-/*                                                                              */      ref SVector3 dec_k  = ref forc_j;
-/*                                                                              */      ref SVector3 dec_kc = ref forc_j;
-/*       integer i,j,k                                                          */
-/*       integer ii,in,ic                                                       */
+/*       integer i,j,k                                                          */      ref SVector3 dec_k  = ref forc_j;
+/*       integer ii,in,ic                                                       */      ref SVector3 dec_kc = ref forc_j;
 /*       integer kk,kn,kc                                                       */
 /*       real*8 e,fgrp,de,dc                                                    */      double e,de,dc          ;
 /*       real*8 f,fi,fik                                                        */      double f,fi,fik         ;
