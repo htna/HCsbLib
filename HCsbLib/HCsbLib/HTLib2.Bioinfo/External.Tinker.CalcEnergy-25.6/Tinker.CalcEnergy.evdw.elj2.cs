@@ -13,20 +13,25 @@ namespace HTLib2.Bioinfo
             public partial class evdw
             {
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static (SMatrix3x3 i_hess_i, SMatrix3x3 i_hess_j) elj2
+                public static void elj2
                     ( double[]  coord_i, double rmin2_i, double epsilon_i, double rmin2_14_i, double eps_14_i
                     , double[]  coord_j, double rmin2_j, double epsilon_j, double rmin2_14_j, double eps_14_j
                     , InterType intertype
+                    , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
+                    , ref SMatrix3x3 j_hess_i, ref SMatrix3x3 j_hess_j
                     )
                 {
-                    SMatrix3x3 i_hess_i = default, i_hess_j = default;
+                    SMatrix3x3 i0_hess_i0 = default, i0_hess_j0 = default;
                     elj2
                     ( coord_i, rmin2_i, epsilon_i, rmin2_14_i, eps_14_i
                     , coord_j, rmin2_j, epsilon_j, rmin2_14_j, eps_14_j
                     , intertype
-                    , ref i_hess_i, ref i_hess_j
+                    , ref i0_hess_i0, ref i0_hess_j0
                     );
-                    return (i_hess_i, i_hess_j);
+                    i_hess_i.UpdateByAdd(i0_hess_i0);
+                    i_hess_j.UpdateByAdd(i0_hess_j0);
+                    j_hess_i.UpdateByAdd(i0_hess_j0.Tr());
+                    j_hess_j.UpdateByAdd(i0_hess_i0);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.

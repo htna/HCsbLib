@@ -14,9 +14,15 @@ namespace HTLib2.Bioinfo
                 public static void ebond2
                     ( double[] coord_i, double[] coord_j, Tinker.Prm.Bond bond
                     , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
+                    , ref SMatrix3x3 j_hess_i, ref SMatrix3x3 j_hess_j
                     )
                 {
-                    ebond2(coord_i, coord_j, bond.Kb, bond.b0, ref i_hess_i, ref i_hess_j);
+                    SMatrix3x3 i0_hess_i0 = default, i0_hess_j0 = default;
+                    ebond2(coord_i, coord_j, bond.Kb, bond.b0, ref i0_hess_i0, ref i0_hess_j0);
+                    i_hess_i.UpdateByAdd(i0_hess_i0);
+                    i_hess_j.UpdateByAdd(i0_hess_j0);
+                    j_hess_i.UpdateByAdd(i0_hess_j0.Tr());
+                    j_hess_j.UpdateByAdd(i0_hess_i0);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.

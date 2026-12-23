@@ -14,9 +14,15 @@ namespace HTLib2.Bioinfo
                 public static void eurey2
                     ( double[] coord_a, double[] coord_c, Tinker.Prm.Ureybrad ureybrad
                     , ref SMatrix3x3 a_hess_a, ref SMatrix3x3 a_hess_c
+                    , ref SMatrix3x3 c_hess_a, ref SMatrix3x3 c_hess_c
                     )
                 {
-                    eurey2(coord_a, coord_c, ureybrad.Kub, ureybrad.S0, ref a_hess_a, ref a_hess_c);
+                    SMatrix3x3 a0_hess_a0 = default, a0_hess_c0 = default;
+                    eurey2(coord_a, coord_c, ureybrad.Kub, ureybrad.S0, ref a0_hess_a0, ref a0_hess_c0);
+                    a_hess_a.UpdateByAdd(a0_hess_a0);
+                    a_hess_c.UpdateByAdd(a0_hess_c0);
+                    c_hess_a.UpdateByAdd(a0_hess_c0.Tr());
+                    c_hess_c.UpdateByAdd(a0_hess_a0);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.

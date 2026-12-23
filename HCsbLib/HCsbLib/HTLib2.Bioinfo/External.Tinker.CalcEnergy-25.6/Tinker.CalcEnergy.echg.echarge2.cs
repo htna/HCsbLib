@@ -15,54 +15,27 @@ namespace HTLib2.Bioinfo
             public partial class echg
             {
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static (SMatrix3x3 i_hess_i, SMatrix3x3 i_hess_j) echarge2
-                    ( double[] coord_i, double[] coord_j
-                    , double    pchg_i, double    pchg_j
-                    , InterType intertype
-                    )
-                {
-                    SMatrix3x3 i_hess_i = default, i_hess_j = default;
-                    echarge2
-                    ( coord_i, coord_j
-                    , pchg_i, pchg_j
-                    , intertype
-                    , ref i_hess_i, ref i_hess_j
-                    );
-                    return (i_hess_i, i_hess_j);
-                }
-                [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static (SMatrix3x3 i_hess_i, SMatrix3x3 i_hess_j) echarge2
-                    ( double[] coord_i, double[] coord_j
-                    , double    pchg_i, double    pchg_j
-                    , InterType intertype
-                    , double electric
-                    )
-                {
-                    SMatrix3x3 i_hess_i = default, i_hess_j = default;
-                    echarge2
-                    ( coord_i, coord_j
-                    , pchg_i, pchg_j
-                    , intertype
-                    , ref i_hess_i, ref i_hess_j
-                    , electric
-                    );
-                    return (i_hess_i, i_hess_j);
-                }
-                [MethodImpl(MethodImplOptions.AggressiveInlining)]
                 public static void echarge2
                     ( double[] coord_i, double[] coord_j
                     , double    pchg_i, double    pchg_j
                     , InterType intertype
+                    , double electric
                     , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
+                    , ref SMatrix3x3 j_hess_i, ref SMatrix3x3 j_hess_j
                     )
                 {
+                    SMatrix3x3 i0_hess_i0 = default, i0_hess_j0 = default;
                     echarge2
                     ( coord_i, coord_j
                     , pchg_i, pchg_j
                     , intertype
-                    , ref i_hess_i, ref i_hess_j
+                    , ref i0_hess_i0, ref i0_hess_j0
                     , electric
                     );
+                    i_hess_i.UpdateByAdd(i0_hess_i0);
+                    i_hess_j.UpdateByAdd(i0_hess_j0);
+                    j_hess_i.UpdateByAdd(i0_hess_j0.Tr());
+                    j_hess_j.UpdateByAdd(i0_hess_i0);
                 }
                 // Tinker 25.6: direct pair Hessian, with charge centers equal to the supplied sites.
                 // Other Fortran branches remain reference comments, as in the 6.2.06 port.
