@@ -11,6 +11,11 @@ namespace HTLib2.Bioinfo
         {
             public partial class ebnd
             {
+                public static double ebond
+                    ( double[] coordi, double[] coordj, Tinker.Prm.Bond bond )
+                {
+                    return ebond(coordi, coordj, bond.Kb, bond.b0);
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
 /// c                                                                           */
@@ -31,22 +36,21 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine ebond                                                       */  public static double ebond
-/*       use atoms                                                              */
-/*       use bndpot                                                             */
-/*       use bndstr                                                             */
-/*       use bound                                                              */
+/*       use atoms                                                              */      ( double[] coordi, double[] coordj
+/*       use bndpot                                                             */      , double bond_Kb, double bond_b0
+/*       use bndstr                                                             */      )
+/*       use bound                                                              */  {
+/*                                                                              */      double x_ia = coordi[0];
+/*                                                                              */      double y_ia = coordi[1];
+/*                                                                              */      double z_ia = coordi[2];
+/*                                                                              */      double x_ib = coordj[0];
+/*                                                                              */      double y_ib = coordj[1];
+/*                                                                              */      double z_ib = coordj[2];
 /*       use energi                                                             */
 /*       use group                                                              */
 /*       use usage                                                              */
-/*       implicit none                                                          */      ( double[] coordi, double[] coordj, Tinker.Prm.Bond bond )
-/*                                                                              */  {
-/*                                                                              */      return ebond(coordi, coordj, bond.Kb, bond.b0);
-/*                                                                              */  }
-/*                                                                              */  public static double ebond
-/*                                                                              */      ( double[] coordi, double[] coordj
-/*                                                                              */      , double bond_Kb, double bond_b0
-/*                                                                              */      )
-/*       integer i,ia,ib                                                        */  {
+/*       implicit none                                                          */
+/*       integer i,ia,ib                                                        */
 /*       real*8 e,ideal,force                                                   */      double e,ideal,force;
 /*       real*8 expterm,bde                                                     */
 /*       real*8 dt,dt2,fgrp                                                     */      double dt,dt2;
@@ -83,9 +87,9 @@ namespace HTLib2.Bioinfo
 /// c     compute the value of the bond length deviation                        */
 /// c                                                                           */
 /*          if (proceed) then                                                   */
-/*             xab = x(ia) - x(ib)                                              */      xab = coordi[0] - coordj[0];
-/*             yab = y(ia) - y(ib)                                              */      yab = coordi[1] - coordj[1];
-/*             zab = z(ia) - z(ib)                                              */      zab = coordi[2] - coordj[2];
+/*             xab = x(ia) - x(ib)                                              */      xab = x_ia - x_ib;
+/*             yab = y(ia) - y(ib)                                              */      yab = y_ia - y_ib;
+/*             zab = z(ia) - z(ib)                                              */      zab = z_ia - z_ib;
 /*             if (use_polymer)  call image (xab,yab,zab)                       */
 /*             rab = sqrt(xab*xab + yab*yab + zab*zab)                          */      rab = Math.Sqrt(xab*xab + yab*yab + zab*zab);
 /*             dt = rab - ideal                                                 */      dt = rab - ideal;

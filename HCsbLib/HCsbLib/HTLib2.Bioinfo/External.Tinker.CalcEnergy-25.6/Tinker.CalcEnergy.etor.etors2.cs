@@ -13,6 +13,43 @@ namespace HTLib2.Bioinfo
         {
             public partial class etor
             {
+                public static void etors2
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Torsion torsion
+                    , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac, ref SMatrix3x3 ad
+                    , ref SMatrix3x3 ba, ref SMatrix3x3 bb, ref SMatrix3x3 bc, ref SMatrix3x3 bd
+                    , ref SMatrix3x3 ca, ref SMatrix3x3 cb, ref SMatrix3x3 cc, ref SMatrix3x3 cd
+                    , ref SMatrix3x3 da, ref SMatrix3x3 db, ref SMatrix3x3 dc, ref SMatrix3x3 dd)
+                {
+                    double[] Kch = new double[6];
+                    double[] del = new double[6];
+                    UpdateKchiDelta( torsion.Kchi0, torsion.delta0, torsion.n0 );
+                    UpdateKchiDelta( torsion.Kchi1, torsion.delta1, torsion.n1 );
+                    UpdateKchiDelta( torsion.Kchi2, torsion.delta2, torsion.n2 );
+                    etors2( coord_a, coord_b, coord_c, coord_d
+                         , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
+                         , ref aa, ref ab, ref ac, ref ad, ref ba, ref bb, ref bc, ref bd, ref ca, ref cb, ref cc, ref cd, ref da, ref db, ref dc, ref dd);
+                    void UpdateKchiDelta( double? K, double? d, double? n ) {
+                        if(n == null) return;
+                        Kch[(int)(n.Value)-1] = K.Value;
+                        del[(int)(n.Value)-1] = d.Value;
+                    }
+                }
+
+                public static void etors2
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+                    , double Kchi, double delta, int n
+                    , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac, ref SMatrix3x3 ad
+                    , ref SMatrix3x3 ba, ref SMatrix3x3 bb, ref SMatrix3x3 bc, ref SMatrix3x3 bd
+                    , ref SMatrix3x3 ca, ref SMatrix3x3 cb, ref SMatrix3x3 cc, ref SMatrix3x3 cd
+                    , ref SMatrix3x3 da, ref SMatrix3x3 db, ref SMatrix3x3 dc, ref SMatrix3x3 dd
+                    )
+                {
+                    double[] Kch = new double[6]; Kch[n-1] = Kchi;
+                    double[] del = new double[6]; del[n-1] = delta;
+                    etors2( coord_a, coord_b, coord_c, coord_d
+                          , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
+                          , ref aa, ref ab, ref ac, ref ad, ref ba, ref bb, ref bc, ref bd, ref ca, ref cb, ref cc, ref cd, ref da, ref db, ref dc, ref dd);
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
 /// c                                                                           */
@@ -27,28 +64,26 @@ namespace HTLib2.Bioinfo
 /// c     ##  subroutine etors2  --  atom-by-atom torsional Hessian  ##         */
 /// c     ##                                                         ##         */
 /// c     #############################################################         */
-/* c                                                                            */  public static void etors2
-/* c                                                                            */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Torsion torsion
-/* c                                                                            */      , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac, ref SMatrix3x3 ad
-/* c                                                                            */      , ref SMatrix3x3 ba, ref SMatrix3x3 bb, ref SMatrix3x3 bc, ref SMatrix3x3 bd
-/* c                                                                            */      , ref SMatrix3x3 ca, ref SMatrix3x3 cb, ref SMatrix3x3 cc, ref SMatrix3x3 cd
-/* c                                                                            */      , ref SMatrix3x3 da, ref SMatrix3x3 db, ref SMatrix3x3 dc, ref SMatrix3x3 dd)
-/* c     "etors2" calculates the second derivatives of the torsional            */  {
-/* c     energy for a single atom                                               */      double[] Kch = new double[6];
-/* c                                                                            */      double[] del = new double[6];
-/* c                                                                            */      UpdateKchiDelta( torsion.Kchi0, torsion.delta0, torsion.n0 );
-/*       subroutine etors2 (i)                                                  */      UpdateKchiDelta( torsion.Kchi1, torsion.delta1, torsion.n1 );
+/// c                                                                           */
+/// c                                                                           */
+/// c                                                                           */
+/// c                                                                           */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "etors2" calculates the second derivatives of the torsional           */
+/// c     energy for a single atom                                              */
+/// c                                                                           */
+/// c                                                                           */
+/*       subroutine etors2 (i)                                                  */
 /*       use warp                                                               */
-/*       implicit none                                                          */      UpdateKchiDelta( torsion.Kchi2, torsion.delta2, torsion.n2 );
-/*                                                                              */      etors2( coord_a, coord_b, coord_c, coord_d
-/*                                                                              */           , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
-/*       integer i                                                              */           , ref aa, ref ab, ref ac, ref ad, ref ba, ref bb, ref bc, ref bd, ref ca, ref cb, ref cc, ref cd, ref da, ref db, ref dc, ref dd);
-/* c                                                                            */      void UpdateKchiDelta( double? K, double? d, double? n ) {
-/* c                                                                            */          if(n == null) return;
-/* c     choose standard or potential energy smoothing version                  */          Kch[(int)(n.Value)-1] = K.Value;
-/* c                                                                            */          del[(int)(n.Value)-1] = d.Value;
-/*       if (use_smooth) then                                                   */      }
-/*          call etors2b (i)                                                    */  }
+/*       implicit none                                                          */
+/*       integer i                                                              */
+/// c                                                                           */
+/// c                                                                           */
+/// c     choose standard or potential energy smoothing version                 */
+/// c                                                                           */
+/*       if (use_smooth) then                                                   */
+/*          call etors2b (i)                                                    */
 /*       else                                                                   */
 /*          call etors2a (i)                                                    */
 /*       end if                                                                 */
@@ -62,35 +97,28 @@ namespace HTLib2.Bioinfo
 /// c     ##  subroutine etors2a  --  standard torsional angle Hessian  ##      */
 /// c     ##                                                            ##      */
 /// c     ################################################################      */
-/*                                                                              */  public static void etors2
-/*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
-/*                                                                              */      , double Kchi, double delta, int n
-/*                                                                              */      , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac, ref SMatrix3x3 ad
-/*                                                                              */      , ref SMatrix3x3 ba, ref SMatrix3x3 bb, ref SMatrix3x3 bc, ref SMatrix3x3 bd
-/*                                                                              */      , ref SMatrix3x3 ca, ref SMatrix3x3 cb, ref SMatrix3x3 cc, ref SMatrix3x3 cd
-/*                                                                              */      , ref SMatrix3x3 da, ref SMatrix3x3 db, ref SMatrix3x3 dc, ref SMatrix3x3 dd
+/// c                                                                           */
+/// c                                                                           */
+/// c     "etors2a" calculates the second derivatives of the torsional          */
+/// c     energy for a single atom using a standard sum of Fourier terms        */
+/// c                                                                           */
+/// c                                                                           */
+/*       subroutine etors2a (i)                                                 */  public static void etors2
+/*       use atoms                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+/*       use bound                                                              */      , double Kchi1, double delta1 // for (n == 1)
+/*       use group                                                              */      , double Kchi2, double delta2 // for (n == 1)
+/*       use hessn                                                              */      , double Kchi3, double delta3 // for (n == 1)
+/*       use torpot                                                             */      , double Kchi4, double delta4 // for (n == 1)
+/*       use tors                                                               */      , double Kchi5, double delta5 // for (n == 1)
+/*       implicit none                                                          */      , double Kchi6, double delta6 // for (n == 1)
+/*                                                                              */      , ref SMatrix3x3 ia_hess_ia, ref SMatrix3x3 ia_hess_ib, ref SMatrix3x3 ia_hess_ic, ref SMatrix3x3 ia_hess_id
+/*                                                                              */      , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic, ref SMatrix3x3 ib_hess_id
+/*                                                                              */      , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic, ref SMatrix3x3 ic_hess_id
+/*                                                                              */      , ref SMatrix3x3 id_hess_ia, ref SMatrix3x3 id_hess_ib, ref SMatrix3x3 id_hess_ic, ref SMatrix3x3 id_hess_id
 /*                                                                              */      )
 /*                                                                              */  {
-/*                                                                              */      double[] Kch = new double[6]; Kch[n-1] = Kchi;
-/*                                                                              */      double[] del = new double[6]; del[n-1] = delta;
-/*                                                                              */      etors2( coord_a, coord_b, coord_c, coord_d
-/* c                                                                            */            , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
-/* c                                                                            */            , ref aa, ref ab, ref ac, ref ad, ref ba, ref bb, ref bc, ref bd, ref ca, ref cb, ref cc, ref cd, ref da, ref db, ref dc, ref dd);
-/* c     "etors2a" calculates the second derivatives of the torsional           */  }
-/* c     energy for a single atom using a standard sum of Fourier terms         */  public static void etors2
-/* c                                                                            */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
-/* c                                                                            */      , double Kchi1, double delta1 // for (n == 1)
-/*       subroutine etors2a (i)                                                 */      , double Kchi2, double delta2 // for (n == 1)
-/*       use atoms                                                              */      , double Kchi3, double delta3 // for (n == 1)
-/*       use bound                                                              */      , double Kchi4, double delta4 // for (n == 1)
-/*       use group                                                              */      , double Kchi5, double delta5 // for (n == 1)
-/*       use hessn                                                              */      , double Kchi6, double delta6 // for (n == 1)
-/*       use torpot                                                             */      , ref SMatrix3x3 ia_hess_ia, ref SMatrix3x3 ia_hess_ib, ref SMatrix3x3 ia_hess_ic, ref SMatrix3x3 ia_hess_id
-/*       use tors                                                               */      , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic, ref SMatrix3x3 ib_hess_id
-/*       implicit none                                                          */      , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic, ref SMatrix3x3 ic_hess_id
-/*                                                                              */      , ref SMatrix3x3 id_hess_ia, ref SMatrix3x3 id_hess_ib, ref SMatrix3x3 id_hess_ic, ref SMatrix3x3 id_hess_id
-/*       integer i,ktors                                                        */      )
-/*       integer ia,ib,ic,id                                                    */  {
+/*       integer i,ktors                                                        */
+/*       integer ia,ib,ic,id                                                    */
 /*       real*8 eps,fgrp                                                        */      double eps,fgrp;
 /*       real*8 dedphi,d2edphi2                                                 */      double dedphi,d2edphi2;
 /*       real*8 v1,v2,v3,v4,v5,v6                                               */      double v1,v2,v3,v4,v5,v6;

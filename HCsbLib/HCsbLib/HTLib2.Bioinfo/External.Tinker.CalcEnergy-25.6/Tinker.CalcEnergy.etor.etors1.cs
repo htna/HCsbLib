@@ -11,6 +11,38 @@ namespace HTLib2.Bioinfo
         {
             public partial class etor
             {
+                public static void etors1
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Torsion torsion
+                    , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
+                    )
+                {
+                    double[] Kch = new double[6];
+                    double[] del = new double[6];
+                    UpdateKchiDelta( torsion.Kchi0, torsion.delta0, torsion.n0 );
+                    UpdateKchiDelta( torsion.Kchi1, torsion.delta1, torsion.n1 );
+                    UpdateKchiDelta( torsion.Kchi2, torsion.delta2, torsion.n2 );
+                    etors1( coord_a, coord_b, coord_c, coord_d
+                          , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
+                          , ref forc_a, ref forc_b, ref forc_c, ref forc_d, ref enrg);
+                    void UpdateKchiDelta( double? K, double? d, double? n ) {
+                        if(n == null) return;
+                        Kch[(int)(n.Value)-1] = K.Value;
+                        del[(int)(n.Value)-1] = d.Value;
+                    }
+                }
+
+                public static void etors1
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+                    , double Kchi, double delta, int n
+                    , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
+                    )
+                {
+                    double[] Kch = new double[6]; Kch[n-1] = Kchi;
+                    double[] del = new double[6]; del[n-1] = delta;
+                    etors1( coord_a, coord_b, coord_c, coord_d
+                          , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
+                          , ref forc_a, ref forc_b, ref forc_c, ref forc_d, ref enrg);
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
@@ -32,38 +64,20 @@ namespace HTLib2.Bioinfo
 /// c     derivatives with respect to Cartesian coordinates                     */
 /// c                                                                           */
 /// c                                                                           */
-/*       subroutine etors1                                                      */  public static void etors1
+/*       subroutine etors1                                                      */
 /*       use warp                                                               */
-/*       implicit none                                                          */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Torsion torsion
-/*                                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
-/*                                                                              */      )
-/* c                                                                            */  {
-/* c                                                                            */      double[] Kch = new double[6];
-/* c     choose standard or potential energy smoothing version                  */      double[] del = new double[6];
-/* c                                                                            */      UpdateKchiDelta( torsion.Kchi0, torsion.delta0, torsion.n0 );
-/*       if (use_smooth) then                                                   */      UpdateKchiDelta( torsion.Kchi1, torsion.delta1, torsion.n1 );
-/*          call etors1b                                                        */      UpdateKchiDelta( torsion.Kchi2, torsion.delta2, torsion.n2 );
-/*       else                                                                   */      etors1( coord_a, coord_b, coord_c, coord_d
-/*          call etors1a                                                        */            , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
-/*       end if                                                                 */            , ref forc_a, ref forc_b, ref forc_c, ref forc_d, ref enrg);
-/*       return                                                                 */      void UpdateKchiDelta( double? K, double? d, double? n ) {
-/*       end                                                                    */          if(n == null) return;
-/*                                                                              */          Kch[(int)(n.Value)-1] = K.Value;
-/*                                                                              */          del[(int)(n.Value)-1] = d.Value;
-/*                                                                              */      }
-/*                                                                              */  }
-/*                                                                              */  public static void etors1
-/*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
-/*                                                                              */      , double Kchi, double delta, int n
-/*                                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
-/*                                                                              */      )
-/*                                                                              */  {
-/*                                                                              */      double[] Kch = new double[6]; Kch[n-1] = Kchi;
-/*                                                                              */      double[] del = new double[6]; del[n-1] = delta;
-/*                                                                              */      etors1( coord_a, coord_b, coord_c, coord_d
-/*                                                                              */            , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
-/*                                                                              */            , ref forc_a, ref forc_b, ref forc_c, ref forc_d, ref enrg);
-/*                                                                              */  }
+/*       implicit none                                                          */
+/// c                                                                           */
+/// c                                                                           */
+/// c     choose standard or potential energy smoothing version                 */
+/// c                                                                           */
+/*       if (use_smooth) then                                                   */
+/*          call etors1b                                                        */
+/*       else                                                                   */
+/*          call etors1a                                                        */
+/*       end if                                                                 */
+/*       return                                                                 */
+/*       end                                                                    */
 /*                                                                              */
 /* c                                                                            */
 /* c                                                                            */

@@ -73,20 +73,18 @@ namespace HTLib2.Bioinfo
 /// c     first derivatives with respect to Cartesian coordinates               */
 /// c                                                                           */
 /// c                                                                           */
-/*       subroutine eimprop1                                                    */  
-/*       use atoms                                                              */  
-/*       use bound                                                              */  
-/*       use deriv                                                              */  
-/*       use energi                                                             */  
-/*       use group                                                              */  
+/*       subroutine eimprop1                                                    */  public static void eimprop1
+/*       use atoms                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+/*       use bound                                                              */      , double Kpsi, double psi0
+/*       use deriv                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
+/*       use energi                                                             */      )
+/*       use group                                                              */  {
 /*       use improp                                                             */  
 /*       use math                                                               */  
-/*       use torpot                                                             */  public static void eimprop1
-/*       use usage                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
-/*       use virial                                                             */      , double Kpsi, double psi0
-/*       implicit none                                                          */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
-/*                                                                              */      )
-/*                                                                              */  {
+/*       use torpot                                                             */
+/*       use usage                                                              */
+/*       use virial                                                             */
+/*       implicit none                                                          */
 /*       integer i,ia,ib,ic,id                                                  */
 /*       real*8 e,eps,fgrp                                                      */      double e,eps,fgrp;
 /*       real*8 dt,term                                                         */      double dt,term;

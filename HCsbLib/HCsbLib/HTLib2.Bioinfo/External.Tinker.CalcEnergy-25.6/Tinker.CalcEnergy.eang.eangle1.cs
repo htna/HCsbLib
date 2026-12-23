@@ -11,6 +11,14 @@ namespace HTLib2.Bioinfo
         {
             public partial class eang
             {
+                public static void eangle1
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, Tinker.Prm.Angle angle
+                    , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref double enrg
+                    )
+                {
+                    eangle1(coord_a, coord_b, coord_c, angle.Ktheta, angle.Theta0
+                           , ref forc_a, ref forc_b, ref forc_c, ref enrg);
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
@@ -35,29 +43,18 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine eangle1                                                     */  public static void eangle1
-/*       use angbnd                                                             */
-/*       use angpot                                                             */
-/*       use atoms                                                              */
-/*       use bound                                                              */
-/*       use deriv                                                              */
+/*       use angbnd                                                             */      ( double[] coord_a, double[] coord_b, double[] coord_c
+/*       use angpot                                                             */      , double angle_Ktheta, double angle_Theta0
+/*       use atoms                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref double enrg
+/*       use bound                                                              */      )
+/*       use deriv                                                              */  {
 /*       use energi                                                             */
 /*       use group                                                              */
 /*       use math                                                               */
 /*       use usage                                                              */
 /*       use virial                                                             */
-/*       implicit none                                                          */      ( double[] coord_a, double[] coord_b, double[] coord_c, Tinker.Prm.Angle angle
-/*                                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref double enrg
-/*                                                                              */      )
-/*                                                                              */  {
-/*                                                                              */      eangle1(coord_a, coord_b, coord_c, angle.Ktheta, angle.Theta0
-/*                                                                              */             , ref forc_a, ref forc_b, ref forc_c, ref enrg);
-/*                                                                              */  }
-/*                                                                              */  public static void eangle1
-/*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c
-/*                                                                              */      , double angle_Ktheta, double angle_Theta0
-/*                                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref double enrg
-/*                                                                              */      )
-/*       integer i,ia,ib,ic,id                                                  */  {
+/*       implicit none                                                          */
+/*       integer i,ia,ib,ic,id                                                  */
 /*       real*8 e,eps                                                           */      double e,eps;
 /*       real*8 ideal,force                                                     */      double ideal,force;
 /*       real*8 fold,factor,dot                                                 */      double dot;

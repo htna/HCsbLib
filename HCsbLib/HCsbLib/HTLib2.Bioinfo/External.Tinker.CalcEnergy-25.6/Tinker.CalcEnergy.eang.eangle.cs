@@ -11,6 +11,11 @@ namespace HTLib2.Bioinfo
         {
             public partial class eang
             {
+                public static double eangle
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, Tinker.Prm.Angle angle )
+                {
+                    return eangle( coord_a, coord_b, coord_c, angle.Ktheta, angle.Theta0 );
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
 /// c                                                                           */
@@ -33,23 +38,15 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine eangle                                                      */  public static double eangle
-/*       use angbnd                                                             */
-/*       use angpot                                                             */
-/*       use atoms                                                              */
-/*       use bound                                                              */
+/*       use angbnd                                                             */      ( double[] coord_a, double[] coord_b, double[] coord_c
+/*       use angpot                                                             */      , double angle_Ktheta, double angle_Theta0
+/*       use atoms                                                              */      )
+/*       use bound                                                              */  {
 /*       use energi                                                             */
 /*       use group                                                              */
 /*       use math                                                               */
 /*       use usage                                                              */
-/*       implicit none                                                          */      ( double[] coord_a, double[] coord_b, double[] coord_c, Tinker.Prm.Angle angle )
-/*                                                                              */  {
-/*                                                                              */      return eangle( coord_a, coord_b, coord_c, angle.Ktheta, angle.Theta0 );
-/*                                                                              */  }
-/*                                                                              */  public static double eangle
-/*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c
-/*                                                                              */      , double angle_Ktheta, double angle_Theta0
-/*                                                                              */      )
-/*                                                                              */  {
+/*       implicit none                                                          */
 /*       integer i,ia,ib,ic,id                                                  */
 /*       real*8 e,eps                                                           */      double e=0,eps;
 /*       real*8 ideal,force                                                     */      double ideal,force;

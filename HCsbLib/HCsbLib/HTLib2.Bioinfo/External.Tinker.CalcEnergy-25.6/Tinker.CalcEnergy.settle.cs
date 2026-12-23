@@ -720,6 +720,18 @@ namespace HTLib2.Bioinfo
 /*       use freeze                                                             */      , double oterm, double hterm, ref SVector3 coord_m
 /*       use moldyn                                                             */      )
 /*       implicit none                                                          */  {
+/*                                                                              */      double x_ia = coord_o[0];
+/*                                                                              */      double y_ia = coord_o[1];
+/*                                                                              */      double z_ia = coord_o[2];
+/*                                                                              */      double x_ib = coord_h1[0];
+/*                                                                              */      double y_ib = coord_h1[1];
+/*                                                                              */      double z_ib = coord_h1[2];
+/*                                                                              */      double x_ic = coord_h2[0];
+/*                                                                              */      double y_ic = coord_h2[1];
+/*                                                                              */      double z_ic = coord_h2[2];
+/*                                                                              */      ref double x_id = ref coord_m.v0;
+/*                                                                              */      ref double y_id = ref coord_m.v1;
+/*                                                                              */      ref double z_id = ref coord_m.v2;
 /*       integer i                                                              */
 /*       integer ia,ib,ic,id                                                    */
 /*       real*8 dt                                                              */
@@ -740,9 +752,9 @@ namespace HTLib2.Bioinfo
 /*          id = iwat4(4,i)                                                     */
 /*          oterm = kwat4(1,i)                                                  */
 /*          hterm = kwat4(2,i)                                                  */
-/*          x(id) = oterm*x(ia) + hterm*(x(ib)+x(ic))                           */      coord_m[0] = oterm*coord_o[0] + hterm*(coord_h1[0]+coord_h2[0]);
-/*          y(id) = oterm*y(ia) + hterm*(y(ib)+y(ic))                           */      coord_m[1] = oterm*coord_o[1] + hterm*(coord_h1[1]+coord_h2[1]);
-/*          z(id) = oterm*z(ia) + hterm*(z(ib)+z(ic))                           */      coord_m[2] = oterm*coord_o[2] + hterm*(coord_h1[2]+coord_h2[2]);
+/*          x(id) = oterm*x(ia) + hterm*(x(ib)+x(ic))                           */      x_id = oterm*x_ia + hterm*(x_ib+x_ic);
+/*          y(id) = oterm*y(ia) + hterm*(y(ib)+y(ic))                           */      y_id = oterm*y_ia + hterm*(y_ib+y_ic);
+/*          z(id) = oterm*z(ia) + hterm*(z(ib)+z(ic))                           */      z_id = oterm*z_ia + hterm*(z_ib+z_ic);
 /*          if (dt .ne. 0.0d0) then                                             */
 /*             v(1,id) = 0.0d0                                                  */
 /*             v(2,id) = 0.0d0                                                  */

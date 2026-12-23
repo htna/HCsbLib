@@ -11,6 +11,33 @@ namespace HTLib2.Bioinfo
         {
             public partial class etor
             {
+                public static double etors
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Torsion torsion )
+                {
+                    double[] Kch = new double[6];
+                    double[] del = new double[6];
+                    UpdateKchiDelta( torsion.Kchi0, torsion.delta0, torsion.n0 );
+                    UpdateKchiDelta( torsion.Kchi1, torsion.delta1, torsion.n1 );
+                    UpdateKchiDelta( torsion.Kchi2, torsion.delta2, torsion.n2 );
+                    return etors( coord_a, coord_b, coord_c, coord_d
+                                , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]);
+                    void UpdateKchiDelta( double? K, double? d, double? n ) {
+                        if(n == null) return;
+                        Kch[(int)(n.Value)-1] = K.Value;
+                        del[(int)(n.Value)-1] = d.Value;
+                    }
+                }
+
+                public static double etors
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+                    , double Kchi, double delta, int n
+                    )
+                {
+                    double[] Kch = new double[6]; Kch[n-1] = Kchi;
+                    double[] del = new double[6]; del[n-1] = delta;
+                    return etors( coord_a, coord_b, coord_c, coord_d
+                                , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]);
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
 /// c                                                                           */
@@ -32,55 +59,46 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /*       subroutine etors                                                       */
 /*       use warp                                                               */
-/*       implicit none                                                          */  public static double etors
-/*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Torsion torsion )
-/*                                                                              */  {
-/* c                                                                            */      double[] Kch = new double[6];
-/* c                                                                            */      double[] del = new double[6];
-/* c     choose standard or potential energy smoothing version                  */      UpdateKchiDelta( torsion.Kchi0, torsion.delta0, torsion.n0 );
-/* c                                                                            */      UpdateKchiDelta( torsion.Kchi1, torsion.delta1, torsion.n1 );
-/*       if (use_smooth) then                                                   */      UpdateKchiDelta( torsion.Kchi2, torsion.delta2, torsion.n2 );
-/*          call etors0b                                                        */      return etors( coord_a, coord_b, coord_c, coord_d
-/*       else                                                                   */                  , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]);
-/*          call etors0a                                                        */      void UpdateKchiDelta( double? K, double? d, double? n ) {
-/*       end if                                                                 */          if(n == null) return;
-/*       return                                                                 */          Kch[(int)(n.Value)-1] = K.Value;
-/*       end                                                                    */          del[(int)(n.Value)-1] = d.Value;
-/* c                                                                            */      }
-/* c                                                                            */  }
+/*       implicit none                                                          */
+/// c                                                                           */
+/// c                                                                           */
+/// c     choose standard or potential energy smoothing version                 */
+/// c                                                                           */
+/*       if (use_smooth) then                                                   */
+/*          call etors0b                                                        */
+/*       else                                                                   */
+/*          call etors0a                                                        */
+/*       end if                                                                 */
+/*       return                                                                 */
+/*       end                                                                    */
+/// c                                                                           */
+/// c                                                                           */
 /// c     ###############################################################       */
 /// c     ##                                                           ##       */
 /// c     ##  subroutine etors0a  --  standard torsional angle energy  ##       */
 /// c     ##                                                           ##       */
 /// c     ###############################################################       */
-/* c                                                                            */  public static double etors
-/* c                                                                            */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
-/* c                                                                            */      , double Kchi, double delta, int n
-/* c                                                                            */      )
-/* c                                                                            */  {
-/* c                                                                            */      double[] Kch = new double[6]; Kch[n-1] = Kchi;
-/* c     "etors0a" calculates the torsional potential energy                    */      double[] del = new double[6]; del[n-1] = delta;
-/* c     using a standard sum of Fourier terms                                  */      return etors( coord_a, coord_b, coord_c, coord_d
-/* c                                                                            */                  , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]);
-/* c                                                                            */  }
-/*       subroutine etors0a                                                     */
-/*       use atoms                                                              */
-/*       use bound                                                              */
-/*       use energi                                                             */
-/*       use group                                                              */
-/*       use torpot                                                             */
-/*       use tors                                                               */
-/*       use usage                                                              */
-/*       implicit none                                                          */  public static double etors
-/*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
-/*                                                                              */      , double Kchi1, double delta1 // for (n == 1)
-/*                                                                              */      , double Kchi2, double delta2 // for (n == 1)
-/*                                                                              */      , double Kchi3, double delta3 // for (n == 1)
-/*                                                                              */      , double Kchi4, double delta4 // for (n == 1)
-/*                                                                              */      , double Kchi5, double delta5 // for (n == 1)
-/*                                                                              */      , double Kchi6, double delta6 // for (n == 1)
-/*                                                                              */      )
-/*       integer i,ia,ib,ic,id                                                  */  {
+/// c                                                                           */
+/// c                                                                           */
+/// c                                                                           */
+/// c                                                                           */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "etors0a" calculates the torsional potential energy                   */
+/// c     using a standard sum of Fourier terms                                 */
+/// c                                                                           */
+/// c                                                                           */
+/*       subroutine etors0a                                                     */  public static double etors
+/*       use atoms                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+/*       use bound                                                              */      , double Kchi1, double delta1 // for (n == 1)
+/*       use energi                                                             */      , double Kchi2, double delta2 // for (n == 1)
+/*       use group                                                              */      , double Kchi3, double delta3 // for (n == 1)
+/*       use torpot                                                             */      , double Kchi4, double delta4 // for (n == 1)
+/*       use tors                                                               */      , double Kchi5, double delta5 // for (n == 1)
+/*       use usage                                                              */      , double Kchi6, double delta6 // for (n == 1)
+/*       implicit none                                                          */      )
+/*                                                                              */  {
+/*       integer i,ia,ib,ic,id                                                  */
 /*       real*8 e,eps,rcb,fgrp                                                  */      double e=0,eps,rcb;
 /*       real*8 xt,yt,zt,rt2                                                    */      double xt,yt,zt,rt2;
 /*       real*8 xu,yu,zu,ru2                                                    */      double xu,yu,zu,ru2;

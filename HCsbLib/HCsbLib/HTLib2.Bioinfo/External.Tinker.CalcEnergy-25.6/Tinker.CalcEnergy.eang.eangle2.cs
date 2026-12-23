@@ -13,6 +13,15 @@ namespace HTLib2.Bioinfo
         {
             public partial class eang
             {
+                public static void eangle2
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, Tinker.Prm.Angle angle
+                    , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac
+                    , ref SMatrix3x3 ba, ref SMatrix3x3 bb, ref SMatrix3x3 bc
+                    , ref SMatrix3x3 ca, ref SMatrix3x3 cb, ref SMatrix3x3 cc)
+                {
+                    eangle2(coord_a, coord_b, coord_c, angle.Ktheta, angle.Theta0
+                           , ref aa, ref ab, ref ac, ref ba, ref bb, ref bc, ref ca, ref cb, ref cc);
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
 /// c                                                                           */
@@ -36,22 +45,20 @@ namespace HTLib2.Bioinfo
 /// c     optionally used                                                       */
 /// c                                                                           */
 /// c                                                                           */
-/*       subroutine eangle2 (i)                                                 */  public static void eangle2
-/*       use angbnd                                                             */      ( double[] coord_a, double[] coord_b, double[] coord_c, Tinker.Prm.Angle angle
-/*       use angpot                                                             */      , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac
-/*       use atoms                                                              */      , ref SMatrix3x3 ba, ref SMatrix3x3 bb, ref SMatrix3x3 bc
-/*       use group                                                              */      , ref SMatrix3x3 ca, ref SMatrix3x3 cb, ref SMatrix3x3 cc)
-/*       use hessn                                                              */  {
-/*       implicit none                                                          */      eangle2(coord_a, coord_b, coord_c, angle.Ktheta, angle.Theta0
-/*                                                                              */             , ref aa, ref ab, ref ac, ref ba, ref bb, ref bc, ref ca, ref cb, ref cc);
-/*                                                                              */  }
-/*       integer i,j,k                                                          */  public static void eangle2
-/*       integer ia,ib,ic,id                                                    */      ( double[] coord_a, double[] coord_b, double[] coord_c
-/*       real*8 eps,fgrp                                                        */      , double angle_Ktheta, double angle_Theta0
-/*       real*8 old,term                                                        */      , ref SMatrix3x3 ia_hess_ia, ref SMatrix3x3 ia_hess_ib, ref SMatrix3x3 ia_hess_ic
-/*       real*8, allocatable :: de(:,:)                                         */      , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic
-/*       real*8, allocatable :: d0(:,:)                                         */      , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic
-/*       logical proceed                                                        */  ) {
+/*       subroutine eangle2 (i)                                                 */
+/*       use angbnd                                                             */
+/*       use angpot                                                             */
+/*       use atoms                                                              */
+/*       use group                                                              */
+/*       use hessn                                                              */
+/*       implicit none                                                          */
+/*       integer i,j,k                                                          */
+/*       integer ia,ib,ic,id                                                    */
+/*       real*8 eps,fgrp                                                        */
+/*       real*8 old,term                                                        */
+/*       real*8, allocatable :: de(:,:)                                         */
+/*       real*8, allocatable :: d0(:,:)                                         */
+/*       logical proceed                                                        */
 /*       logical twosided                                                       */
 /// c                                                                           */
 /// c                                                                           */
@@ -189,13 +196,13 @@ namespace HTLib2.Bioinfo
 /// c     second derivatives with respect to Cartesian coordinates              */
 /// c                                                                           */
 /// c                                                                           */
-/*       subroutine eangle2a (iatom)                                            */
-/*       use angbnd                                                             */
-/*       use angpot                                                             */
-/*       use atoms                                                              */
-/*       use bound                                                              */
-/*       use group                                                              */
-/*       use hessn                                                              */
+/*       subroutine eangle2a (iatom)                                            */  public static void eangle2
+/*       use angbnd                                                             */      ( double[] coord_a, double[] coord_b, double[] coord_c
+/*       use angpot                                                             */      , double angle_Ktheta, double angle_Theta0
+/*       use atoms                                                              */      , ref SMatrix3x3 ia_hess_ia, ref SMatrix3x3 ia_hess_ib, ref SMatrix3x3 ia_hess_ic
+/*       use bound                                                              */      , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic
+/*       use group                                                              */      , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic
+/*       use hessn                                                              */  ) {
 /*       use math                                                               */
 /*       implicit none                                                          */
 /*       integer i,iatom                                                        */

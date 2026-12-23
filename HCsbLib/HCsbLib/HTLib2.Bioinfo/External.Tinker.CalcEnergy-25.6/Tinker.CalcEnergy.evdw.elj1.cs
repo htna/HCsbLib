@@ -104,12 +104,15 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine elj1a                                                       */  public static void elj1
-/*       use atomid                                                             */
-/*       use atoms                                                              */
-/*       use bound                                                              */
-/*       use cell                                                               */
-/*       use couple                                                             */
-/*       use deriv                                                              */
+/*       use atomid                                                             */      ( double[]  coord_i, double rmin2_i, double epsilon_i, double rmin2_14_i, double eps_14_i
+/*       use atoms                                                              */      , double[]  coord_j, double rmin2_j, double epsilon_j, double rmin2_14_j, double eps_14_j
+/*       use bound                                                              */      , InterType intertype
+/*       use cell                                                               */      , ref SVector3 forc_i, ref SVector3 forc_j, ref double enrg
+/*       use couple                                                             */      )
+/*       use deriv                                                              */  {
+/*                                                                              */      double xred_k = coord_j[0];
+/*                                                                              */      double yred_k = coord_j[1];
+/*                                                                              */      double zred_k = coord_j[2];
 /*       use energi                                                             */
 /*       use group                                                              */
 /*       use mutant                                                             */
@@ -118,12 +121,7 @@ namespace HTLib2.Bioinfo
 /*       use vdw                                                                */
 /*       use vdwpot                                                             */
 /*       use virial                                                             */
-/*       implicit none                                                          */      ( double[]  coord_i, double rmin2_i, double epsilon_i, double rmin2_14_i, double eps_14_i
-/*                                                                              */      , double[]  coord_j, double rmin2_j, double epsilon_j, double rmin2_14_j, double eps_14_j
-/*                                                                              */      , InterType intertype
-/*                                                                              */      , ref SVector3 forc_i, ref SVector3 forc_j, ref double enrg
-/*                                                                              */      )
-/*                                                                              */  {
+/*       implicit none                                                          */
 /*       integer i,j,k                                                          */
 /*       integer ii,it,iv                                                       */
 /*       integer kk,kt,kv                                                       */
@@ -231,9 +229,9 @@ namespace HTLib2.Bioinfo
 /// c     compute the energy contribution for this interaction                  */
 /// c                                                                           */
 /*             if (proceed) then                                                */
-/*                xr = xi - xred(k)                                             */      xr = xi - coord_j[0];
-/*                yr = yi - yred(k)                                             */      yr = yi - coord_j[1];
-/*                zr = zi - zred(k)                                             */      zr = zi - coord_j[2];
+/*                xr = xi - xred(k)                                             */      xr = xi - xred_k;
+/*                yr = yi - yred(k)                                             */      yr = yi - yred_k;
+/*                zr = zi - zred(k)                                             */      zr = zi - zred_k;
 /*                call image (xr,yr,zr)                                         */
 /*                rik2 = xr*xr + yr*yr + zr*zr                                  */      rik2 = xr*xr + yr*yr + zr*zr;
 /// c                                                                           */

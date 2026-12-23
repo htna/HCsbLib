@@ -50,6 +50,17 @@ namespace HTLib2.Bioinfo
                         id_hess_ia.UpdateByAdd(hesses[id,ia]); id_hess_ib.UpdateByAdd(hesses[id,ib]); id_hess_ic.UpdateByAdd(hesses[id,ic]); id_hess_id.UpdateByAdd(hesses[id,id]);
                     }
                 }
+                public static void eimprop2
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper
+                    , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac, ref SMatrix3x3 ad
+                    , ref SMatrix3x3 ba, ref SMatrix3x3 bb, ref SMatrix3x3 bc, ref SMatrix3x3 bd
+                    , ref SMatrix3x3 ca, ref SMatrix3x3 cb, ref SMatrix3x3 cc, ref SMatrix3x3 cd
+                    , ref SMatrix3x3 da, ref SMatrix3x3 db, ref SMatrix3x3 dc, ref SMatrix3x3 dd
+                    )
+                {
+                    eimprop2( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0
+                            , ref aa, ref ab, ref ac, ref ad, ref ba, ref bb, ref bc, ref bd, ref ca, ref cb, ref cc, ref cd, ref da, ref db, ref dc, ref dd);
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // idihunit uses the 25.6 convention (default 1/(radian*radian)); dt is in degrees.
@@ -65,33 +76,23 @@ namespace HTLib2.Bioinfo
 /// c     ##  subroutine eimprop2  --  atomwise imp. dihedral Hessian  ##       */
 /// c     ##                                                           ##       */
 /// c     ###############################################################       */
-/*                                                                              */  public static void eimprop2
-/*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper
-/* c                                                                            */      , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac, ref SMatrix3x3 ad
-/* c                                                                            */      , ref SMatrix3x3 ba, ref SMatrix3x3 bb, ref SMatrix3x3 bc, ref SMatrix3x3 bd
-/* c     "eimprop2" calculates second derivatives of the improper               */      , ref SMatrix3x3 ca, ref SMatrix3x3 cb, ref SMatrix3x3 cc, ref SMatrix3x3 cd
-/* c     dihedral angle energy for a single atom                                */      , ref SMatrix3x3 da, ref SMatrix3x3 db, ref SMatrix3x3 dc, ref SMatrix3x3 dd
-/* c                                                                            */      )
-/* c                                                                            */  {
-/*       subroutine eimprop2 (i)                                                */      eimprop2( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0
-/*       use atoms                                                              */
-/*       use bound                                                              */
-/*       use group                                                              */
-/*       use hessn                                                              */
-/*       use improp                                                             */
-/*       use math                                                               */
-/*       use torpot                                                             */
-/*       implicit none                                                          */              , ref aa, ref ab, ref ac, ref ad, ref ba, ref bb, ref bc, ref bd, ref ca, ref cb, ref cc, ref cd, ref da, ref db, ref dc, ref dd);
-/*                                                                              */  }
-/*                                                                              */  public static void eimprop2
-/*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
-/*                                                                              */      , double Kpsi, double psi0
-/*                                                                              */      , ref SMatrix3x3 ia_hess_ia, ref SMatrix3x3 ia_hess_ib, ref SMatrix3x3 ia_hess_ic, ref SMatrix3x3 ia_hess_id
-/*                                                                              */      , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic, ref SMatrix3x3 ib_hess_id
-/*                                                                              */      , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic, ref SMatrix3x3 ic_hess_id
-/*                                                                              */      , ref SMatrix3x3 id_hess_ia, ref SMatrix3x3 id_hess_ib, ref SMatrix3x3 id_hess_ic, ref SMatrix3x3 id_hess_id
-/*       integer i,kiprop                                                       */      )
-/*       integer ia,ib,ic,id                                                    */  {
+/// c                                                                           */
+/// c                                                                           */
+/// c     "eimprop2" calculates second derivatives of the improper              */
+/// c     dihedral angle energy for a single atom                               */
+/// c                                                                           */
+/// c                                                                           */
+/*       subroutine eimprop2 (i)                                                */  public static void eimprop2
+/*       use atoms                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+/*       use bound                                                              */      , double Kpsi, double psi0
+/*       use group                                                              */      , ref SMatrix3x3 ia_hess_ia, ref SMatrix3x3 ia_hess_ib, ref SMatrix3x3 ia_hess_ic, ref SMatrix3x3 ia_hess_id
+/*       use hessn                                                              */      , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic, ref SMatrix3x3 ib_hess_id
+/*       use improp                                                             */      , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic, ref SMatrix3x3 ic_hess_id
+/*       use math                                                               */      , ref SMatrix3x3 id_hess_ia, ref SMatrix3x3 id_hess_ib, ref SMatrix3x3 id_hess_ic, ref SMatrix3x3 id_hess_id
+/*       use torpot                                                             */      )
+/*       implicit none                                                          */  {
+/*       integer i,kiprop                                                       */
+/*       integer ia,ib,ic,id                                                    */
 /*       real*8 eps,fgrp                                                        */      double eps,fgrp;
 /*       real*8 ideal,force                                                     */      double ideal,force                  ;
 /*       real*8 angle,dt,term                                                   */      double angle,dt,term;

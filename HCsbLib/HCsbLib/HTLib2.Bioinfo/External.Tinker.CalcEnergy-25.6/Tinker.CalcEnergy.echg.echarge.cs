@@ -84,24 +84,20 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine echarge0a                                                   */  public static double echarge
-/*       use atoms                                                              */
-/*       use bound                                                              */
-/*       use cell                                                               */
-/*       use charge                                                             */
-/*       use chgpot                                                             */
+/*       use atoms                                                              */      ( double[] coord_i, double[] coord_j
+/*       use bound                                                              */      , double    pchg_i, double    pchg_j
+/*       use cell                                                               */      , InterType intertype
+/*       use charge                                                             */      )
+/*       use chgpot                                                             */  {
 /*       use couple                                                             */
 /*       use energi                                                             */
 /*       use group                                                              */
 /*       use shunt                                                              */
 /*       use usage                                                              */
-/*       implicit none                                                          */      ( double[] coord_i, double[] coord_j
-/*                                                                              */      , double    pchg_i, double    pchg_j
-/*                                                                              */      , InterType intertype
-/*                                                                              */      )
-/*                                                                              */  {
-/*                                                                              */      double x_i = coord_i[0]; double x_ic = coord_i[0];
-/*                                                                              */      double y_i = coord_i[1]; double y_ic = coord_i[1];
-/*                                                                              */      double z_i = coord_i[2]; double z_ic = coord_i[2];
+/*       implicit none                                                          */
+/*                                                                              */      double x_i = coord_i[0];
+/*                                                                              */      double y_i = coord_i[1];
+/*                                                                              */      double z_i = coord_i[2];
 /*                                                                              */      double x_k = coord_j[0]; double x_kc = coord_j[0];
 /*                                                                              */      double y_k = coord_j[1]; double y_kc = coord_j[1];
 /*                                                                              */      double z_k = coord_j[2]; double z_kc = coord_j[2];
@@ -150,9 +146,9 @@ namespace HTLib2.Bioinfo
 /*          i = iion(ii)                                                        */
 /*          in = jion(i)                                                        */
 /*          ic = kion(i)                                                        */
-/*          xic = x(ic)                                                         */      xic = x_ic     ;
-/*          yic = y(ic)                                                         */      yic = y_ic     ;
-/*          zic = z(ic)                                                         */      zic = z_ic     ;
+/*          xic = x(ic)                                                         */      xic = coord_i[0]     ;
+/*          yic = y(ic)                                                         */      yic = coord_i[1]     ;
+/*          zic = z(ic)                                                         */      zic = coord_i[2]     ;
 /*          xi = x(i) - xic                                                     */      xi = x_i - xic ;
 /*          yi = y(i) - yic                                                     */      yi = y_i - yic ;
 /*          zi = z(i) - zic                                                     */      zi = z_i - zic ;

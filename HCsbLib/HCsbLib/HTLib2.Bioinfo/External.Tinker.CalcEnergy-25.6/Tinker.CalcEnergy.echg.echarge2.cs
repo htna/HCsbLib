@@ -130,6 +130,12 @@ namespace HTLib2.Bioinfo
 /*       use chgpot                                                             */      , double electric
 /*       use couple                                                             */      )
 /*       use group                                                              */  {
+/*                                                                              */      double x_i = coord_i[0];
+/*                                                                              */      double y_i = coord_i[1];
+/*                                                                              */      double z_i = coord_i[2];
+/*                                                                              */      double x_k = coord_j[0]; double x_kc = coord_j[0];
+/*                                                                              */      double y_k = coord_j[1]; double y_kc = coord_j[1];
+/*                                                                              */      double z_k = coord_j[2]; double z_kc = coord_j[2];
 /*       use hessn                                                              */
 /*       use shunt                                                              */
 /*       implicit none                                                          */
@@ -174,9 +180,9 @@ namespace HTLib2.Bioinfo
 /*       xic = x(ic)                                                            */          xic = coord_i[0];
 /*       yic = y(ic)                                                            */          yic = coord_i[1];
 /*       zic = z(ic)                                                            */          zic = coord_i[2];
-/*       xi = x(i) - xic                                                        */          xi = coord_i[0] - xic;
-/*       yi = y(i) - yic                                                        */          yi = coord_i[1] - yic;
-/*       zi = z(i) - zic                                                        */          zi = coord_i[2] - zic;
+/*       xi = x(i) - xic                                                        */          xi = x_i - xic;
+/*       yi = y(i) - yic                                                        */          yi = y_i - yic;
+/*       zi = z(i) - zic                                                        */          zi = z_i - zic;
 /// c                                                                           */
 /// c     perform dynamic allocation of some local arrays                       */
 /// c                                                                           */
@@ -226,15 +232,15 @@ namespace HTLib2.Bioinfo
 /// c     compute the energy contribution for this interaction                  */
 /// c                                                                           */
 /*          if (proceed) then                                                   */
-/*             xc = xic - x(kc)                                                 */          xc = xic - coord_j[0];
-/*             yc = yic - y(kc)                                                 */          yc = yic - coord_j[1];
-/*             zc = zic - z(kc)                                                 */          zc = zic - coord_j[2];
+/*             xc = xic - x(kc)                                                 */          xc = xic - x_kc;
+/*             yc = yic - y(kc)                                                 */          yc = yic - y_kc;
+/*             zc = zic - z(kc)                                                 */          zc = zic - z_kc;
 /*             if (use_bounds)  call image (xc,yc,zc)                           */
 /*             rc2 = xc*xc + yc*yc + zc*zc                                      */          rc2 = xc*xc + yc*yc + zc*zc;
 /*             if (rc2 .le. off2) then                                          */      if (rc2 <= off2) {
-/*                xr = xc + xi - x(k) + x(kc)                                   */          xr = xc + xi - coord_j[0] + coord_j[0];
-/*                yr = yc + yi - y(k) + y(kc)                                   */          yr = yc + yi - coord_j[1] + coord_j[1];
-/*                zr = zc + zi - z(k) + z(kc)                                   */          zr = zc + zi - coord_j[2] + coord_j[2];
+/*                xr = xc + xi - x(k) + x(kc)                                   */          xr = xc + xi - x_k + x_kc;
+/*                yr = yc + yi - y(k) + y(kc)                                   */          yr = yc + yi - y_k + y_kc;
+/*                zr = zc + zi - z(k) + z(kc)                                   */          zr = zc + zi - z_k + z_kc;
 /*                r2 = xr*xr + yr*yr + zr*zr                                    */          r2 = xr*xr + yr*yr + zr*zr;
 /*                r = sqrt(r2)                                                  */          r = sqrt(r2);
 /*                rb = r + ebuffer                                              */          rb = r + ebuffer;

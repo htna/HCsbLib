@@ -31,6 +31,11 @@ namespace HTLib2.Bioinfo
                     }
                     return enrg;
                 }
+                public static double eimprop
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper )
+                {
+                    return eimprop( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0 );
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // idihunit uses the 25.6 convention (default 1/(radian*radian)); dt is in degrees.
@@ -52,15 +57,15 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine eimprop                                                     */  public static double eimprop
-/*       use atoms                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper )
-/*       use bound                                                              */  {
-/*       use energi                                                             */      return eimprop( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0 );
-/*       use group                                                              */  }
-/*       use improp                                                             */  public static double eimprop
-/*       use math                                                               */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
-/*       use torpot                                                             */      , double Kpsi, double psi0
-/*       use usage                                                              */      )
-/*       implicit none                                                          */  {
+/*       use atoms                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+/*       use bound                                                              */      , double Kpsi, double psi0
+/*       use energi                                                             */      )
+/*       use group                                                              */  {
+/*       use improp                                                             */
+/*       use math                                                               */
+/*       use torpot                                                             */
+/*       use usage                                                              */
+/*       implicit none                                                          */
 /*       integer i,ia,ib,ic,id                                                  */
 /*       real*8 e,eps,dt,fgrp                                                   */      double e=0,eps,dt;
 /*       real*8 ideal,force                                                     */      double ideal,force ;

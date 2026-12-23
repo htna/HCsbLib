@@ -142,31 +142,19 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine echarge1a                                                   */  public static void echarge1
-/*       use atoms                                                              */
-/*       use bound                                                              */
-/*       use cell                                                               */
-/*       use charge                                                             */
-/*       use chgpot                                                             */
-/*       use couple                                                             */
-/*       use deriv                                                              */
-/*       use energi                                                             */
-/*       use group                                                              */
-/*       use shunt                                                              */
-/*       use usage                                                              */
-/*       use virial                                                             */
-/*       implicit none                                                          */      ( double[] coord_i, double[] coord_j
-/*                                                                              */      , double    pchg_i, double    pchg_j
-/*                                                                              */      , InterType intertype
-/*                                                                              */      , ref SVector3 forc_i, ref SVector3 forc_j, ref double enrg
-/*                                                                              */      , double electric )
-/*                                                                              */  {
-/*                                                                              */      double x_i = coord_i[0]; double x_ic = coord_i[0];
-/*                                                                              */      double y_i = coord_i[1]; double y_ic = coord_i[1];
-/*                                                                              */      double z_i = coord_i[2]; double z_ic = coord_i[2];
-/*                                                                              */      ref SVector3 dec_i  = ref forc_i;
-/*                                                                              */      ref SVector3 dec_ic = ref forc_i;
-/*                                                                              */      double x_k = coord_j[0]; double x_kc = coord_j[0];
-/*                                                                              */      double y_k = coord_j[1]; double y_kc = coord_j[1];
+/*       use atoms                                                              */      ( double[] coord_i, double[] coord_j
+/*       use bound                                                              */      , double    pchg_i, double    pchg_j
+/*       use cell                                                               */      , InterType intertype
+/*       use charge                                                             */      , ref SVector3 forc_i, ref SVector3 forc_j, ref double enrg
+/*       use chgpot                                                             */      , double electric )
+/*       use couple                                                             */  {
+/*       use deriv                                                              */      double x_i = coord_i[0];
+/*       use energi                                                             */      double y_i = coord_i[1];
+/*       use group                                                              */      double z_i = coord_i[2];
+/*       use shunt                                                              */      ref SVector3 dec_i  = ref forc_i;
+/*       use usage                                                              */      ref SVector3 dec_ic = ref forc_i;
+/*       use virial                                                             */      double x_k = coord_j[0]; double x_kc = coord_j[0];
+/*       implicit none                                                          */      double y_k = coord_j[1]; double y_kc = coord_j[1];
 /*                                                                              */      double z_k = coord_j[2]; double z_kc = coord_j[2];
 /*                                                                              */      ref SVector3 dec_k  = ref forc_j;
 /*                                                                              */      ref SVector3 dec_kc = ref forc_j;
@@ -225,9 +213,9 @@ namespace HTLib2.Bioinfo
 /*          i = iion(ii)                                                        */
 /*          in = jion(i)                                                        */
 /*          ic = kion(i)                                                        */
-/*          xic = x(ic)                                                         */      xic = x_ic;
-/*          yic = y(ic)                                                         */      yic = y_ic;
-/*          zic = z(ic)                                                         */      zic = z_ic;
+/*          xic = x(ic)                                                         */      xic = coord_i[0];
+/*          yic = y(ic)                                                         */      yic = coord_i[1];
+/*          zic = z(ic)                                                         */      zic = coord_i[2];
 /*          xi = x(i) - xic                                                     */      xi = x_i - xic;
 /*          yi = y(i) - yic                                                     */      yi = y_i - yic;
 /*          zi = z(i) - zic                                                     */      zi = z_i - zic;

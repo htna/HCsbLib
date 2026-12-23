@@ -11,6 +11,12 @@ namespace HTLib2.Bioinfo
         {
             public partial class eury
             {
+                public static void eurey1
+                    ( double[] coord_a, double[] coord_c, Tinker.Prm.Ureybrad ureybrad
+                    , ref SVector3 forc_a, ref SVector3 forc_c, ref double enrg)
+                {
+                    eurey1(coord_a, coord_c, ureybrad.Kub, ureybrad.S0, ref forc_a, ref forc_c, ref enrg);
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
@@ -33,25 +39,22 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine eurey1                                                      */  public static void eurey1
-/*       use atoms                                                              */
-/*       use bound                                                              */
-/*       use deriv                                                              */
-/*       use energi                                                             */
+/*       use atoms                                                              */      ( double[] coord_a, double[] coord_c
+/*       use bound                                                              */      , double ureybrad_Kub, double ureybrad_S0
+/*       use deriv                                                              */      , ref SVector3 forc_a, ref SVector3 forc_c, ref double enrg)
+/*       use energi                                                             */  {
+/*                                                                              */      double x_ia = coord_a[0];
+/*                                                                              */      double y_ia = coord_a[1];
+/*                                                                              */      double z_ia = coord_a[2];
+/*                                                                              */      double x_ic = coord_c[0];
+/*                                                                              */      double y_ic = coord_c[1];
+/*                                                                              */      double z_ic = coord_c[2];
 /*       use group                                                              */
 /*       use urey                                                               */
 /*       use urypot                                                             */
 /*       use usage                                                              */
 /*       use virial                                                             */
-/*       implicit none                                                          */      ( double[] coord_a, double[] coord_c, Tinker.Prm.Ureybrad ureybrad
-/*                                                                              */      , ref SVector3 forc_a, ref SVector3 forc_c, ref double enrg)
-/*                                                                              */  {
-/*                                                                              */      eurey1(coord_a, coord_c, ureybrad.Kub, ureybrad.S0, ref forc_a, ref forc_c, ref enrg);
-/*                                                                              */  }
-/*                                                                              */  public static void eurey1
-/*                                                                              */      ( double[] coord_a, double[] coord_c
-/*                                                                              */      , double ureybrad_Kub, double ureybrad_S0
-/*                                                                              */      , ref SVector3 forc_a, ref SVector3 forc_c, ref double enrg)
-/*                                                                              */  {
+/*       implicit none                                                          */
 /*       integer i,ia,ic                                                        */
 /*       real*8 e,de                                                            */      double e,de;
 /*       real*8 ideal,force                                                     */      double ideal,force;
@@ -97,9 +100,9 @@ namespace HTLib2.Bioinfo
 /// c     compute the value of the 1-3 distance deviation                       */
 /// c                                                                           */
 /*          if (proceed) then                                                   */
-/*             xac = x(ia) - x(ic)                                              */      xac = coord_a[0] - coord_c[0];
-/*             yac = y(ia) - y(ic)                                              */      yac = coord_a[1] - coord_c[1];
-/*             zac = z(ia) - z(ic)                                              */      zac = coord_a[2] - coord_c[2];
+/*             xac = x(ia) - x(ic)                                              */      xac = x_ia - x_ic;
+/*             yac = y(ia) - y(ic)                                              */      yac = y_ia - y_ic;
+/*             zac = z(ia) - z(ic)                                              */      zac = z_ia - z_ic;
 /*             if (use_polymer)  call image (xac,yac,zac)                       */
 /*             rac = sqrt(xac*xac + yac*yac + zac*zac)                          */      rac = sqrt(xac*xac + yac*yac + zac*zac);
 /*             dt = rac - ideal                                                 */      dt = rac - ideal;

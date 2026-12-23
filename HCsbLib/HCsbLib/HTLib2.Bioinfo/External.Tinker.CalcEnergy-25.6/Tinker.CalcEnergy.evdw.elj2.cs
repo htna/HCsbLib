@@ -78,24 +78,21 @@ namespace HTLib2.Bioinfo
 /// c     derivatives using a double loop over relevant atom pairs              */
 /// c                                                                           */
 /// c                                                                           */
-/*                                                                              */  public static void elj2
-/*       subroutine elj2a (iatom)                                               */
-/*       use atomid                                                             */
-/*       use atoms                                                              */
-/*       use bound                                                              */
-/*       use cell                                                               */
-/*       use couple                                                             */
-/*       use group                                                              */
+/*       subroutine elj2a (iatom)                                               */  public static void elj2
+/*       use atomid                                                             */      ( double[]  coord_i, double rmin2_i, double epsilon_i, double rmin2_14_i, double eps_14_i
+/*       use atoms                                                              */      , double[]  coord_j, double rmin2_j, double epsilon_j, double rmin2_14_j, double eps_14_j
+/*       use bound                                                              */      , InterType intertype
+/*       use cell                                                               */      , ref SMatrix3x3 i_hess_j
+/*       use couple                                                             */      )
+/*       use group                                                              */  {
+/*                                                                              */      double xred_k = coord_j[0];
+/*                                                                              */      double yred_k = coord_j[1];
+/*                                                                              */      double zred_k = coord_j[2];
 /*       use hessn                                                              */
 /*       use shunt                                                              */
 /*       use vdw                                                                */
 /*       use vdwpot                                                             */
-/*       implicit none                                                          */      ( double[]  coord_i, double rmin2_i, double epsilon_i, double rmin2_14_i, double eps_14_i
-/*                                                                              */      , double[]  coord_j, double rmin2_j, double epsilon_j, double rmin2_14_j, double eps_14_j
-/*                                                                              */      , InterType intertype
-/*                                                                              */      , ref SMatrix3x3 i_hess_j
-/*                                                                              */      )
-/*                                                                              */  {
+/*       implicit none                                                          */
 /*       integer i,j,k                                                          */
 /*       integer ii,it,iv                                                       */
 /*       integer kk,kt,kv                                                       */
@@ -224,9 +221,9 @@ namespace HTLib2.Bioinfo
 /// c     compute the Hessian elements for this interaction                     */
 /// c                                                                           */
 /*             if (proceed) then                                                */
-/*                xr = xi - xred(k)                                             */      xr = xi - coord_j[0];
-/*                yr = yi - yred(k)                                             */      yr = yi - coord_j[1];
-/*                zr = zi - zred(k)                                             */      zr = zi - coord_j[2];
+/*                xr = xi - xred(k)                                             */      xr = xi - xred_k;
+/*                yr = yi - yred(k)                                             */      yr = yi - yred_k;
+/*                zr = zi - zred(k)                                             */      zr = zi - zred_k;
 /*                call image (xr,yr,zr)                                         */
 /*                rik2 = xr*xr + yr*yr + zr*zr                                  */      rik2 = xr*xr + yr*yr + zr*zr;
 /// c                                                                           */
