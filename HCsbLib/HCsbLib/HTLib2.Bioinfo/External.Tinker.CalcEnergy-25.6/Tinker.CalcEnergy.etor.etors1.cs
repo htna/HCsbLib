@@ -48,46 +48,51 @@ namespace HTLib2.Bioinfo
 /*       end if                                                                 */            , ref forc_a, ref forc_b, ref forc_c, ref forc_d, ref enrg);
 /*       return                                                                 */      void UpdateKchiDelta( double? K, double? d, double? n ) {
 /*       end                                                                    */          if(n == null) return;
-/* c                                                                            */          Kch[(int)(n.Value)-1] = K.Value;
-/* c                                                                            */          del[(int)(n.Value)-1] = d.Value;
-/* c     ##################################################################     */      }
-/* c     ##                                                              ##     */  }
-/* c     ##  subroutine etors1a  --  standard torsional energy & derivs  ##     */  public static void etors1
-/* c     ##                                                              ##     */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
-/* c     ##################################################################     */      , double Kchi, double delta, int n
-/* c                                                                            */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
-/* c                                                                            */      )
-/* c     "etors1a" calculates the torsional potential energy and first          */  {
-/* c     derivatives with respect to Cartesian coordinates using a              */      double[] Kch = new double[6]; Kch[n-1] = Kchi;
-/* c     standard sum of Fourier terms                                          */      double[] del = new double[6]; del[n-1] = delta;
-/* c                                                                            */      etors1( coord_a, coord_b, coord_c, coord_d
-/* c                                                                            */            , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
-/*       subroutine etors1a                                                     */            , ref forc_a, ref forc_b, ref forc_c, ref forc_d, ref enrg);
-/*       use atoms                                                              */
-/*       use bound                                                              */
-/*       use deriv                                                              */
-/*       use energi                                                             */
-/*       use group                                                              */
-/*       use torpot                                                             */
-/*       use tors                                                               */
-/*       use usage                                                              */
-/*       use virial                                                             */
-/*       implicit none                                                          */  }
+/*                                                                              */          Kch[(int)(n.Value)-1] = K.Value;
+/*                                                                              */          del[(int)(n.Value)-1] = d.Value;
+/*                                                                              */      }
+/*                                                                              */  }
 /*                                                                              */  public static void etors1
 /*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
-/*                                                                              */      , double Kchi1, double delta1 // for (n == 1)
-/*                                                                              */      , double Kchi2, double delta2 // for (n == 1)
-/*                                                                              */      , double Kchi3, double delta3 // for (n == 1)
-/*                                                                              */      , double Kchi4, double delta4 // for (n == 1)
-/*                                                                              */      , double Kchi5, double delta5 // for (n == 1)
-/*                                                                              */      , double Kchi6, double delta6 // for (n == 1)
+/*                                                                              */      , double Kchi, double delta, int n
 /*                                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
 /*                                                                              */      )
-/*       integer i,ia,ib,ic,id                                                  */  {
-/*                                                                              */      double e,dedphi,rcb;
-/*                                                                              */      double eps;
-/*       real*8 e,eps,rcb                                                       */
-/*       real*8 dedphi,fgrp                                                     */
+/*                                                                              */  {
+/*                                                                              */      double[] Kch = new double[6]; Kch[n-1] = Kchi;
+/*                                                                              */      double[] del = new double[6]; del[n-1] = delta;
+/*                                                                              */      etors1( coord_a, coord_b, coord_c, coord_d
+/*                                                                              */            , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
+/*                                                                              */            , ref forc_a, ref forc_b, ref forc_c, ref forc_d, ref enrg);
+/*                                                                              */  }
+/*                                                                              */
+/* c                                                                            */
+/* c                                                                            */
+/// c     ##################################################################    */
+/// c     ##                                                              ##    */
+/// c     ##  subroutine etors1a  --  standard torsional energy & derivs  ##    */
+/// c     ##                                                              ##    */
+/// c     ##################################################################    */
+/* c                                                                            */
+/* c                                                                            */
+/* c     "etors1a" calculates the torsional potential energy and first          */
+/* c     derivatives with respect to Cartesian coordinates using a              */
+/* c     standard sum of Fourier terms                                          */
+/* c                                                                            */
+/* c                                                                            */
+/*       subroutine etors1a                                                     */  public static void etors1
+/*       use atoms                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+/*       use bound                                                              */      , double Kchi1, double delta1 // for (n == 1)
+/*       use deriv                                                              */      , double Kchi2, double delta2 // for (n == 1)
+/*       use energi                                                             */      , double Kchi3, double delta3 // for (n == 1)
+/*       use group                                                              */      , double Kchi4, double delta4 // for (n == 1)
+/*       use torpot                                                             */      , double Kchi5, double delta5 // for (n == 1)
+/*       use tors                                                               */      , double Kchi6, double delta6 // for (n == 1)
+/*       use usage                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
+/*       use virial                                                             */      )
+/*       implicit none                                                          */  {
+/*       integer i,ia,ib,ic,id                                                  */
+/*       real*8 e,eps,rcb                                                       */      double e,eps,rcb;
+/*       real*8 dedphi,fgrp                                                     */      double dedphi;
 /*       real*8 v1,v2,v3,v4,v5,v6                                               */      double v1,v2,v3,v4,v5,v6;
 /*       real*8 c1,c2,c3,c4,c5,c6                                               */      double c1,c2,c3,c4,c5,c6;
 /*       real*8 s1,s2,s3,s4,s5,s6                                               */      double s1,s2,s3,s4,s5,s6;

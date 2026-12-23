@@ -58,10 +58,8 @@ namespace HTLib2.Bioinfo
 /*                                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref double enrg
 /*                                                                              */      )
 /*       integer i,ia,ib,ic,id                                                  */  {
-/*                                                                              */      double e,ideal,force;
-/*                                                                              */      double eps;
-/*       real*8 e,eps                                                           */
-/*       real*8 ideal,force                                                     */
+/*       real*8 e,eps                                                           */      double e,eps;
+/*       real*8 ideal,force                                                     */      double ideal,force;
 /*       real*8 fold,factor,dot                                                 */      double dot;
 /*       real*8 cosine,sine                                                     */      double cosine;
 /*       real*8 angle,fgrp                                                      */      double angle;

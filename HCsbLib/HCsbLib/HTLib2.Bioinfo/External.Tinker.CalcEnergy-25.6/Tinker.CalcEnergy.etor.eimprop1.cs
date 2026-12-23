@@ -43,6 +43,14 @@ namespace HTLib2.Bioinfo
                         forc_d.UpdateByAdd(forces[id]);
                     }
                 }
+                public static void eimprop1
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper
+                    , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
+                    )
+                {
+                    eimprop1( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0
+                            , ref forc_a, ref forc_b, ref forc_c, ref forc_d, ref enrg);
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
@@ -65,36 +73,24 @@ namespace HTLib2.Bioinfo
 /// c     first derivatives with respect to Cartesian coordinates               */
 /// c                                                                           */
 /// c                                                                           */
-/*       subroutine eimprop1                                                    */  public static void eimprop1
-/*       use atoms                                                              */
-/*       use bound                                                              */
-/*       use deriv                                                              */
-/*       use energi                                                             */
-/*       use group                                                              */
-/*       use improp                                                             */
-/*       use math                                                               */
-/*       use torpot                                                             */
-/*       use usage                                                              */
-/*       use virial                                                             */
-/*       implicit none                                                          */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper
-/*                                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
+/*       subroutine eimprop1                                                    */  
+/*       use atoms                                                              */  
+/*       use bound                                                              */  
+/*       use deriv                                                              */  
+/*       use energi                                                             */  
+/*       use group                                                              */  
+/*       use improp                                                             */  
+/*       use math                                                               */  
+/*       use torpot                                                             */  public static void eimprop1
+/*       use usage                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+/*       use virial                                                             */      , double Kpsi, double psi0
+/*       implicit none                                                          */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
 /*                                                                              */      )
 /*                                                                              */  {
-/*                                                                              */      eimprop1( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0
-/*                                                                              */              , ref forc_a, ref forc_b, ref forc_c, ref forc_d, ref enrg);
-/*                                                                              */  }
-/*                                                                              */  public static void eimprop1
-/*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
-/*                                                                              */      , double Kpsi, double psi0
-/*                                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
-/*                                                                              */      )
-/*       integer i,ia,ib,ic,id                                                  */  {
-/*                                                                              */      double e,term,dedphi            ;
-/*                                                                              */      double eps;
-/*                                                                              */      double dt,fgrp             ;
-/*       real*8 e,eps,fgrp                                                      */
-/*       real*8 dt,term                                                         */
-/*       real*8 dedphi                                                          */
+/*       integer i,ia,ib,ic,id                                                  */
+/*       real*8 e,eps,fgrp                                                      */      double e,eps,fgrp;
+/*       real*8 dt,term                                                         */      double dt,term;
+/*       real*8 dedphi                                                          */      double dedphi;
 /*       real*8 ideal,force                                                     */      double ideal,force         ;
 /*       real*8 cosine,sine                                                     */      double cosine,sine         ;
 /*       real*8 rcb,angle                                                       */      double rcb,angle           ;

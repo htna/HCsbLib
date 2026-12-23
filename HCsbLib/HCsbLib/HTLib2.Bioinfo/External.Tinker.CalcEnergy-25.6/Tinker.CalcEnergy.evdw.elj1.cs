@@ -128,9 +128,8 @@ namespace HTLib2.Bioinfo
 /*       integer ii,it,iv                                                       */
 /*       integer kk,kt,kv                                                       */
 /*       integer, allocatable :: iv14(:)                                        */
-/*                                                                              */      double e,de,p6,p12,eps;
-/*       real*8 e,de,p6,p12                                                     */
-/*       real*8 eps,sc                                                          */
+/*       real*8 e,de,p6,p12                                                     */      double e,de,p6,p12;
+/*       real*8 eps,sc                                                          */      double eps;
 /*       real*8 term,dterm                                                      */
 /*       real*8 rv,rdn,fgrp                                                     */      double rv,rdn,fgrp    ;
 /*       real*8 xi,yi,zi                                                        */      double xi,yi,zi       ;

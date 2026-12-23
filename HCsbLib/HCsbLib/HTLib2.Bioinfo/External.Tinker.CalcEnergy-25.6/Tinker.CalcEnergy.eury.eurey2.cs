@@ -49,14 +49,15 @@ namespace HTLib2.Bioinfo
 /*                                                                              */      ( double[] coord_a, double[] coord_c, double ureybrad_Kub, double ureybrad_S0
 /*                                                                              */      , ref SMatrix3x3 ia_hess_ic
 /*       integer i,j,ia,ic,iurey                                                */      )
-/*       real*8 ideal,force,fgrp                                                */  {
-/*       real*8 xac,yac,zac                                                     */      double ideal,force;
-/*       real*8 rac,rac2                                                        */      double xac,yac,zac;
-/*       real*8 dt,dt2,term                                                     */      double rac,rac2;
-/*       real*8 termx,termy,termz                                               */      double dt,dt2,term;
-/*       real*8 de,deddt,d2eddt2                                                */      double termx,termy,termz;
-/*       real*8 d2e(3,3)                                                        */      double de,deddt,d2eddt2;
-/*       logical proceed                                                        */      SMatrix3x3 d2e = default;
+/*                                                                              */  {
+/*       real*8 ideal,force,fgrp                                                */      double ideal,force;
+/*       real*8 xac,yac,zac                                                     */      double xac,yac,zac;
+/*       real*8 rac,rac2                                                        */      double rac,rac2;
+/*       real*8 dt,dt2,term                                                     */      double dt,dt2,term;
+/*       real*8 termx,termy,termz                                               */      double termx,termy,termz;
+/*       real*8 de,deddt,d2eddt2                                                */      double de,deddt,d2eddt2;
+/*       real*8 d2e(3,3)                                                        */      SMatrix3x3 d2e = default;
+/*       logical proceed                                                        */
 /// c                                                                           */
 /// c                                                                           */
 /// c     calculate the Urey-Bradley interaction Hessian elements               */

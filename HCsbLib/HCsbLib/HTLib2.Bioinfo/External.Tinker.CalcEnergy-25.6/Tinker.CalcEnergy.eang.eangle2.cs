@@ -37,27 +37,22 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine eangle2 (i)                                                 */  public static void eangle2
-/*       use angbnd                                                             */
-/*       use angpot                                                             */
-/*       use atoms                                                              */
-/*       use group                                                              */
-/*       use hessn                                                              */
-/*       implicit none                                                          */      ( double[] coord_a, double[] coord_b, double[] coord_c, Tinker.Prm.Angle angle
-/*                                                                              */      , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac
-/*                                                                              */      , ref SMatrix3x3 ba, ref SMatrix3x3 bb, ref SMatrix3x3 bc
-/*                                                                              */      , ref SMatrix3x3 ca, ref SMatrix3x3 cb, ref SMatrix3x3 cc)
-/*                                                                              */  {
-/*                                                                              */      eangle2(coord_a, coord_b, coord_c, angle.Ktheta, angle.Theta0
+/*       use angbnd                                                             */      ( double[] coord_a, double[] coord_b, double[] coord_c, Tinker.Prm.Angle angle
+/*       use angpot                                                             */      , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac
+/*       use atoms                                                              */      , ref SMatrix3x3 ba, ref SMatrix3x3 bb, ref SMatrix3x3 bc
+/*       use group                                                              */      , ref SMatrix3x3 ca, ref SMatrix3x3 cb, ref SMatrix3x3 cc)
+/*       use hessn                                                              */  {
+/*       implicit none                                                          */      eangle2(coord_a, coord_b, coord_c, angle.Ktheta, angle.Theta0
 /*                                                                              */             , ref aa, ref ab, ref ac, ref ba, ref bb, ref bc, ref ca, ref cb, ref cc);
 /*                                                                              */  }
 /*       integer i,j,k                                                          */  public static void eangle2
 /*       integer ia,ib,ic,id                                                    */      ( double[] coord_a, double[] coord_b, double[] coord_c
 /*       real*8 eps,fgrp                                                        */      , double angle_Ktheta, double angle_Theta0
 /*       real*8 old,term                                                        */      , ref SMatrix3x3 ia_hess_ia, ref SMatrix3x3 ia_hess_ib, ref SMatrix3x3 ia_hess_ic
-/*       real*8, allocatable :: de(:,:)                                         */
-/*       real*8, allocatable :: d0(:,:)                                         */      , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic
-/*       logical proceed                                                        */      , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic
-/*       logical twosided                                                       */  ) {
+/*       real*8, allocatable :: de(:,:)                                         */      , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic
+/*       real*8, allocatable :: d0(:,:)                                         */      , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic
+/*       logical proceed                                                        */  ) {
+/*       logical twosided                                                       */
 /// c                                                                           */
 /// c                                                                           */
 /// c     compute analytical angle bending Hessian elements                     */
@@ -205,9 +200,8 @@ namespace HTLib2.Bioinfo
 /*       implicit none                                                          */
 /*       integer i,iatom                                                        */
 /*       integer ia,ib,ic                                                       */
-/*       real*8 eps,seps                                                        */
+/*       real*8 eps,seps                                                        */      double eps,seps;
 /*       real*8 ideal,force                                                     */      double ideal,force;
-/*                                                                              */      double eps,seps;
 /*       real*8 fold,factor,dot                                                 */      double fold,factor,dot;
 /*       real*8 cosine,sine                                                     */      double cosine,sine;
 /*       real*8 angle,fgrp                                                      */      double angle,fgrp;

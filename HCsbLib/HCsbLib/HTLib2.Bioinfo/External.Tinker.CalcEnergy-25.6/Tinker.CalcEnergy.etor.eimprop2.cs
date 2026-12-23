@@ -63,8 +63,10 @@ namespace HTLib2.Bioinfo
 /// c     ###############################################################       */
 /// c     ##                                                           ##       */
 /// c     ##  subroutine eimprop2  --  atomwise imp. dihedral Hessian  ##       */
-/* c     ##                                                           ##        */  public static void eimprop2
-/* c     ###############################################################        */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper
+/// c     ##                                                           ##       */
+/// c     ###############################################################       */
+/*                                                                              */  public static void eimprop2
+/*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper
 /* c                                                                            */      , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac, ref SMatrix3x3 ad
 /* c                                                                            */      , ref SMatrix3x3 ba, ref SMatrix3x3 bb, ref SMatrix3x3 bc, ref SMatrix3x3 bd
 /* c     "eimprop2" calculates second derivatives of the improper               */      , ref SMatrix3x3 ca, ref SMatrix3x3 cb, ref SMatrix3x3 cc, ref SMatrix3x3 cd
@@ -90,11 +92,9 @@ namespace HTLib2.Bioinfo
 /*                                                                              */      , ref SMatrix3x3 id_hess_ia, ref SMatrix3x3 id_hess_ib, ref SMatrix3x3 id_hess_ic, ref SMatrix3x3 id_hess_id
 /*       integer i,kiprop                                                       */      )
 /*       integer ia,ib,ic,id                                                    */  {
-/*       real*8 eps,fgrp                                                        */
+/*       real*8 eps,fgrp                                                        */      double eps,fgrp;
 /*       real*8 ideal,force                                                     */      double ideal,force                  ;
-/*                                                                              */      double eps;
-/*                                                                              */      double angle,dt,term,fgrp                ;
-/*       real*8 angle,dt,term                                                   */
+/*       real*8 angle,dt,term                                                   */      double angle,dt,term;
 /*       real*8 dedphi,d2edphi2                                                 */      double dedphi,d2edphi2              ;
 /*       real*8 sine,cosine                                                     */      double sine,cosine                  ;
 /*       real*8 xia,yia,zia                                                     */      double xia,yia,zia                  ;

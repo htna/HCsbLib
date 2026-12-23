@@ -49,12 +49,14 @@ namespace HTLib2.Bioinfo
 /* c                                                                            */      }
 /* c                                                                            */  }
 /// c     ###############################################################       */
-/* c     ##                                                           ##        */  public static double etors
-/*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+/// c     ##                                                           ##       */
 /// c     ##  subroutine etors0a  --  standard torsional angle energy  ##       */
-/* c     ##                                                           ##        */      , double Kchi, double delta, int n
-/*                                                                              */      )
+/// c     ##                                                           ##       */
 /// c     ###############################################################       */
+/* c                                                                            */  public static double etors
+/* c                                                                            */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+/* c                                                                            */      , double Kchi, double delta, int n
+/* c                                                                            */      )
 /* c                                                                            */  {
 /* c                                                                            */      double[] Kch = new double[6]; Kch[n-1] = Kchi;
 /* c     "etors0a" calculates the torsional potential energy                    */      double[] del = new double[6]; del[n-1] = delta;
@@ -79,9 +81,7 @@ namespace HTLib2.Bioinfo
 /*                                                                              */      , double Kchi6, double delta6 // for (n == 1)
 /*                                                                              */      )
 /*       integer i,ia,ib,ic,id                                                  */  {
-/*                                                                              */      double e=0,rcb;
-/*                                                                              */      double eps;
-/*       real*8 e,eps,rcb,fgrp                                                  */
+/*       real*8 e,eps,rcb,fgrp                                                  */      double e=0,eps,rcb;
 /*       real*8 xt,yt,zt,rt2                                                    */      double xt,yt,zt,rt2;
 /*       real*8 xu,yu,zu,ru2                                                    */      double xu,yu,zu,ru2;
 /*       real*8 xtu,ytu,ztu,rtru                                                */      double xtu,ytu,ztu,rtru;

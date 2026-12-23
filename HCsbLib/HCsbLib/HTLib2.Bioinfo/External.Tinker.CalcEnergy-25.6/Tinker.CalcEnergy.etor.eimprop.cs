@@ -52,27 +52,17 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine eimprop                                                     */  public static double eimprop
-/*       use atoms                                                              */
-/*       use bound                                                              */
-/*       use energi                                                             */
-/*       use group                                                              */
-/*       use improp                                                             */
-/*       use math                                                               */
-/*       use torpot                                                             */
-/*       use usage                                                              */
-/*       implicit none                                                          */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper )
-/*                                                                              */  {
-/*                                                                              */      return eimprop( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0 );
-/*                                                                              */  }
-/*                                                                              */  public static double eimprop
-/*                                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
-/*                                                                              */      , double Kpsi, double psi0
-/*                                                                              */      )
-/*                                                                              */  {
+/*       use atoms                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper )
+/*       use bound                                                              */  {
+/*       use energi                                                             */      return eimprop( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0 );
+/*       use group                                                              */  }
+/*       use improp                                                             */  public static double eimprop
+/*       use math                                                               */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+/*       use torpot                                                             */      , double Kpsi, double psi0
+/*       use usage                                                              */      )
+/*       implicit none                                                          */  {
 /*       integer i,ia,ib,ic,id                                                  */
-/*                                                                              */      double e=0,dt      ;
-/*                                                                              */      double eps;
-/*       real*8 e,eps,dt,fgrp                                                   */
+/*       real*8 e,eps,dt,fgrp                                                   */      double e=0,eps,dt;
 /*       real*8 ideal,force                                                     */      double ideal,force ;
 /*       real*8 cosine,sine                                                     */      double cosine,sine ;
 /*       real*8 rcb,angle                                                       */      double rcb,angle   ;

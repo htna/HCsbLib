@@ -51,10 +51,8 @@ namespace HTLib2.Bioinfo
 /*                                                                              */      )
 /*                                                                              */  {
 /*       integer i,ia,ib,ic,id                                                  */
-/*                                                                              */      double e=0,ideal,force;
-/*                                                                              */      double eps;
-/*       real*8 e,eps                                                           */
-/*       real*8 ideal,force                                                     */
+/*       real*8 e,eps                                                           */      double e=0,eps;
+/*       real*8 ideal,force                                                     */      double ideal,force;
 /*       real*8 fold,factor                                                     */
 /*       real*8 dot,cosine                                                      */      double dot,cosine;
 /*       real*8 angle,fgrp                                                      */      double angle;

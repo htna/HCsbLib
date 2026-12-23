@@ -102,11 +102,9 @@ namespace HTLib2.Bioinfo
 /*       integer iatom,jcell                                                    */
 /*       integer nlist,list(5)                                                  */
 /*       integer, allocatable :: iv14(:)                                        */
-/*                                                                              */      double e,de,d2e         ;
-/*                                                                              */      double p6,p12,eps,rv    ;
-/*       real*8 e,de,d2e                                                        */
-/*       real*8 fgrp,p6,p12                                                     */
-/*       real*8 eps,rv,rdn                                                      */
+/*       real*8 e,de,d2e                                                        */      double e,de,d2e;
+/*       real*8 fgrp,p6,p12                                                     */      double p6,p12;
+/*       real*8 eps,rv,rdn                                                      */      double eps,rv;
 /*       real*8 xi,yi,zi                                                        */      double xi,yi,zi         ;
 /*       real*8 xr,yr,zr                                                        */      double xr,yr,zr         ;
 /*       real*8 redi,rediv                                                      */

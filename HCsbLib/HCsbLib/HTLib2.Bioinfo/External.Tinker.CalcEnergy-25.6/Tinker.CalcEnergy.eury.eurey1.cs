@@ -53,15 +53,13 @@ namespace HTLib2.Bioinfo
 /*                                                                              */      , ref SVector3 forc_a, ref SVector3 forc_c, ref double enrg)
 /*                                                                              */  {
 /*       integer i,ia,ic                                                        */
-/*                                                                              */      double e,de,ideal,force;
-/*       real*8 e,de                                                            */
-/*       real*8 ideal,force                                                     */
+/*       real*8 e,de                                                            */      double e,de;
+/*       real*8 ideal,force                                                     */      double ideal,force;
 /*       real*8 dt,dt2,deddt,fgrp                                               */      double dt,dt2,deddt;
 /*       real*8 dedx,dedy,dedz                                                  */      double dedx,dedy,dedz;
-/*       real*8 xac,yac,zac,rac                                                 */
+/*       real*8 xac,yac,zac,rac                                                 */      double xac,yac,zac,rac;
 /*       real*8 vxx,vyy,vzz                                                     */
 /*       real*8 vyx,vzx,vzy                                                     */
-/*                                                                              */      double xac,yac,zac,rac;
 /*       logical proceed                                                        */
 /// c                                                                           */
 /// c                                                                           */
