@@ -34,23 +34,23 @@ namespace HTLib2.Bioinfo
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // idihunit uses the 25.6 convention (default 1/(radian*radian)); dt is in degrees.
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###################################################                    */
-/// c     ##  COPYRIGHT (C)  1993  by  Jay William Ponder  ##                    */
-/// c     ##              All Rights Reserved              ##                    */
-/// c     ###################################################                    */
-/// c                                                                            */
-/// c     ########################################################               */
-/// c     ##                                                    ##               */
-/// c     ##  subroutine eimprop  --  improper dihedral energy  ##               */
-/// c     ##                                                    ##               */
-/// c     ########################################################               */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "eimprop" calculates the improper dihedral potential energy            */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  1993  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     ########################################################              */
+/// c     ##                                                    ##              */
+/// c     ##  subroutine eimprop  --  improper dihedral energy  ##              */
+/// c     ##                                                    ##              */
+/// c     ########################################################              */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "eimprop" calculates the improper dihedral potential energy           */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine eimprop                                                     */  public static double eimprop
 /*       use atoms                                                              */
 /*       use bound                                                              */
@@ -88,41 +88,41 @@ namespace HTLib2.Bioinfo
 /*       real*8 xcb,ycb,zcb                                                     */      double xcb,ycb,zcb ;
 /*       real*8 xdc,ydc,zdc                                                     */      double xdc,ydc,zdc ;
 /*       logical proceed                                                        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out improper dihedral energy                                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out improper dihedral energy                                     */
+/// c                                                                           */
 /*       eid = 0.0d0                                                            */
 /*       if (niprop .eq. 0)  return                                             */
-/// c                                                                            */
-/// c     set tolerance for minimum distance and angle values                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set tolerance for minimum distance and angle values                   */
+/// c                                                                           */
 /*       eps = 0.0001d0                                                         */      eps = 0.0001;
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(niprop,iiprop,use,                    */
 /* !$OMP& x,y,z,kprop,vprop,idihunit,eps,use_group,use_polymer)                 */
 /* !$OMP& shared(eid)                                                           */
 /* !$OMP DO reduction(+:eid)                                                    */
-/// c                                                                            */
-/// c     calculate the improper dihedral angle energy term                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the improper dihedral angle energy term                     */
+/// c                                                                           */
 /*       do i = 1, niprop                                                       */
 /*          ia = iiprop(1,i)                                                    */
 /*          ib = iiprop(2,i)                                                    */
 /*          ic = iiprop(3,i)                                                    */
 /*          id = iiprop(4,i)                                                    */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          proceed = .true.                                                    */
 /*          if (use_group)  call groups (proceed,fgrp,ia,ib,ic,id,0,0)          */
 /*          if (proceed)  proceed = (use(ia) .or. use(ib) .or.                  */
 /*      &                              use(ic) .or. use(id))                    */
-/// c                                                                            */
-/// c     compute the value of the improper dihedral angle                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the value of the improper dihedral angle                      */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xia = x(ia)                                                      */      xia = coord_a[0];
 /*             yia = y(ia)                                                      */      yia = coord_a[1];
@@ -168,9 +168,9 @@ namespace HTLib2.Bioinfo
 /*             cosine = min(1.0d0,max(-1.0d0,cosine))                           */          cosine = min(1.0,max(-1.0,cosine))               ;
 /*             angle = radian * acos(cosine)                                    */          angle = radian * acos(cosine)                    ;
 /*             if (sine .lt. 0.0d0)  angle = -angle                             */          if (sine < 0.0)  angle = -angle                  ;
-/// c                                                                            */
-/// c     set the improper dihedral parameters for this angle                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the improper dihedral parameters for this angle                   */
+/// c                                                                           */
 /*             ideal = vprop(i)                                                 */          ideal = psi0;
 /*             force = kprop(i)                                                 */          force = Kpsi;
 /*             if (abs(angle+ideal) .lt. abs(angle-ideal))                      */          if (abs(angle+ideal) < abs(angle-ideal))
@@ -182,23 +182,23 @@ namespace HTLib2.Bioinfo
 /*             do while (dt .lt. -180.0d0)                                      */          while (dt < -180.0) {
 /*                dt = dt + 360.0d0                                             */             dt = dt + 360.0;
 /*             end do                                                           */          }
-/// c                                                                            */
-/// c     calculate the improper dihedral energy                                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the improper dihedral energy                                */
+/// c                                                                           */
 /*             e = idihunit * force * dt**2                                     */          e = idihunit * force * (dt*dt);
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*             if (use_group)  e = e * fgrp                                     */
-/// c                                                                            */
-/// c     increment the total improper dihedral energy                           */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the total improper dihedral energy                          */
+/// c                                                                           */
 /*             eid = eid + e                                                    */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
 /*       return                                                                 */      return e;

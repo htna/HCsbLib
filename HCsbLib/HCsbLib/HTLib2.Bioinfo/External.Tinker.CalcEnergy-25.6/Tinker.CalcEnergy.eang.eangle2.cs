@@ -15,27 +15,27 @@ namespace HTLib2.Bioinfo
             {
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###################################################                    */
-/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                    */
-/// c     ##              All Rights Reserved              ##                    */
-/// c     ###################################################                    */
-/// c                                                                            */
-/// c     ###############################################################        */
-/// c     ##                                                           ##        */
-/// c     ##  subroutine eangle2  --  atom-by-atom angle bend Hessian  ##        */
-/// c     ##                                                           ##        */
-/// c     ###############################################################        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "eangle2" calculates second derivatives of the angle bending           */
-/// c     energy for a single atom using a mixture of analytical and             */
-/// c     finite difference methods; projected in-plane angles at trigonal       */
-/// c     centers, special linear or Fourier angle bending terms are             */
-/// c     optionally used                                                        */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     ###############################################################       */
+/// c     ##                                                           ##       */
+/// c     ##  subroutine eangle2  --  atom-by-atom angle bend Hessian  ##       */
+/// c     ##                                                           ##       */
+/// c     ###############################################################       */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "eangle2" calculates second derivatives of the angle bending          */
+/// c     energy for a single atom using a mixture of analytical and            */
+/// c     finite difference methods; projected in-plane angles at trigonal      */
+/// c     centers, special linear or Fourier angle bending terms are            */
+/// c     optionally used                                                       */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine eangle2 (i)                                                 */  public static void eangle2
 /*       use angbnd                                                             */
 /*       use angpot                                                             */
@@ -58,26 +58,26 @@ namespace HTLib2.Bioinfo
 /*       real*8, allocatable :: d0(:,:)                                         */      , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic
 /*       logical proceed                                                        */      , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic
 /*       logical twosided                                                       */  ) {
-/// c                                                                            */
-/// c                                                                            */
-/// c     compute analytical angle bending Hessian elements                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     compute analytical angle bending Hessian elements                     */
+/// c                                                                           */
 /*       call eangle2a (i)                                                      */
-/// c                                                                            */
-/// c     set stepsize for derivatives and default group weight                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set stepsize for derivatives and default group weight                 */
+/// c                                                                           */
 /*       eps = 1.0d-5                                                           */
 /*       fgrp = 1.0d0                                                           */
 /*       twosided = .false.                                                     */
 /*       if (n .le. 50)  twosided = .true.                                      */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (de(3,n))                                                     */
 /*       allocate (d0(3,n))                                                     */
-/// c                                                                            */
-/// c     calculate numerical in-plane bend Hessian for current atom             */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate numerical in-plane bend Hessian for current atom            */
+/// c                                                                           */
 /*       do k = 1, nangle                                                       */
 /*          proceed = .false.                                                   */
 /*          if (angtyp(k) .eq. 'IN-PLANE') then                                 */
@@ -91,9 +91,9 @@ namespace HTLib2.Bioinfo
 /*          end if                                                              */
 /*          if (proceed) then                                                   */
 /*             term = fgrp / eps                                                */
-/// c                                                                            */
-/// c     find first derivatives for the base structure                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find first derivatives for the base structure                         */
+/// c                                                                           */
 /*             if (.not. twosided) then                                         */
 /*                call eangle2b (k,de)                                          */
 /*                do j = 1, 3                                                   */
@@ -103,9 +103,9 @@ namespace HTLib2.Bioinfo
 /*                   d0(j,id) = de(j,id)                                        */
 /*                end do                                                        */
 /*             end if                                                           */
-/// c                                                                            */
-/// c     find numerical x-components via perturbed structures                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find numerical x-components via perturbed structures                  */
+/// c                                                                           */
 /*             old = x(i)                                                       */
 /*             if (twosided) then                                               */
 /*                x(i) = x(i) - 0.5d0*eps                                       */
@@ -126,9 +126,9 @@ namespace HTLib2.Bioinfo
 /*                hessx(j,ic) = hessx(j,ic) + term*(de(j,ic)-d0(j,ic))          */
 /*                hessx(j,id) = hessx(j,id) + term*(de(j,id)-d0(j,id))          */
 /*             end do                                                           */
-/// c                                                                            */
-/// c     find numerical y-components via perturbed structures                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find numerical y-components via perturbed structures                  */
+/// c                                                                           */
 /*             old = y(i)                                                       */
 /*             if (twosided) then                                               */
 /*                y(i) = y(i) - 0.5d0*eps                                       */
@@ -149,9 +149,9 @@ namespace HTLib2.Bioinfo
 /*                hessy(j,ic) = hessy(j,ic) + term*(de(j,ic)-d0(j,ic))          */
 /*                hessy(j,id) = hessy(j,id) + term*(de(j,id)-d0(j,id))          */
 /*             end do                                                           */
-/// c                                                                            */
-/// c     find numerical z-components via perturbed structures                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find numerical z-components via perturbed structures                  */
+/// c                                                                           */
 /*             old = z(i)                                                       */
 /*             if (twosided) then                                               */
 /*                z(i) = z(i) - 0.5d0*eps                                       */
@@ -174,26 +174,26 @@ namespace HTLib2.Bioinfo
 /*             end do                                                           */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (de)                                                        */
 /*       deallocate (d0)                                                        */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ##################################################################     */
-/// c     ##                                                              ##     */
-/// c     ##  subroutine eangle2a  --  angle bending Hessian; analytical  ##     */
-/// c     ##                                                              ##     */
-/// c     ##################################################################     */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "eangle2a" calculates bond angle bending potential energy              */
-/// c     second derivatives with respect to Cartesian coordinates               */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ##################################################################    */
+/// c     ##                                                              ##    */
+/// c     ##  subroutine eangle2a  --  angle bending Hessian; analytical  ##    */
+/// c     ##                                                              ##    */
+/// c     ##################################################################    */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "eangle2a" calculates bond angle bending potential energy             */
+/// c     second derivatives with respect to Cartesian coordinates              */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine eangle2a (iatom)                                            */
 /*       use angbnd                                                             */
 /*       use angpot                                                             */
@@ -245,30 +245,30 @@ namespace HTLib2.Bioinfo
 /*       real*8 dyiaxic,dyiayic,dyiazic                                         */      double dyiaxic,dyiayic,dyiazic;
 /*       real*8 dziaxic,dziayic,dziazic                                         */      double dziaxic,dziayic,dziazic;
 /*       logical proceed,linear                                                 */      bool linear;
-/// c                                                                            */
-/// c                                                                            */
-/// c     set tolerance for minimum distance and angle values                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     set tolerance for minimum distance and angle values                   */
+/// c                                                                           */
 /*       eps = 0.0001d0                                                         */      eps = 0.0001;
 /*       seps = sqrt(eps)                                                       */      seps = sqrt(eps);
-/// c                                                                            */
-/// c     calculate the bond angle bending energy term                           */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the bond angle bending energy term                          */
+/// c                                                                           */
 /*       do i = 1, nangle                                                       */
 /*          ia = iang(1,i)                                                      */
 /*          ib = iang(2,i)                                                      */
 /*          ic = iang(3,i)                                                      */
 /*          ideal = anat(i)                                                     */      ideal = angle_Theta0;
 /*          force = ak(i)                                                       */      force = angle_Ktheta;
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          proceed = (iatom.eq.ia .or. iatom.eq.ib .or. iatom.eq.ic)           */
 /*          if (proceed .and. use_group)                                        */
 /*      &      call groups (proceed,fgrp,ia,ib,ic,0,0,0)                        */
-/// c                                                                            */
-/// c     get the coordinates of the atoms in the angle                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get the coordinates of the atoms in the angle                         */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xia = x(ia)                                                      */      xia = coord_a[0];
 /*             yia = y(ia)                                                      */      yia = coord_a[1];
@@ -279,9 +279,9 @@ namespace HTLib2.Bioinfo
 /*             xic = x(ic)                                                      */      xic = coord_c[0];
 /*             yic = y(ic)                                                      */      yic = coord_c[1];
 /*             zic = z(ic)                                                      */      zic = coord_c[2];
-/// c                                                                            */
-/// c     compute the bond angle bending Hessian elements                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the bond angle bending Hessian elements                       */
+/// c                                                                           */
 /*             if (angtyp(i) .ne. 'IN-PLANE') then                              */
 /*                xab = xia - xib                                               */      xab = xia - xib;
 /*                yab = yia - yib                                               */      yab = yia - yib;
@@ -303,9 +303,9 @@ namespace HTLib2.Bioinfo
 /*                cosine = dot / sqrt(rab2*rcb2)                                */         cosine = dot / sqrt(rab2*rcb2);
 /*                cosine = min(1.0d0,max(-1.0d0,cosine))                        */         cosine = min(1.0,max(-1.0,cosine));
 /*                angle = radian * acos(cosine)                                 */         angle = radian * acos(cosine);
-/// c                                                                            */
-/// c     get the master chain rule terms for derivatives                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get the master chain rule terms for derivatives                       */
+/// c                                                                           */
 /*                if (angtyp(i) .eq. 'HARMONIC') then                           */
 /*                   dt = angle - ideal                                         */          dt = angle - ideal;
 /*                   dt2 = dt * dt                                              */          dt2 = dt * dt ;
@@ -330,16 +330,16 @@ namespace HTLib2.Bioinfo
 /*                   deddt = -factor * force * sine                             */
 /*                   d2eddt2 = -factor * force * fold * cosine                  */
 /*                end if                                                        */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                if (use_group) then                                           */
 /*                   deddt = deddt * fgrp                                       */
 /*                   d2eddt2 = d2eddt2 * fgrp                                   */
 /*                end if                                                        */
-/// c                                                                            */
-/// c     construct an orthogonal direction for linear angles                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     construct an orthogonal direction for linear angles                   */
+/// c                                                                           */
 /*                linear = .false.                                              */          linear = false;
 /*                if (rp .le. seps) then                                        */          if (rp <= seps) {
 /*                   linear = .true.                                            */             linear = true;
@@ -362,9 +362,9 @@ namespace HTLib2.Bioinfo
 /*                   end if                                                     */             }
 /*                   rp = sqrt(xp*xp + yp*yp + zp*zp)                           */             rp = sqrt(xp*xp + yp*yp + zp*zp);
 /*                end if                                                        */          }
-/// c                                                                            */
-/// c     first derivatives of bond angle with respect to coordinates            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     first derivatives of bond angle with respect to coordinates           */
+/// c                                                                           */
 /*    10          continue                                                      */          label_10:
 /*                terma = -1.0d0 / (rab2*rp)                                    */          terma = -1.0 / (rab2*rp);
 /*                termc = 1.0d0 / (rcb2*rp)                                     */          termc = 1.0 / (rcb2*rp);
@@ -377,9 +377,9 @@ namespace HTLib2.Bioinfo
 /*                ddtdxib = -ddtdxia - ddtdxic                                  */          ddtdxib = -ddtdxia - ddtdxic;
 /*                ddtdyib = -ddtdyia - ddtdyic                                  */          ddtdyib = -ddtdyia - ddtdyic;
 /*                ddtdzib = -ddtdzia - ddtdzic                                  */          ddtdzib = -ddtdzia - ddtdzic;
-/// c                                                                            */
-/// c     abbreviations used in defining chain rule terms                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     abbreviations used in defining chain rule terms                       */
+/// c                                                                           */
 /*                xrab = 2.0d0 * xab / rab2                                     */          xrab = 2.0 * xab / rab2;
 /*                yrab = 2.0d0 * yab / rab2                                     */          yrab = 2.0 * yab / rab2;
 /*                zrab = 2.0d0 * zab / rab2                                     */          zrab = 2.0 * zab / rab2;
@@ -393,9 +393,9 @@ namespace HTLib2.Bioinfo
 /*                xcbp = (ycb*zp-zcb*yp) * rp2                                  */          xcbp = (ycb*zp-zcb*yp) * rp2;
 /*                ycbp = (zcb*xp-xcb*zp) * rp2                                  */          ycbp = (zcb*xp-xcb*zp) * rp2;
 /*                zcbp = (xcb*yp-ycb*xp) * rp2                                  */          zcbp = (xcb*yp-ycb*xp) * rp2;
-/// c                                                                            */
-/// c     chain rule terms for second derivative components                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     chain rule terms for second derivative components                     */
+/// c                                                                           */
 /*                dxiaxia = terma*(xab*xcb-dot) + ddtdxia*(xcbp-xrab)           */          dxiaxia = terma*(xab*xcb-dot) + ddtdxia*(xcbp-xrab);
 /*                dxiayia = terma*(zp+yab*xcb) + ddtdxia*(ycbp-yrab)            */          dxiayia = terma*(zp+yab*xcb) + ddtdxia*(ycbp-yrab) ;
 /*                dxiazia = terma*(zab*xcb-yp) + ddtdxia*(zcbp-zrab)            */          dxiazia = terma*(zab*xcb-yp) + ddtdxia*(zcbp-zrab) ;
@@ -417,9 +417,9 @@ namespace HTLib2.Bioinfo
 /*                dziaxic = -terma*xab*zab - ddtdzia*xabp                       */          dziaxic = -terma*xab*zab - ddtdzia*xabp            ;
 /*                dziayic = -terma*yab*zab - ddtdzia*yabp                       */          dziayic = -terma*yab*zab - ddtdzia*yabp            ;
 /*                dziazic = terma*(xab*xab+yab*yab) - ddtdzia*zabp              */          dziazic = terma*(xab*xab+yab*yab) - ddtdzia*zabp   ;
-/// c                                                                            */
-/// c     get some second derivative chain rule terms by difference              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get some second derivative chain rule terms by difference             */
+/// c                                                                           */
 /*                dxibxia = -dxiaxia - dxiaxic                                  */          dxibxia = -dxiaxia - dxiaxic;
 /*                dxibyia = -dxiayia - dyiaxic                                  */          dxibyia = -dxiayia - dyiaxic;
 /*                dxibzia = -dxiazia - dziaxic                                  */          dxibzia = -dxiazia - dziaxic;
@@ -444,9 +444,9 @@ namespace HTLib2.Bioinfo
 /*                dyibyib = -dyibyia - dyibyic                                  */          dyibyib = -dyibyia - dyibyic;
 /*                dyibzib = -dyibzia - dyibzic                                  */          dyibzib = -dyibzia - dyibzic;
 /*                dzibzib = -dzibzia - dzibzic                                  */          dzibzib = -dzibzia - dzibzic;
-/// c                                                                            */
-/// c     increment diagonal and off-diagonal Hessian elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment diagonal and off-diagonal Hessian elements                  */
+/// c                                                                           */
 /*                if (ia .eq. iatom) then                                       */          //if (ia .eq. iatom) then
 /*                   hessx(1,ia) = hessx(1,ia) + deddt*dxiaxia                  */             ia_hess_ia[0,1-1] = ia_hess_ia[0,1-1] + deddt*dxiaxia
 /*      &                               + d2eddt2*ddtdxia*ddtdxia               */                                                                   + d2eddt2*ddtdxia*ddtdxia ;
@@ -613,9 +613,9 @@ namespace HTLib2.Bioinfo
 /*                   hessz(3,ia) = hessz(3,ia) + deddt*dziazic                  */             ic_hess_ia[2,3-1] = ic_hess_ia[2,3-1] + deddt*dziazic   
 /*      &                               + d2eddt2*ddtdzic*ddtdzia               */                                                                   + d2eddt2*ddtdzic*ddtdzia ;
 /*                end if                                                        */          //end if                                                
-/// c                                                                            */
-/// c     construct a second orthogonal direction for linear angles              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     construct a second orthogonal direction for linear angles             */
+/// c                                                                           */
 /*                if (linear) then                                              */          if (linear) {
 /*                   linear = .false.                                           */             linear = false;
 /*                   xpo = xp                                                   */             xpo = xp;
@@ -632,20 +632,20 @@ namespace HTLib2.Bioinfo
 /*       end do                                                                 */
 /*       return                                                                 */
 /*       end                                                                    */  }
-/// c                                                                            */
-/// c                                                                            */
-/// c     #################################################################      */
-/// c     ##                                                             ##      */
-/// c     ##  subroutine eangle2b  --  in-plane bend Hessian; numerical  ##      */
-/// c     ##                                                             ##      */
-/// c     #################################################################      */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "eangle2b" computes projected in-plane bending first derivatives       */
-/// c     for a single angle with respect to Cartesian coordinates;              */
-/// c     used in computation of finite difference second derivatives            */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     #################################################################     */
+/// c     ##                                                             ##     */
+/// c     ##  subroutine eangle2b  --  in-plane bend Hessian; numerical  ##     */
+/// c     ##                                                             ##     */
+/// c     #################################################################     */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "eangle2b" computes projected in-plane bending first derivatives      */
+/// c     for a single angle with respect to Cartesian coordinates;             */
+/// c     used in computation of finite difference second derivatives           */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine eangle2b (i,de)                                             */
 /*       use angbnd                                                             */
 /*       use angpot                                                             */
@@ -682,19 +682,19 @@ namespace HTLib2.Bioinfo
 /*       real*8 dpdxia,dpdyia,dpdzia                                            */
 /*       real*8 dpdxic,dpdyic,dpdzic                                            */
 /*       real*8 de(3,*)                                                         */
-/// c                                                                            */
-/// c                                                                            */
-/// c     set the atom numbers and parameters for this angle                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     set the atom numbers and parameters for this angle                    */
+/// c                                                                           */
 /*       ia = iang(1,i)                                                         */
 /*       ib = iang(2,i)                                                         */
 /*       ic = iang(3,i)                                                         */
 /*       id = iang(4,i)                                                         */
 /*       ideal = anat(i)                                                        */
 /*       force = ak(i)                                                          */
-/// c                                                                            */
-/// c     get the coordinates of the atoms in the angle                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get the coordinates of the atoms in the angle                         */
+/// c                                                                           */
 /*       xia = x(ia)                                                            */
 /*       yia = y(ia)                                                            */
 /*       zia = z(ia)                                                            */
@@ -707,9 +707,9 @@ namespace HTLib2.Bioinfo
 /*       xid = x(id)                                                            */
 /*       yid = y(id)                                                            */
 /*       zid = z(id)                                                            */
-/// c                                                                            */
-/// c     zero out the first derivative components                               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     zero out the first derivative components                              */
+/// c                                                                           */
 /*       de(1,ia) = 0.0d0                                                       */
 /*       de(2,ia) = 0.0d0                                                       */
 /*       de(3,ia) = 0.0d0                                                       */
@@ -722,9 +722,9 @@ namespace HTLib2.Bioinfo
 /*       de(1,id) = 0.0d0                                                       */
 /*       de(2,id) = 0.0d0                                                       */
 /*       de(3,id) = 0.0d0                                                       */
-/// c                                                                            */
-/// c     compute the projected in-plane angle gradient                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the projected in-plane angle gradient                         */
+/// c                                                                           */
 /*       xad = xia - xid                                                        */
 /*       yad = yia - yid                                                        */
 /*       zad = zia - zid                                                        */
@@ -767,9 +767,9 @@ namespace HTLib2.Bioinfo
 /*       cosine = dot / sqrt(rap2*rcp2)                                         */
 /*       cosine = min(1.0d0,max(-1.0d0,cosine))                                 */
 /*       angle = radian * acos(cosine)                                          */
-/// c                                                                            */
-/// c     get the master chain rule term for derivatives                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get the master chain rule term for derivatives                        */
+/// c                                                                           */
 /*       dt = angle - ideal                                                     */
 /*       dt2 = dt * dt                                                          */
 /*       dt3 = dt2 * dt                                                         */
@@ -777,9 +777,9 @@ namespace HTLib2.Bioinfo
 /*       deddt = angunit * force * dt * radian                                  */
 /*      &           * (2.0d0 + 3.0d0*cang*dt + 4.0d0*qang*dt2                   */
 /*      &                + 5.0d0*pang*dt3 + 6.0d0*sang*dt4)                     */
-/// c                                                                            */
-/// c     chain rule terms for first derivative components                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     chain rule terms for first derivative components                      */
+/// c                                                                           */
 /*       terma = -deddt / (rap2*rm)                                             */
 /*       termc = deddt / (rcp2*rm)                                              */
 /*       dedxia = terma * (yap*zm-zap*ym)                                       */
@@ -791,9 +791,9 @@ namespace HTLib2.Bioinfo
 /*       dedxip = -dedxia - dedxic                                              */
 /*       dedyip = -dedyia - dedyic                                              */
 /*       dedzip = -dedzia - dedzic                                              */
-/// c                                                                            */
-/// c     chain rule components for the projection of the central atom           */
-/// c                                                                            */
+/// c                                                                           */
+/// c     chain rule components for the projection of the central atom          */
+/// c                                                                           */
 /*       delta2 = 2.0d0 * delta                                                 */
 /*       ptrt2 = (dedxip*xt + dedyip*yt + dedzip*zt) / rt2                      */
 /*       term = (zcd*ybd-ycd*zbd) + delta2*(yt*zcd-zt*ycd)                      */
@@ -808,9 +808,9 @@ namespace HTLib2.Bioinfo
 /*       dpdyic = delta*(xad*dedzip-zad*dedxip) + term*ptrt2                    */
 /*       term = (xad*ybd-yad*xbd) + delta2*(yt*xad-xt*yad)                      */
 /*       dpdzic = delta*(yad*dedxip-xad*dedyip) + term*ptrt2                    */
-/// c                                                                            */
-/// c     compute derivative components for this interaction                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute derivative components for this interaction                    */
+/// c                                                                           */
 /*       dedxia = dedxia + dpdxia                                               */
 /*       dedyia = dedyia + dpdyia                                               */
 /*       dedzia = dedzia + dpdzia                                               */
@@ -823,9 +823,9 @@ namespace HTLib2.Bioinfo
 /*       dedxid = -dedxia - dedxib - dedxic                                     */
 /*       dedyid = -dedyia - dedyib - dedyic                                     */
 /*       dedzid = -dedzia - dedzib - dedzic                                     */
-/// c                                                                            */
-/// c     set the in-plane angle bending first derivatives                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the in-plane angle bending first derivatives                      */
+/// c                                                                           */
 /*       de(1,ia) = dedxia                                                      */
 /*       de(2,ia) = dedyia                                                      */
 /*       de(3,ia) = dedzia                                                      */

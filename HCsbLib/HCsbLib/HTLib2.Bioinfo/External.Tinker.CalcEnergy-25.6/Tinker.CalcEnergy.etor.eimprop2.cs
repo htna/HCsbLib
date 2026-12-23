@@ -53,16 +53,16 @@ namespace HTLib2.Bioinfo
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // idihunit uses the 25.6 convention (default 1/(radian*radian)); dt is in degrees.
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###################################################                    */
-/// c     ##  COPYRIGHT (C)  1993  by  Jay William Ponder  ##                    */
-/// c     ##              All Rights Reserved              ##                    */
-/// c     ###################################################                    */
-/// c                                                                            */
-/// c     ###############################################################        */
-/// c     ##                                                           ##        */
-/// c     ##  subroutine eimprop2  --  atomwise imp. dihedral Hessian  ##        */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  1993  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     ###############################################################       */
+/// c     ##                                                           ##       */
+/// c     ##  subroutine eimprop2  --  atomwise imp. dihedral Hessian  ##       */
 /* c     ##                                                           ##        */  public static void eimprop2
 /* c     ###############################################################        */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper
 /* c                                                                            */      , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac, ref SMatrix3x3 ad
@@ -149,28 +149,28 @@ namespace HTLib2.Bioinfo
 /*       real*8 dyicxid,dyicyid,dyiczid                                         */      double dyicxid,dyicyid,dyiczid      ;
 /*       real*8 dzicxid,dzicyid,dziczid                                         */      double dzicxid,dzicyid,dziczid      ;
 /*       logical proceed                                                        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     set tolerance for minimum distance and angle values                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     set tolerance for minimum distance and angle values                   */
+/// c                                                                           */
 /*       eps = 0.0001d0                                                         */      eps = 0.0001;
-/// c                                                                            */
-/// c     compute Hessian elements for the improper dihedral angles              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute Hessian elements for the improper dihedral angles             */
+/// c                                                                           */
 /*       do kiprop = 1, niprop                                                  */
 /*          ia = iiprop(1,kiprop)                                               */
 /*          ib = iiprop(2,kiprop)                                               */
 /*          ic = iiprop(3,kiprop)                                               */
 /*          id = iiprop(4,kiprop)                                               */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          proceed = (i.eq.ia .or. i.eq.ib .or. i.eq.ic .or. i.eq.id)          */
 /*          if (proceed .and. use_group)                                        */
 /*      &      call groups (proceed,fgrp,ia,ib,ic,id,0,0)                       */
-/// c                                                                            */
-/// c     compute the value of the improper dihedral angle                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the value of the improper dihedral angle                      */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xia = x(ia)                                                      */      xia = coord_a[0];    
 /*             yia = y(ia)                                                      */      yia = coord_a[1];    
@@ -216,9 +216,9 @@ namespace HTLib2.Bioinfo
 /*             cosine = min(1.0d0,max(-1.0d0,cosine))                           */          cosine = min(1.0,max(-1.0,cosine))               ;
 /*             angle = radian * acos(cosine)                                    */          angle = radian * acos(cosine)                    ;
 /*             if (sine .lt. 0.0d0)  angle = -angle                             */          if (sine < 0.0)  angle = -angle                  ;
-/// c                                                                            */
-/// c     set the improper dihedral parameters for this angle                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the improper dihedral parameters for this angle                   */
+/// c                                                                           */
 /*             ideal = vprop(kiprop)                                            */          ideal = psi0;
 /*             force = kprop(kiprop)                                            */          force = Kpsi;
 /*             if (abs(angle+ideal) .lt. abs(angle-ideal))                      */          if (abs(angle+ideal) < abs(angle-ideal))
@@ -230,22 +230,22 @@ namespace HTLib2.Bioinfo
 /*             do while (dt .lt. -180.0d0)                                      */          while (dt < -180.0) {
 /*                dt = dt + 360.0d0                                             */             dt = dt + 360.0;
 /*             end do                                                           */          }
-/// c                                                                            */
-/// c     calculate the improper torsion master chain rule terms                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the improper torsion master chain rule terms                */
+/// c                                                                           */
 /*             term = 2.0d0 * radian * idihunit * force                         */      term = 2.0 * radian * idihunit * force;
 /*             dedphi = term * dt                                               */          dedphi = term * dt;
 /*             d2edphi2 = radian * term                                         */          d2edphi2 = radian * term;
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*             if (use_group) then                                              */
 /*                dedphi = dedphi * fgrp                                        */
 /*                d2edphi2 = d2edphi2 * fgrp                                    */
 /*             end if                                                           */
-/// c                                                                            */
-/// c     abbreviations for first derivative chain rule terms                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     abbreviations for first derivative chain rule terms                   */
+/// c                                                                           */
 /*             xca = xic - xia                                                  */          xca = xic - xia;
 /*             yca = yic - yia                                                  */          yca = yic - yia;
 /*             zca = zic - zia                                                  */          zca = zic - zia;
@@ -262,9 +262,9 @@ namespace HTLib2.Bioinfo
 /*             dphidxu = -(yu*zcb - ycb*zu) / (ru2*rcb)                         */          dphidxu = -(yu*zcb - ycb*zu) / (ru2*rcb);
 /*             dphidyu = -(zu*xcb - zcb*xu) / (ru2*rcb)                         */          dphidyu = -(zu*xcb - zcb*xu) / (ru2*rcb);
 /*             dphidzu = -(xu*ycb - xcb*yu) / (ru2*rcb)                         */          dphidzu = -(xu*ycb - xcb*yu) / (ru2*rcb);
-/// c                                                                            */
-/// c     abbreviations for second derivative chain rule terms                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     abbreviations for second derivative chain rule terms                  */
+/// c                                                                           */
 /*             xycb2 = xcb*xcb + ycb*ycb                                        */          xycb2 = xcb*xcb + ycb*ycb            ;
 /*             xzcb2 = xcb*xcb + zcb*zcb                                        */          xzcb2 = xcb*xcb + zcb*zcb            ;
 /*             yzcb2 = ycb*ycb + zcb*zcb                                        */          yzcb2 = ycb*ycb + zcb*zcb            ;
@@ -288,9 +288,9 @@ namespace HTLib2.Bioinfo
 /*             dphidyicu = zdb*dphidxu - xdb*dphidzu                            */          dphidyicu = zdb*dphidxu - xdb*dphidzu;
 /*             dphidzict = yba*dphidxt - xba*dphidyt                            */          dphidzict = yba*dphidxt - xba*dphidyt;
 /*             dphidzicu = xdb*dphidyu - ydb*dphidxu                            */          dphidzicu = xdb*dphidyu - ydb*dphidxu;
-/// c                                                                            */
-/// c     chain rule terms for first derivative components                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     chain rule terms for first derivative components                      */
+/// c                                                                           */
 /*             dphidxia = zcb*dphidyt - ycb*dphidzt                             */          dphidxia = zcb*dphidyt - ycb*dphidzt;
 /*             dphidyia = xcb*dphidzt - zcb*dphidxt                             */          dphidyia = xcb*dphidzt - zcb*dphidxt;
 /*             dphidzia = ycb*dphidxt - xcb*dphidyt                             */          dphidzia = ycb*dphidxt - xcb*dphidyt;
@@ -303,9 +303,9 @@ namespace HTLib2.Bioinfo
 /*             dphidxid = zcb*dphidyu - ycb*dphidzu                             */          dphidxid = zcb*dphidyu - ycb*dphidzu;
 /*             dphidyid = xcb*dphidzu - zcb*dphidxu                             */          dphidyid = xcb*dphidzu - zcb*dphidxu;
 /*             dphidzid = ycb*dphidxu - xcb*dphidyu                             */          dphidzid = ycb*dphidxu - xcb*dphidyu;
-/// c                                                                            */
-/// c     chain rule terms for second derivative components                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     chain rule terms for second derivative components                     */
+/// c                                                                           */
 /*             dxiaxia = rcbxt*dphidxia                                         */          dxiaxia = rcbxt*dphidxia                               ;
 /*             dxiayia = rcbxt*dphidyia - zcb*rcb/rt2                           */          dxiayia = rcbxt*dphidyia - zcb*rcb/rt2                 ;
 /*             dxiazia = rcbxt*dphidzia + ycb*rcb/rt2                           */          dxiazia = rcbxt*dphidzia + ycb*rcb/rt2                 ;
@@ -413,9 +413,9 @@ namespace HTLib2.Bioinfo
 /*             dyidyid = rcbyu*dphidyid                                         */          dyidyid = rcbyu*dphidyid                               ;
 /*             dyidzid = rcbyu*dphidzid + xcb*rcb/ru2                           */          dyidzid = rcbyu*dphidzid + xcb*rcb/ru2                 ;
 /*             dzidzid = rcbzu*dphidzid                                         */          dzidzid = rcbzu*dphidzid                               ;
-/// c                                                                            */
-/// c     get some second derivative chain rule terms by difference              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get some second derivative chain rule terms by difference             */
+/// c                                                                           */
 /*             dxiaxib = -dxiaxia - dxiaxic - dxiaxid                           */          dxiaxib = -dxiaxia - dxiaxic - dxiaxid;
 /*             dxiayib = -dxiayia - dxiayic - dxiayid                           */          dxiayib = -dxiayia - dxiayic - dxiayid;
 /*             dxiazib = -dxiazia - dxiazic - dxiazid                           */          dxiazib = -dxiazia - dxiazic - dxiazid;
@@ -436,9 +436,9 @@ namespace HTLib2.Bioinfo
 /*             dyicyic = -dyiayic - dyibyic - dyicyid                           */          dyicyic = -dyiayic - dyibyic - dyicyid;
 /*             dyiczic = -dziayic - dzibyic - dyiczid                           */          dyiczic = -dziayic - dzibyic - dyiczid;
 /*             dziczic = -dziazic - dzibzic - dziczid                           */          dziczic = -dziazic - dzibzic - dziczid;
-/// c                                                                            */
-/// c     increment diagonal and off-diagonal Hessian elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment diagonal and off-diagonal Hessian elements                  */
+/// c                                                                           */
 /*             if (i .eq. ia) then                                              */          //if (i .eq. ia) then
 /*                hessx(1,ia) = hessx(1,ia) + dedphi*dxiaxia                    */              ia_hess_ia[0,1-1] = ia_hess_ia[0,1-1] + dedphi*dxiaxia
 /*      &                          + d2edphi2*dphidxia*dphidxia                 */                                                                     + d2edphi2*dphidxia*dphidxia ;

@@ -13,25 +13,25 @@ namespace HTLib2.Bioinfo
             {
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###################################################                    */
-/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                    */
-/// c     ##              All Rights Reserved              ##                    */
-/// c     ###################################################                    */
-/// c                                                                            */
-/// c     #############################################################          */
-/// c     ##                                                         ##          */
-/// c     ##  subroutine eangle  --  angle bending potential energy  ##          */
-/// c     ##                                                         ##          */
-/// c     #############################################################          */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "eangle" calculates the angle bending potential energy;                */
-/// c     projected in-plane angles at trigonal centers, special                 */
-/// c     linear or Fourier angle bending terms are optionally used              */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     #############################################################         */
+/// c     ##                                                         ##         */
+/// c     ##  subroutine eangle  --  angle bending potential energy  ##         */
+/// c     ##                                                         ##         */
+/// c     #############################################################         */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "eangle" calculates the angle bending potential energy;               */
+/// c     projected in-plane angles at trigonal centers, special                */
+/// c     linear or Fourier angle bending terms are optionally used             */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine eangle                                                      */  public static double eangle
 /*       use angbnd                                                             */
 /*       use angpot                                                             */
@@ -76,27 +76,27 @@ namespace HTLib2.Bioinfo
 /*       real*8 xt,yt,zt                                                        */
 /*       real*8 rt2,delta                                                       */
 /*       logical proceed                                                        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the angle bending energy component                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the angle bending energy component                           */
+/// c                                                                           */
 /*       ea = 0.0d0                                                             */
 /*       if (nangle .eq. 0)  return                                             */
-/// c                                                                            */
-/// c     set tolerance for minimum distance and angle values                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set tolerance for minimum distance and angle values                   */
+/// c                                                                           */
 /*       eps = 0.0001d0                                                         */      eps = 0.0001;
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(nangle,iang,anat,ak,afld,             */
 /* !$OMP& use,x,y,z,cang,qang,pang,sang,angtyp,angunit,eps,use_group,           */
 /* !$OMP& use_polymer)                                                          */
 /* !$OMP& shared(ea)                                                            */
 /* !$OMP DO reduction(+:ea)                                                     */
-/// c                                                                            */
-/// c     calculate the bond angle bending energy term                           */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the bond angle bending energy term                          */
+/// c                                                                           */
 /*       do i = 1, nangle                                                       */
 /*          ia = iang(1,i)                                                      */
 /*          ib = iang(2,i)                                                      */
@@ -104,9 +104,9 @@ namespace HTLib2.Bioinfo
 /*          id = iang(4,i)                                                      */
 /*          ideal = anat(i)                                                     */      ideal = angle_Theta0;
 /*          force = ak(i)                                                       */      force = angle_Ktheta;
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          proceed = .true.                                                    */
 /*          if (angtyp(i) .eq. 'IN-PLANE') then                                 */
 /*             if (use_group)  call groups (proceed,fgrp,ia,ib,ic,id,0,0)       */
@@ -116,9 +116,9 @@ namespace HTLib2.Bioinfo
 /*             if (use_group)  call groups (proceed,fgrp,ia,ib,ic,0,0,0)        */
 /*             if (proceed)  proceed = (use(ia) .or. use(ib) .or. use(ic))      */
 /*          end if                                                              */
-/// c                                                                            */
-/// c     get the coordinates of the atoms in the angle                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get the coordinates of the atoms in the angle                         */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xia = x(ia)                                                      */      xia = coord_a[0];
 /*             yia = y(ia)                                                      */      yia = coord_a[1];
@@ -129,9 +129,9 @@ namespace HTLib2.Bioinfo
 /*             xic = x(ic)                                                      */      xic = coord_c[0];
 /*             yic = y(ic)                                                      */      yic = coord_c[1];
 /*             zic = z(ic)                                                      */      zic = coord_c[2];
-/// c                                                                            */
-/// c     compute the bond angle bending energy                                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the bond angle bending energy                                 */
+/// c                                                                           */
 /*             if (angtyp(i) .ne. 'IN-PLANE') then                              */
 /*                xab = xia - xib                                               */      xab = xia - xib;
 /*                yab = yia - yib                                               */      yab = yia - yib;
@@ -165,17 +165,17 @@ namespace HTLib2.Bioinfo
 /*                   cosine = cos((fold*angle-ideal)/radian)                    */
 /*                   e = factor * force * (1.0d0+cosine)                        */
 /*                end if                                                        */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                if (use_group)  e = e * fgrp                                  */
-/// c                                                                            */
-/// c     increment the total bond angle bending energy                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the total bond angle bending energy                         */
+/// c                                                                           */
 /*                ea = ea + e                                                   */
-/// c                                                                            */
-/// c     compute the projected in-plane angle bend energy                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the projected in-plane angle bend energy                      */
+/// c                                                                           */
 /*             else                                                             */
 /*                xid = x(id)                                                   */
 /*                yid = y(id)                                                   */
@@ -224,20 +224,20 @@ namespace HTLib2.Bioinfo
 /*                dt4 = dt2 * dt2                                               */
 /*                e = angunit * force * dt2                                     */
 /*      &                * (1.0d0+cang*dt+qang*dt2+pang*dt3+sang*dt4)           */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                if (use_group)  e = e * fgrp                                  */
-/// c                                                                            */
-/// c     increment the total bond angle bending energy                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the total bond angle bending energy                         */
+/// c                                                                           */
 /*                ea = ea + e                                                   */
 /*             end if                                                           */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
 /*       return                                                                 */      return e;

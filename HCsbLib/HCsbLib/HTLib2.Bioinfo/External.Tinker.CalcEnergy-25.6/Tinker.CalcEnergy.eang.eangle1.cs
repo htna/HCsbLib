@@ -14,26 +14,26 @@ namespace HTLib2.Bioinfo
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###################################################                    */
-/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                    */
-/// c     ##              All Rights Reserved              ##                    */
-/// c     ###################################################                    */
-/// c                                                                            */
-/// c     #################################################################      */
-/// c     ##                                                             ##      */
-/// c     ##  subroutine eangle1  --  angle bend energy and derivatives  ##      */
-/// c     ##                                                             ##      */
-/// c     #################################################################      */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "eangle1" calculates the angle bending potential energy and            */
-/// c     the first derivatives with respect to Cartesian coordinates;           */
-/// c     projected in-plane angles at trigonal centers, special linear          */
-/// c     or Fourier angle bending terms are optionally used                     */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     #################################################################     */
+/// c     ##                                                             ##     */
+/// c     ##  subroutine eangle1  --  angle bend energy and derivatives  ##     */
+/// c     ##                                                             ##     */
+/// c     #################################################################     */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "eangle1" calculates the angle bending potential energy and           */
+/// c     the first derivatives with respect to Cartesian coordinates;          */
+/// c     projected in-plane angles at trigonal centers, special linear         */
+/// c     or Fourier angle bending terms are optionally used                    */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine eangle1                                                     */  public static void eangle1
 /*       use angbnd                                                             */
 /*       use angpot                                                             */
@@ -97,10 +97,10 @@ namespace HTLib2.Bioinfo
 /*       real*8 vxx,vyy,vzz                                                     */
 /*       real*8 vyx,vzx,vzy                                                     */
 /*       logical proceed                                                        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out energy and first derivative components                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out energy and first derivative components                       */
+/// c                                                                           */
 /*       ea = 0.0d0                                                             */
 /*       do i = 1, n                                                            */
 /*          dea(1,i) = 0.0d0                                                    */
@@ -108,21 +108,21 @@ namespace HTLib2.Bioinfo
 /*          dea(3,i) = 0.0d0                                                    */
 /*       end do                                                                 */
 /*       if (nangle .eq. 0)  return                                             */
-/// c                                                                            */
-/// c     set tolerance for minimum distance and angle values                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set tolerance for minimum distance and angle values                   */
+/// c                                                                           */
 /*       eps = 0.0001d0                                                         */      eps = 0.0001;
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(nangle,iang,anat,ak,afld,             */
 /* !$OMP& use,x,y,z,cang,qang,pang,sang,angtyp,angunit,eps,use_group,           */
 /* !$OMP& use_polymer)                                                          */
 /* !$OMP& shared(ea,dea,vir)                                                    */
 /* !$OMP DO reduction(+:ea,dea,vir)                                             */
-/// c                                                                            */
-/// c     calculate the bond angle bending energy term                           */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the bond angle bending energy term                          */
+/// c                                                                           */
 /*       do i = 1, nangle                                                       */
 /*          ia = iang(1,i)                                                      */
 /*          ib = iang(2,i)                                                      */
@@ -130,9 +130,9 @@ namespace HTLib2.Bioinfo
 /*          id = iang(4,i)                                                      */
 /*          ideal = anat(i)                                                     */      ideal = angle_Theta0;
 /*          force = ak(i)                                                       */      force = angle_Ktheta;
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          proceed = .true.                                                    */
 /*          if (angtyp(i) .eq. 'IN-PLANE') then                                 */
 /*             if (use_group)  call groups (proceed,fgrp,ia,ib,ic,id,0,0)       */
@@ -142,9 +142,9 @@ namespace HTLib2.Bioinfo
 /*             if (use_group)  call groups (proceed,fgrp,ia,ib,ic,0,0,0)        */
 /*             if (proceed)  proceed = (use(ia) .or. use(ib) .or. use(ic))      */
 /*          end if                                                              */
-/// c                                                                            */
-/// c     get the coordinates of the atoms in the angle                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get the coordinates of the atoms in the angle                         */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xia = x(ia)                                                      */       xia = coord_a[0];
 /*             yia = y(ia)                                                      */       yia = coord_a[1];
@@ -155,9 +155,9 @@ namespace HTLib2.Bioinfo
 /*             xic = x(ic)                                                      */       xic = coord_c[0];
 /*             yic = y(ic)                                                      */       yic = coord_c[1];
 /*             zic = z(ic)                                                      */       zic = coord_c[2];
-/// c                                                                            */
-/// c     compute the bond angle bending energy and gradient                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the bond angle bending energy and gradient                    */
+/// c                                                                           */
 /*             if (angtyp(i) .ne. 'IN-PLANE') then                              */
 /*                xab = xia - xib                                               */      xab = xia - xib;
 /*                yab = yia - yib                                               */      yab = yia - yib;
@@ -179,9 +179,9 @@ namespace HTLib2.Bioinfo
 /*                cosine = dot / sqrt(rab2*rcb2)                                */          cosine = dot / sqrt(rab2*rcb2)      ;
 /*                cosine = min(1.0d0,max(-1.0d0,cosine))                        */          cosine = min(1.0,max(-1.0,cosine))  ;
 /*                angle = radian * acos(cosine)                                 */          angle = radian * acos(cosine)       ;
-/// c                                                                            */
-/// c     get the energy and master chain rule term for derivatives              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get the energy and master chain rule term for derivatives             */
+/// c                                                                           */
 /*                if (angtyp(i) .eq. 'HARMONIC') then                           */
 /*                   dt = angle - ideal                                         */          dt = angle - ideal;
 /*                   dt2 = dt * dt                                              */          dt2 = dt * dt     ;
@@ -205,16 +205,16 @@ namespace HTLib2.Bioinfo
 /*                   e = factor * force * (1.0d0+cosine)                        */
 /*                   deddt = -factor * force * fold * sine                      */
 /*                end if                                                        */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                if (use_group) then                                           */
 /*                   e = e * fgrp                                               */
 /*                   deddt = deddt * fgrp                                       */
 /*                end if                                                        */
-/// c                                                                            */
-/// c     compute derivative components for this interaction                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute derivative components for this interaction                    */
+/// c                                                                           */
 /*                terma = -deddt / (rab2*rp)                                    */          terma = -deddt / (rab2*rp)      ;
 /*                termc = deddt / (rcb2*rp)                                     */          termc = deddt / (rcb2*rp)       ;
 /*                dedxia = terma * (yab*zp-zab*yp)                              */          dedxia = terma * (yab*zp-zab*yp);
@@ -226,9 +226,9 @@ namespace HTLib2.Bioinfo
 /*                dedxib = -dedxia - dedxic                                     */          dedxib = -dedxia - dedxic       ;
 /*                dedyib = -dedyia - dedyic                                     */          dedyib = -dedyia - dedyic       ;
 /*                dedzib = -dedzia - dedzic                                     */          dedzib = -dedzia - dedzic       ;
-/// c                                                                            */
-/// c     increment the total bond angle energy and derivatives                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the total bond angle energy and derivatives                 */
+/// c                                                                           */
 /*                ea = ea + e                                                   */          enrg = enrg + e                   ;
 /*                dea(1,ia) = dea(1,ia) + dedxia                                */          forc_a[1-1] = forc_a[1-1] + dedxia;
 /*                dea(2,ia) = dea(2,ia) + dedyia                                */          forc_a[2-1] = forc_a[2-1] + dedyia;
@@ -239,9 +239,9 @@ namespace HTLib2.Bioinfo
 /*                dea(1,ic) = dea(1,ic) + dedxic                                */          forc_c[1-1] = forc_c[1-1] + dedxic;
 /*                dea(2,ic) = dea(2,ic) + dedyic                                */          forc_c[2-1] = forc_c[2-1] + dedyic;
 /*                dea(3,ic) = dea(3,ic) + dedzic                                */          forc_c[3-1] = forc_c[3-1] + dedzic;
-/// c                                                                            */
-/// c     increment the internal virial tensor components                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the internal virial tensor components                       */
+/// c                                                                           */
 /*                vxx = xab*dedxia + xcb*dedxic                                 */
 /*                vyx = yab*dedxia + ycb*dedxic                                 */
 /*                vzx = zab*dedxia + zcb*dedxic                                 */
@@ -257,9 +257,9 @@ namespace HTLib2.Bioinfo
 /*                vir(1,3) = vir(1,3) + vzx                                     */
 /*                vir(2,3) = vir(2,3) + vzy                                     */
 /*                vir(3,3) = vir(3,3) + vzz                                     */
-/// c                                                                            */
-/// c     compute the projected in-plane angle energy and gradient               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the projected in-plane angle energy and gradient              */
+/// c                                                                           */
 /*             else                                                             */
 /*                xid = x(id)                                                   */
 /*                yid = y(id)                                                   */
@@ -306,9 +306,9 @@ namespace HTLib2.Bioinfo
 /*                cosine = dot / sqrt(rap2*rcp2)                                */
 /*                cosine = min(1.0d0,max(-1.0d0,cosine))                        */
 /*                angle = radian * acos(cosine)                                 */
-/// c                                                                            */
-/// c     get the energy and master chain rule term for derivatives              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get the energy and master chain rule term for derivatives             */
+/// c                                                                           */
 /*                dt = angle - ideal                                            */
 /*                dt2 = dt * dt                                                 */
 /*                dt3 = dt2 * dt                                                */
@@ -318,16 +318,16 @@ namespace HTLib2.Bioinfo
 /*                deddt = angunit * force * dt * radian                         */
 /*      &                    * (2.0d0 + 3.0d0*cang*dt + 4.0d0*qang*dt2          */
 /*      &                         + 5.0d0*pang*dt3 + 6.0d0*sang*dt4)            */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                if (use_group) then                                           */
 /*                   e = e * fgrp                                               */
 /*                   deddt = deddt * fgrp                                       */
 /*                end if                                                        */
-/// c                                                                            */
-/// c     chain rule terms for first derivative components                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     chain rule terms for first derivative components                      */
+/// c                                                                           */
 /*                terma = -deddt / (rap2*rm)                                    */
 /*                termc = deddt / (rcp2*rm)                                     */
 /*                dedxia = terma * (yap*zm-zap*ym)                              */
@@ -339,9 +339,9 @@ namespace HTLib2.Bioinfo
 /*                dedxip = -dedxia - dedxic                                     */
 /*                dedyip = -dedyia - dedyic                                     */
 /*                dedzip = -dedzia - dedzic                                     */
-/// c                                                                            */
-/// c     chain rule components for the projection of the central atom           */
-/// c                                                                            */
+/// c                                                                           */
+/// c     chain rule components for the projection of the central atom          */
+/// c                                                                           */
 /*                delta2 = 2.0d0 * delta                                        */
 /*                ptrt2 = (dedxip*xt + dedyip*yt + dedzip*zt) / rt2             */
 /*                term = (zcd*ybd-ycd*zbd) + delta2*(yt*zcd-zt*ycd)             */
@@ -356,9 +356,9 @@ namespace HTLib2.Bioinfo
 /*                dpdyic = delta*(xad*dedzip-zad*dedxip) + term*ptrt2           */
 /*                term = (xad*ybd-yad*xbd) + delta2*(yt*xad-xt*yad)             */
 /*                dpdzic = delta*(yad*dedxip-xad*dedyip) + term*ptrt2           */
-/// c                                                                            */
-/// c     compute derivative components for this interaction                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute derivative components for this interaction                    */
+/// c                                                                           */
 /*                dedxia = dedxia + dpdxia                                      */
 /*                dedyia = dedyia + dpdyia                                      */
 /*                dedzia = dedzia + dpdzia                                      */
@@ -371,9 +371,9 @@ namespace HTLib2.Bioinfo
 /*                dedxid = -dedxia - dedxib - dedxic                            */
 /*                dedyid = -dedyia - dedyib - dedyic                            */
 /*                dedzid = -dedzia - dedzib - dedzic                            */
-/// c                                                                            */
-/// c     increment the total bond angle energy and derivatives                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the total bond angle energy and derivatives                 */
+/// c                                                                           */
 /*                ea = ea + e                                                   */
 /*                dea(1,ia) = dea(1,ia) + dedxia                                */
 /*                dea(2,ia) = dea(2,ia) + dedyia                                */
@@ -387,9 +387,9 @@ namespace HTLib2.Bioinfo
 /*                dea(1,id) = dea(1,id) + dedxid                                */
 /*                dea(2,id) = dea(2,id) + dedyid                                */
 /*                dea(3,id) = dea(3,id) + dedzid                                */
-/// c                                                                            */
-/// c     increment the internal virial tensor components                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the internal virial tensor components                       */
+/// c                                                                           */
 /*                vxx = xad*dedxia + xbd*dedxib + xcd*dedxic                    */
 /*                vyx = yad*dedxia + ybd*dedxib + ycd*dedxic                    */
 /*                vzx = zad*dedxia + zbd*dedxib + zcd*dedxic                    */
@@ -408,9 +408,9 @@ namespace HTLib2.Bioinfo
 /*             end if                                                           */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
 /*       return                                                                 */

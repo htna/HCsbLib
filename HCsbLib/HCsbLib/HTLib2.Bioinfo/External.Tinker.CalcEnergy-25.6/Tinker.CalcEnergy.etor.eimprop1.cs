@@ -47,24 +47,24 @@ namespace HTLib2.Bioinfo
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
                 // idihunit uses the 25.6 convention (default 1/(radian*radian)); dt is in degrees.
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###################################################                    */
-/// c     ##  COPYRIGHT (C)  1993  by  Jay William Ponder  ##                    */
-/// c     ##              All Rights Reserved              ##                    */
-/// c     ###################################################                    */
-/// c                                                                            */
-/// c     #################################################################      */
-/// c     ##                                                             ##      */
-/// c     ##  subroutine eimprop1  --  impr. dihedral energy & gradient  ##      */
-/// c     ##                                                             ##      */
-/// c     #################################################################      */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "eimprop1" calculates improper dihedral energy and its                 */
-/// c     first derivatives with respect to Cartesian coordinates                */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  1993  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     #################################################################     */
+/// c     ##                                                             ##     */
+/// c     ##  subroutine eimprop1  --  impr. dihedral energy & gradient  ##     */
+/// c     ##                                                             ##     */
+/// c     #################################################################     */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "eimprop1" calculates improper dihedral energy and its                */
+/// c     first derivatives with respect to Cartesian coordinates               */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine eimprop1                                                    */  public static void eimprop1
 /*       use atoms                                                              */
 /*       use bound                                                              */
@@ -120,10 +120,10 @@ namespace HTLib2.Bioinfo
 /*       real*8 vxx,vyy,vzz                                                     */      double vxx,vyy,vzz         ;
 /*       real*8 vyx,vzx,vzy                                                     */      double vyx,vzx,vzy         ;
 /*       logical proceed                                                        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out energy and first derivative components                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out energy and first derivative components                       */
+/// c                                                                           */
 /*       eid = 0.0d0                                                            */
 /*       do i = 1, n                                                            */
 /*          deid(1,i) = 0.0d0                                                   */
@@ -131,35 +131,35 @@ namespace HTLib2.Bioinfo
 /*          deid(3,i) = 0.0d0                                                   */
 /*       end do                                                                 */
 /*       if (niprop .eq. 0)  return                                             */
-/// c                                                                            */
-/// c     set tolerance for minimum distance and angle values                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set tolerance for minimum distance and angle values                   */
+/// c                                                                           */
 /*       eps = 0.0001d0                                                         */      eps = 0.0001;
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(niprop,iiprop,use,                    */
 /* !$OMP& x,y,z,kprop,vprop,idihunit,eps,use_group,use_polymer)                 */
 /* !$OMP& shared(eid,deid,vir)                                                  */
 /* !$OMP DO reduction(+:eid,deid,vir)                                           */
-/// c                                                                            */
-/// c     calculate the improper dihedral angle energy term                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the improper dihedral angle energy term                     */
+/// c                                                                           */
 /*       do i = 1, niprop                                                       */
 /*          ia = iiprop(1,i)                                                    */
 /*          ib = iiprop(2,i)                                                    */
 /*          ic = iiprop(3,i)                                                    */
 /*          id = iiprop(4,i)                                                    */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          proceed = .true.                                                    */
 /*          if (use_group)  call groups (proceed,fgrp,ia,ib,ic,id,0,0)          */
 /*          if (proceed)  proceed = (use(ia) .or. use(ib) .or.                  */
 /*      &                              use(ic) .or. use(id))                    */
-/// c                                                                            */
-/// c     compute the value of the improper dihedral angle                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the value of the improper dihedral angle                      */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xia = x(ia)                                                      */      xia = coord_a[0];
 /*             yia = y(ia)                                                      */      yia = coord_a[1];
@@ -205,9 +205,9 @@ namespace HTLib2.Bioinfo
 /*             cosine = min(1.0d0,max(-1.0d0,cosine))                           */          cosine = min(1.0,max(-1.0,cosine))               ;
 /*             angle = radian * acos(cosine)                                    */          angle = radian * acos(cosine)                    ;
 /*             if (sine .lt. 0.0d0)  angle = -angle                             */          if (sine < 0.0)  angle = -angle                  ;
-/// c                                                                            */
-/// c     set the improper dihedral parameters for this angle                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the improper dihedral parameters for this angle                   */
+/// c                                                                           */
 /*             ideal = vprop(i)                                                 */          ideal = psi0;
 /*             force = kprop(i)                                                 */          force = Kpsi;
 /*             if (abs(angle+ideal) .lt. abs(angle-ideal))                      */          if (abs(angle+ideal) < abs(angle-ideal))
@@ -219,22 +219,22 @@ namespace HTLib2.Bioinfo
 /*             do while (dt .lt. -180.0d0)                                      */          while (dt < -180.0) {
 /*                dt = dt + 360.0d0                                             */             dt = dt + 360.0;
 /*             end do                                                           */          }
-/// c                                                                            */
-/// c     calculate improper energy and master chain rule term                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate improper energy and master chain rule term                  */
+/// c                                                                           */
 /*             term = idihunit * force * dt                                     */      term = idihunit * force * dt;
 /*             e = term * dt                                                    */          e = term * dt;
 /*             dedphi = 2.0d0 * radian * term                                   */          dedphi = 2.0 * radian * term;
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*             if (use_group) then                                              */
 /*                e = e * fgrp                                                  */
 /*                dedphi = dedphi * fgrp                                        */
 /*             end if                                                           */
-/// c                                                                            */
-/// c     chain rule terms for first derivative components                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     chain rule terms for first derivative components                      */
+/// c                                                                           */
 /*             xca = xic - xia                                                  */          xca = xic - xia;
 /*             yca = yic - yia                                                  */          yca = yic - yia;
 /*             zca = zic - zia                                                  */          zca = zic - zia;
@@ -251,9 +251,9 @@ namespace HTLib2.Bioinfo
 /*             dedxu = -dedphi * (yu*zcb - ycb*zu) / (ru2*rcb)                  */          dedxu = -dedphi * (yu*zcb - ycb*zu) / (ru2*rcb);
 /*             dedyu = -dedphi * (zu*xcb - zcb*xu) / (ru2*rcb)                  */          dedyu = -dedphi * (zu*xcb - zcb*xu) / (ru2*rcb);
 /*             dedzu = -dedphi * (xu*ycb - xcb*yu) / (ru2*rcb)                  */          dedzu = -dedphi * (xu*ycb - xcb*yu) / (ru2*rcb);
-/// c                                                                            */
-/// c     compute first derivative components for this angle                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute first derivative components for this angle                    */
+/// c                                                                           */
 /*             dedxia = zcb*dedyt - ycb*dedzt                                   */          dedxia = zcb*dedyt - ycb*dedzt                        ;
 /*             dedyia = xcb*dedzt - zcb*dedxt                                   */          dedyia = xcb*dedzt - zcb*dedxt                        ;
 /*             dedzia = ycb*dedxt - xcb*dedyt                                   */          dedzia = ycb*dedxt - xcb*dedyt                        ;
@@ -266,9 +266,9 @@ namespace HTLib2.Bioinfo
 /*             dedxid = zcb*dedyu - ycb*dedzu                                   */          dedxid = zcb*dedyu - ycb*dedzu                        ;
 /*             dedyid = xcb*dedzu - zcb*dedxu                                   */          dedyid = xcb*dedzu - zcb*dedxu                        ;
 /*             dedzid = ycb*dedxu - xcb*dedyu                                   */          dedzid = ycb*dedxu - xcb*dedyu                        ;
-/// c                                                                            */
-/// c     calculate improper dihedral energy and derivatives                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate improper dihedral energy and derivatives                    */
+/// c                                                                           */
 /*             eid = eid + e                                                    */          enrg = enrg + e                   ;
 /*             deid(1,ia) = deid(1,ia) + dedxia                                 */          forc_a[1-1] = forc_a[1-1] + dedxia;
 /*             deid(2,ia) = deid(2,ia) + dedyia                                 */          forc_a[2-1] = forc_a[2-1] + dedyia;
@@ -282,9 +282,9 @@ namespace HTLib2.Bioinfo
 /*             deid(1,id) = deid(1,id) + dedxid                                 */          forc_d[1-1] = forc_d[1-1] + dedxid;
 /*             deid(2,id) = deid(2,id) + dedyid                                 */          forc_d[2-1] = forc_d[2-1] + dedyid;
 /*             deid(3,id) = deid(3,id) + dedzid                                 */          forc_d[3-1] = forc_d[3-1] + dedzid;
-/// c                                                                            */
-/// c     increment the internal virial tensor components                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the internal virial tensor components                       */
+/// c                                                                           */
 /*             vxx = xcb*(dedxic+dedxid) - xba*dedxia + xdc*dedxid              */
 /*             vyx = ycb*(dedxic+dedxid) - yba*dedxia + ydc*dedxid              */
 /*             vzx = zcb*(dedxic+dedxid) - zba*dedxia + zdc*dedxid              */
@@ -302,9 +302,9 @@ namespace HTLib2.Bioinfo
 /*             vir(3,3) = vir(3,3) + vzz                                        */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
 /*       return                                                                 */

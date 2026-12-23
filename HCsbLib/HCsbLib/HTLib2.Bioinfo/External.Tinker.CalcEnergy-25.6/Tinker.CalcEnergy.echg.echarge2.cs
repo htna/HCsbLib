@@ -66,33 +66,33 @@ namespace HTLib2.Bioinfo
                 }
                 // Tinker 25.6: direct pair Hessian, with charge centers equal to the supplied sites.
                 // Other Fortran branches remain reference comments, as in the 6.2.06 port.
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###################################################                    */
-/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                    */
-/// c     ##              All Rights Reserved              ##                    */
-/// c     ###################################################                    */
-/// c                                                                            */
-/// c     ###############################################################        */
-/// c     ##                                                           ##        */
-/// c     ##  subroutine echarge2  --  atomwise charge-charge Hessian  ##        */
-/// c     ##                                                           ##        */
-/// c     ###############################################################        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge2" calculates second derivatives of the                        */
-/// c     charge-charge interaction energy for a single atom                     */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     ###############################################################       */
+/// c     ##                                                           ##       */
+/// c     ##  subroutine echarge2  --  atomwise charge-charge Hessian  ##       */
+/// c     ##                                                           ##       */
+/// c     ###############################################################       */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge2" calculates second derivatives of the                       */
+/// c     charge-charge interaction energy for a single atom                    */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge2 (i)                                                */
 /*       use limits                                                             */
 /*       use warp                                                               */
 /*       implicit none                                                          */
 /*       integer i                                                              */
-/// c                                                                            */
-/// c                                                                            */
-/// c     choose the method for summing over pairwise interactions               */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     choose the method for summing over pairwise interactions              */
+/// c                                                                           */
 /*       if (use_smooth) then                                                   */
 /*          call echarge2f (i)                                                  */
 /*       else if (use_ewald) then                                               */
@@ -109,19 +109,19 @@ namespace HTLib2.Bioinfo
 /*       end if                                                                 */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ##################################################################     */
-/// c     ##                                                              ##     */
-/// c     ##  subroutine echarge2a  --  charge Hessian via pairwise loop  ##     */
-/// c     ##                                                              ##     */
-/// c     ##################################################################     */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge2a" calculates second derivatives of the charge-charge         */
-/// c     interaction energy for a single atom using a pairwise loop             */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ##################################################################    */
+/// c     ##                                                              ##    */
+/// c     ##  subroutine echarge2a  --  charge Hessian via pairwise loop  ##    */
+/// c     ##                                                              ##    */
+/// c     ##################################################################    */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge2a" calculates second derivatives of the charge-charge        */
+/// c     interaction energy for a single atom using a pairwise loop            */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge2a (i)                                               */  public static void echarge2
 /*       use atoms                                                              */      ( double[] coord_i, double[] coord_j
 /*       use bound                                                              */      , double pchg_i, double pchg_j
@@ -153,10 +153,10 @@ namespace HTLib2.Bioinfo
 /*       real*8, allocatable :: cscale(:)                                       */      double cscale;
 /*       logical proceed                                                        */
 /*       character*6 mode                                                       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     first see if the atom of interest carries a charge                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     first see if the atom of interest carries a charge                    */
+/// c                                                                           */
 /*       do kk = 1, nion                                                        */
 /*          k = iion(kk)                                                        */
 /*          if (k .eq. i) then                                                  */
@@ -168,18 +168,18 @@ namespace HTLib2.Bioinfo
 /*       end do                                                                 */
 /*       return                                                                 */
 /*    10 continue                                                               */
-/// c                                                                            */
-/// c     store the coordinates of the atom of interest                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     store the coordinates of the atom of interest                         */
+/// c                                                                           */
 /*       xic = x(ic)                                                            */          xic = coord_i[0];
 /*       yic = y(ic)                                                            */          yic = coord_i[1];
 /*       zic = z(ic)                                                            */          zic = coord_i[2];
 /*       xi = x(i) - xic                                                        */          xi = coord_i[0] - xic;
 /*       yi = y(i) - yic                                                        */          yi = coord_i[1] - yic;
 /*       zi = z(i) - zic                                                        */          zi = coord_i[2] - zic;
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (cscale(n))                                                   */      switch(intertype)
 /*                                                                              */      {
 /*                                                                              */          case InterType.nbnd: cscale = 1.0;     break;
@@ -188,9 +188,9 @@ namespace HTLib2.Bioinfo
 /*                                                                              */          case InterType.i14 : cscale = c4scale; break;
 /*                                                                              */          default: throw new Exception();
 /*                                                                              */      }
-/// c                                                                            */
-/// c     initialize connected atom exclusion coefficients                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     initialize connected atom exclusion coefficients                      */
+/// c                                                                           */
 /*       do j = 1, nion                                                         */
 /*          cscale(iion(j)) = 1.0d0                                             */
 /*       end do                                                                 */
@@ -207,14 +207,14 @@ namespace HTLib2.Bioinfo
 /*       do j = 1, n15(in)                                                      */
 /*          cscale(i15(j,in)) = c5scale                                         */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set cutoff distances and switching function coefficients               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set cutoff distances and switching function coefficients              */
+/// c                                                                           */
 /*       mode = 'CHARGE'                                                        */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     calculate the charge interaction energy Hessian elements               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the charge interaction energy Hessian elements              */
+/// c                                                                           */
 /*       do kk = 1, nion                                                        */
 /*          k = iion(kk)                                                        */
 /*          kn = jion(k)                                                        */
@@ -222,9 +222,9 @@ namespace HTLib2.Bioinfo
 /*          proceed = .true.                                                    */
 /*          if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)              */
 /*          if (proceed)  proceed = (kn .ne. i)                                 */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xc = xic - x(kc)                                                 */          xc = xic - coord_j[0];
 /*             yc = yic - y(kc)                                                 */          yc = yic - coord_j[1];
@@ -240,14 +240,14 @@ namespace HTLib2.Bioinfo
 /*                rb = r + ebuffer                                              */          rb = r + ebuffer;
 /*                rb2 = rb * rb                                                 */          rb2 = rb * rb;
 /*                fik = fi * pchg(k) * cscale(kn)                               */          fik = fi * pchg_j * cscale;
-/// c                                                                            */
-/// c     compute chain rule terms for Hessian matrix elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute chain rule terms for Hessian matrix elements                  */
+/// c                                                                           */
 /*                de = -fik / rb2                                               */          de = -fik / rb2;
 /*                d2e = -2.0d0 * de/rb                                          */          d2e = -2.0e0 * de/rb;
-/// c                                                                            */
-/// c     use shifted energy switching if near the cutoff distance               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use shifted energy switching if near the cutoff distance              */
+/// c                                                                           */
 /*                if (rc2 .gt. cut2) then                                       */          if (rc2 > cut2) {
 /*                   e = fik / rb                                               */          e = fik / rb;
 /*                   shift = fik / (0.5d0*(off+cut))                            */          shift = fik / (0.5e0*(off+cut));
@@ -276,16 +276,16 @@ namespace HTLib2.Bioinfo
 /*      &                     + d2e*taper + d2trans                             */          + d2e*taper + d2trans;
 /*                   de = e*dtaper + de*taper + dtrans                          */          de = e*dtaper + de*taper + dtrans;
 /*                end if                                                        */          }
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                if (use_group) then                                           */
 /*                   de = de * fgrp                                             */
 /*                   d2e = d2e * fgrp                                           */
 /*                end if                                                        */
-/// c                                                                            */
-/// c     form the individual Hessian element components                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     form the individual Hessian element components                        */
+/// c                                                                           */
 /*                de = de / r                                                   */          de = de / r;
 /*                d2e = (d2e-de) / r2                                           */          d2e = (d2e-de) / r2;
 /*                d2edx = d2e * xr                                              */          d2edx = d2e * xr;
@@ -300,9 +300,9 @@ namespace HTLib2.Bioinfo
 /*                term(3,1) = term(1,3)                                         */          term[3-1,1-1] = term[1-1,3-1];
 /*                term(3,2) = term(2,3)                                         */          term[3-1,2-1] = term[2-1,3-1];
 /*                term(3,3) = d2edz*zr + de                                     */          term[3-1,3-1] = d2edz*zr + de;
-/// c                                                                            */
-/// c     increment diagonal and off-diagonal Hessian elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment diagonal and off-diagonal Hessian elements                  */
+/// c                                                                           */
 /*                do j = 1, 3                                                   */          for(int j=0; j<3; j++)
 /*                                                                              */          {
 /*                   hessx(j,i) = hessx(j,i) + term(1,j)                        */
@@ -315,23 +315,23 @@ namespace HTLib2.Bioinfo
 /*             end if                                                           */      }
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     for periodic boundary conditions with large cutoffs                    */
-/// c     neighbors must be found by the replicates method                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     for periodic boundary conditions with large cutoffs                   */
+/// c     neighbors must be found by the replicates method                      */
+/// c                                                                           */
 /*       if (.not. use_replica)  return                                         */  }
-/// c                                                                            */
-/// c     calculate interaction energy with other unit cells                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate interaction energy with other unit cells                    */
+/// c                                                                           */
 /*       do kk = 1, nion                                                        */
 /*          k = iion(kk)                                                        */
 /*          kn = jion(k)                                                        */
 /*          kc = kion(k)                                                        */
 /*          proceed = .true.                                                    */
 /*          if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)              */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             do jcell = 2, ncell                                              */
 /*                xc = xic - x(kc)                                              */
@@ -351,14 +351,14 @@ namespace HTLib2.Bioinfo
 /*                   if (use_polymer) then                                      */
 /*                      if (rc2 .le. polycut2)  fik = fik * cscale(kn)          */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     compute chain rule terms for Hessian matrix elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute chain rule terms for Hessian matrix elements                  */
+/// c                                                                           */
 /*                   de = -fik / rb2                                            */
 /*                   d2e = -2.0d0 * de/rb                                       */
-/// c                                                                            */
-/// c     use shifted energy switching if near the cutoff distance               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use shifted energy switching if near the cutoff distance              */
+/// c                                                                           */
 /*                   if (r2 .gt. cut2) then                                     */
 /*                      e = fik / rb                                            */
 /*                      shift = fik / (0.5d0*(off+cut))                         */
@@ -387,16 +387,16 @@ namespace HTLib2.Bioinfo
 /*      &                        + d2e*taper + d2trans                          */
 /*                      de = e*dtaper + de*taper + dtrans                       */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                   if (use_group) then                                        */
 /*                      de = de * fgrp                                          */
 /*                      d2e = d2e * fgrp                                        */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     form the individual Hessian element components                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     form the individual Hessian element components                        */
+/// c                                                                           */
 /*                   de = de / r                                                */
 /*                   d2e = (d2e-de) / r2                                        */
 /*                   d2edx = d2e * xr                                           */
@@ -411,9 +411,9 @@ namespace HTLib2.Bioinfo
 /*                   term(3,1) = term(1,3)                                      */
 /*                   term(3,2) = term(2,3)                                      */
 /*                   term(3,3) = d2edz*zr + de                                  */
-/// c                                                                            */
-/// c     increment diagonal and off-diagonal Hessian elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment diagonal and off-diagonal Hessian elements                  */
+/// c                                                                           */
 /*                   do j = 1, 3                                                */
 /*                      hessx(j,i) = hessx(j,i) + term(1,j)                     */
 /*                      hessy(j,i) = hessy(j,i) + term(2,j)                     */
@@ -426,25 +426,25 @@ namespace HTLib2.Bioinfo
 /*             end do                                                           */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (cscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ##################################################################     */
-/// c     ##                                                              ##     */
-/// c     ##  subroutine echarge2b  --  charge Hessian via neighbor list  ##     */
-/// c     ##                                                              ##     */
-/// c     ##################################################################     */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge2b" calculates second derivatives of the charge-charge         */
-/// c     interaction energy for a single atom using a neighbor list             */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ##################################################################    */
+/// c     ##                                                              ##    */
+/// c     ##  subroutine echarge2b  --  charge Hessian via neighbor list  ##    */
+/// c     ##                                                              ##    */
+/// c     ##################################################################    */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge2b" calculates second derivatives of the charge-charge        */
+/// c     interaction energy for a single atom using a neighbor list            */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge2b (i)                                               */
 /*       use atoms                                                              */
 /*       use bound                                                              */
@@ -476,10 +476,10 @@ namespace HTLib2.Bioinfo
 /*       real*8, allocatable :: cscale(:)                                       */
 /*       logical proceed                                                        */
 /*       character*6 mode                                                       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     first see if the atom of interest carries a charge                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     first see if the atom of interest carries a charge                    */
+/// c                                                                           */
 /*       do kk = 1, nion                                                        */
 /*          k = iion(kk)                                                        */
 /*          if (k .eq. i) then                                                  */
@@ -491,22 +491,22 @@ namespace HTLib2.Bioinfo
 /*       end do                                                                 */
 /*       return                                                                 */
 /*    10 continue                                                               */
-/// c                                                                            */
-/// c     store the coordinates of the atom of interest                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     store the coordinates of the atom of interest                         */
+/// c                                                                           */
 /*       xic = x(ic)                                                            */
 /*       yic = y(ic)                                                            */
 /*       zic = z(ic)                                                            */
 /*       xi = x(i) - xic                                                        */
 /*       yi = y(i) - yic                                                        */
 /*       zi = z(i) - zic                                                        */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (cscale(n))                                                   */
-/// c                                                                            */
-/// c     initialize connected atom exclusion coefficients                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     initialize connected atom exclusion coefficients                      */
+/// c                                                                           */
 /*       do j = 1, nion                                                         */
 /*          cscale(iion(j)) = 1.0d0                                             */
 /*       end do                                                                 */
@@ -523,23 +523,23 @@ namespace HTLib2.Bioinfo
 /*       do j = 1, n15(in)                                                      */
 /*          cscale(i15(j,in)) = c5scale                                         */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set cutoff distances and switching function coefficients               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set cutoff distances and switching function coefficients              */
+/// c                                                                           */
 /*       mode = 'CHARGE'                                                        */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(i,iion,jion,kion,x,y,z,               */
 /* !$OMP& xi,yi,zi,xic,yic,zic,fi,pchg,nelst,elst,use_group,use_bounds,         */
 /* !$OMP& off,off2,cut,cut2,c0,c1,c2,c3,c4,c5,f0,f1,f2,f3,f4,f5,f6,f7,          */
 /* !$OMP& ebuffer,cscale)                                                       */
 /* !$OMP& shared (hessx,hessy,hessz)                                            */
 /* !$OMP DO reduction(+:hessx,hessy,hessz)                                      */
-/// c                                                                            */
-/// c     calculate the charge interaction energy Hessian elements               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the charge interaction energy Hessian elements              */
+/// c                                                                           */
 /*       do kk = 1, nelst(i)                                                    */
 /*          k = elst(kk,i)                                                      */
 /*          kn = jion(k)                                                        */
@@ -547,9 +547,9 @@ namespace HTLib2.Bioinfo
 /*          proceed = .true.                                                    */
 /*          if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)              */
 /*          if (proceed)  proceed = (kn .ne. i)                                 */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xc = xic - x(kc)                                                 */
 /*             yc = yic - y(kc)                                                 */
@@ -565,14 +565,14 @@ namespace HTLib2.Bioinfo
 /*                rb = r + ebuffer                                              */
 /*                rb2 = rb * rb                                                 */
 /*                fik = fi * pchg(k) * cscale(kn)                               */
-/// c                                                                            */
-/// c     compute chain rule terms for Hessian matrix elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute chain rule terms for Hessian matrix elements                  */
+/// c                                                                           */
 /*                de = -fik / rb2                                               */
 /*                d2e = -2.0d0 * de/rb                                          */
-/// c                                                                            */
-/// c     use shifted energy switching if near the cutoff distance               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use shifted energy switching if near the cutoff distance              */
+/// c                                                                           */
 /*                if (r2 .gt. cut2) then                                        */
 /*                   e = fik / rb                                               */
 /*                   shift = fik / (0.5d0*(off+cut))                            */
@@ -601,16 +601,16 @@ namespace HTLib2.Bioinfo
 /*      &                     + d2e*taper + d2trans                             */
 /*                   de = e*dtaper + de*taper + dtrans                          */
 /*                end if                                                        */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                if (use_group) then                                           */
 /*                   de = de * fgrp                                             */
 /*                   d2e = d2e * fgrp                                           */
 /*                end if                                                        */
-/// c                                                                            */
-/// c     form the individual Hessian element components                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     form the individual Hessian element components                        */
+/// c                                                                           */
 /*                de = de / r                                                   */
 /*                d2e = (d2e-de) / r2                                           */
 /*                d2edx = d2e * xr                                              */
@@ -625,9 +625,9 @@ namespace HTLib2.Bioinfo
 /*                term(3,1) = term(1,3)                                         */
 /*                term(3,2) = term(2,3)                                         */
 /*                term(3,3) = d2edz*zr + de                                     */
-/// c                                                                            */
-/// c     increment diagonal and off-diagonal Hessian elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment diagonal and off-diagonal Hessian elements                  */
+/// c                                                                           */
 /*                do j = 1, 3                                                   */
 /*                   hessx(j,i) = hessx(j,i) + term(1,j)                        */
 /*                   hessy(j,i) = hessy(j,i) + term(2,j)                        */
@@ -639,31 +639,31 @@ namespace HTLib2.Bioinfo
 /*             end if                                                           */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (cscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     #################################################################      */
-/// c     ##                                                             ##      */
-/// c     ##  subroutine echarge2c  --  reciprocal Ewald charge Hessian  ##      */
-/// c     ##                                                             ##      */
-/// c     #################################################################      */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge2c" calculates second derivatives of the reciprocal            */
-/// c     space charge-charge interaction energy for a single atom using         */
-/// c     a particle mesh Ewald summation via numerical differentiation          */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     #################################################################     */
+/// c     ##                                                             ##     */
+/// c     ##  subroutine echarge2c  --  reciprocal Ewald charge Hessian  ##     */
+/// c     ##                                                             ##     */
+/// c     #################################################################     */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge2c" calculates second derivatives of the reciprocal           */
+/// c     space charge-charge interaction energy for a single atom using        */
+/// c     a particle mesh Ewald summation via numerical differentiation         */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge2c (i)                                               */
 /*       use atoms                                                              */
 /*       use deriv                                                              */
@@ -674,30 +674,30 @@ namespace HTLib2.Bioinfo
 /*       real*8, allocatable :: d0(:,:)                                         */
 /*       logical prior                                                          */
 /*       logical twosided                                                       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     set the default stepsize and accuracy control flags                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     set the default stepsize and accuracy control flags                   */
+/// c                                                                           */
 /*       eps = 1.0d-5                                                           */
 /*       twosided = .false.                                                     */
 /*       if (n .le. 300)  twosided = .true.                                     */
 /*       if (n .gt. 600)  return                                                */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (d0(3,n))                                                     */
-/// c                                                                            */
-/// c     perform dynamic allocation of some global arrays                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some global arrays                      */
+/// c                                                                           */
 /*       prior = .false.                                                        */
 /*       if (allocated(dec)) then                                               */
 /*          prior = .true.                                                      */
 /*          if (size(dec) .lt. 3*n)  deallocate (dec)                           */
 /*       end if                                                                 */
 /*       if (.not. allocated(dec))  allocate (dec(3,n))                         */
-/// c                                                                            */
-/// c     get charge first derivatives for the base structure                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get charge first derivatives for the base structure                   */
+/// c                                                                           */
 /*       if (.not. twosided) then                                               */
 /*          call echarge2r                                                      */
 /*          do k = 1, n                                                         */
@@ -706,9 +706,9 @@ namespace HTLib2.Bioinfo
 /*             end do                                                           */
 /*          end do                                                              */
 /*       end if                                                                 */
-/// c                                                                            */
-/// c     find numerical x-components via perturbed structures                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find numerical x-components via perturbed structures                  */
+/// c                                                                           */
 /*       old = x(i)                                                             */
 /*       if (twosided) then                                                     */
 /*          x(i) = x(i) - 0.5d0*eps                                             */
@@ -727,9 +727,9 @@ namespace HTLib2.Bioinfo
 /*             hessx(j,k) = hessx(j,k) + (dec(j,k)-d0(j,k))/eps                 */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     find numerical y-components via perturbed structures                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find numerical y-components via perturbed structures                  */
+/// c                                                                           */
 /*       old = y(i)                                                             */
 /*       if (twosided) then                                                     */
 /*          y(i) = y(i) - 0.5d0*eps                                             */
@@ -748,9 +748,9 @@ namespace HTLib2.Bioinfo
 /*             hessy(j,k) = hessy(j,k) + (dec(j,k)-d0(j,k))/eps                 */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     find numerical z-components via perturbed structures                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find numerical z-components via perturbed structures                  */
+/// c                                                                           */
 /*       old = z(i)                                                             */
 /*       if (twosided) then                                                     */
 /*          z(i) = z(i) - 0.5d0*eps                                             */
@@ -769,29 +769,29 @@ namespace HTLib2.Bioinfo
 /*             hessz(j,k) = hessz(j,k) + (dec(j,k)-d0(j,k))/eps                 */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some global arrays                             */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some global arrays                            */
+/// c                                                                           */
 /*       if (.not. prior)  deallocate (dec)                                     */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (d0)                                                        */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     #############################################################          */
-/// c     ##                                                         ##          */
-/// c     ##  subroutine echarge2r  --  recip charge derivs utility  ##          */
-/// c     ##                                                         ##          */
-/// c     #############################################################          */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge2r" computes reciprocal space charge-charge first              */
-/// c     derivatives; used to get finite difference second derivatives          */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     #############################################################         */
+/// c     ##                                                         ##         */
+/// c     ##  subroutine echarge2r  --  recip charge derivs utility  ##         */
+/// c     ##                                                         ##         */
+/// c     #############################################################         */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge2r" computes reciprocal space charge-charge first             */
+/// c     derivatives; used to get finite difference second derivatives         */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge2r                                                   */
 /*       use atoms                                                              */
 /*       use boxes                                                              */
@@ -806,28 +806,28 @@ namespace HTLib2.Bioinfo
 /*       real*8 de,f,term                                                       */
 /*       real*8 xd,yd,zd                                                        */
 /*       real*8 dedx,dedy,dedz                                                  */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the Ewald summation derivative values                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the Ewald summation derivative values                        */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          dec(1,i) = 0.0d0                                                    */
 /*          dec(2,i) = 0.0d0                                                    */
 /*          dec(3,i) = 0.0d0                                                    */
 /*       end do                                                                 */
 /*       if (nion .eq. 0)  return                                               */
-/// c                                                                            */
-/// c     set grid size, spline order and Ewald coefficient                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set grid size, spline order and Ewald coefficient                     */
+/// c                                                                           */
 /*       nfft1 = nefft1                                                         */
 /*       nfft2 = nefft2                                                         */
 /*       nfft3 = nefft3                                                         */
 /*       bsorder = bseorder                                                     */
 /*       aewald = aeewald                                                       */
 /*       f = electric / dielec                                                  */
-/// c                                                                            */
-/// c     compute the cell dipole boundary correction term                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the cell dipole boundary correction term                      */
+/// c                                                                           */
 /*       if (boundary .eq. 'VACUUM') then                                       */
 /*          xd = 0.0d0                                                          */
 /*          yd = 0.0d0                                                          */
@@ -850,26 +850,26 @@ namespace HTLib2.Bioinfo
 /*             dec(3,i) = dec(3,i) + dedz                                       */
 /*          end do                                                              */
 /*       end if                                                                 */
-/// c                                                                            */
-/// c     compute reciprocal space Ewald first derivative values                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute reciprocal space Ewald first derivative values                */
+/// c                                                                           */
 /*       call ecrecip1                                                          */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     #################################################################      */
-/// c     ##                                                             ##      */
-/// c     ##  subroutine echarge2d  --  real Ewald charge Hessian; loop  ##      */
-/// c     ##                                                             ##      */
-/// c     #################################################################      */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge2d" calculates second derivatives of the real space            */
-/// c     charge-charge interaction energy for a single atom using a             */
-/// c     pairwise loop                                                          */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     #################################################################     */
+/// c     ##                                                             ##     */
+/// c     ##  subroutine echarge2d  --  real Ewald charge Hessian; loop  ##     */
+/// c     ##                                                             ##     */
+/// c     #################################################################     */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge2d" calculates second derivatives of the real space           */
+/// c     charge-charge interaction energy for a single atom using a            */
+/// c     pairwise loop                                                         */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge2d (i)                                               */
 /*       use atoms                                                              */
 /*       use bound                                                              */
@@ -900,10 +900,10 @@ namespace HTLib2.Bioinfo
 /*       logical proceed                                                        */
 /*       character*6 mode                                                       */
 /*       external erfc                                                          */
-/// c                                                                            */
-/// c                                                                            */
-/// c     first see if the atom of interest carries a charge                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     first see if the atom of interest carries a charge                    */
+/// c                                                                           */
 /*       do kk = 1, nion                                                        */
 /*          k = iion(kk)                                                        */
 /*          if (k .eq. i) then                                                  */
@@ -914,24 +914,24 @@ namespace HTLib2.Bioinfo
 /*       end do                                                                 */
 /*       return                                                                 */
 /*    10 continue                                                               */
-/// c                                                                            */
-/// c     store the coordinates of the atom of interest                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     store the coordinates of the atom of interest                         */
+/// c                                                                           */
 /*       xi = x(i)                                                              */
 /*       yi = y(i)                                                              */
 /*       zi = z(i)                                                              */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (cscale(n))                                                   */
-/// c                                                                            */
-/// c     set cutoff distances and switching function coefficients               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set cutoff distances and switching function coefficients              */
+/// c                                                                           */
 /*       mode = 'EWALD'                                                         */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     initialize connected atom exclusion coefficients                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     initialize connected atom exclusion coefficients                      */
+/// c                                                                           */
 /*       do j = 1, nion                                                         */
 /*          cscale(iion(j)) = 1.0d0                                             */
 /*       end do                                                                 */
@@ -948,18 +948,18 @@ namespace HTLib2.Bioinfo
 /*       do j = 1, n15(in)                                                      */
 /*          cscale(i15(j,in)) = c5scale                                         */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     calculate the real space Ewald interaction Hessian elements            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the real space Ewald interaction Hessian elements           */
+/// c                                                                           */
 /*       do kk = 1, nion                                                        */
 /*          k = iion(kk)                                                        */
 /*          kn = jion(k)                                                        */
 /*          if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)              */
 /*          proceed = .true.                                                    */
 /*          if (proceed)  proceed = (kn .ne. i)                                 */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xr = xi - x(k)                                                   */
 /*             yr = yi - y(k)                                                   */
@@ -977,17 +977,17 @@ namespace HTLib2.Bioinfo
 /*                scale = cscale(kn)                                            */
 /*                if (use_group)  scale = scale * fgrp                          */
 /*                scale = scale - 1.0d0                                         */
-/// c                                                                            */
-/// c     compute chain rule terms for Hessian matrix elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute chain rule terms for Hessian matrix elements                  */
+/// c                                                                           */
 /*                de = -fik * ((erfterm+scale)/rb2                              */
 /*      &                        + (2.0d0*aewald/rootpi)*expterm/r)             */
 /*                d2e = -2.0d0*de/rb + 2.0d0*(fik/(rb*rb2))*scale               */
 /*      &                  + (4.0d0*fik*aewald**3/rootpi)*expterm               */
 /*      &                  + 2.0d0*(fik/(rb*rb2))*scale                         */
-/// c                                                                            */
-/// c     form the individual Hessian element components                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     form the individual Hessian element components                        */
+/// c                                                                           */
 /*                de = de / r                                                   */
 /*                d2e = (d2e-de) / r2                                           */
 /*                d2edx = d2e * xr                                              */
@@ -1002,9 +1002,9 @@ namespace HTLib2.Bioinfo
 /*                term(3,1) = term(1,3)                                         */
 /*                term(3,2) = term(2,3)                                         */
 /*                term(3,3) = d2edz*zr + de                                     */
-/// c                                                                            */
-/// c     increment diagonal and off-diagonal Hessian elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment diagonal and off-diagonal Hessian elements                  */
+/// c                                                                           */
 /*                do j = 1, 3                                                   */
 /*                   hessx(j,i) = hessx(j,i) + term(1,j)                        */
 /*                   hessy(j,i) = hessy(j,i) + term(2,j)                        */
@@ -1016,22 +1016,22 @@ namespace HTLib2.Bioinfo
 /*             end if                                                           */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     for periodic boundary conditions with large cutoffs                    */
-/// c     neighbors must be found by the replicates method                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     for periodic boundary conditions with large cutoffs                   */
+/// c     neighbors must be found by the replicates method                      */
+/// c                                                                           */
 /*       if (.not. use_replica)  return                                         */
-/// c                                                                            */
-/// c     calculate interaction energy with other unit cells                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate interaction energy with other unit cells                    */
+/// c                                                                           */
 /*       do kk = 1, nion                                                        */
 /*          k = iion(kk)                                                        */
 /*          kn = jion(k)                                                        */
 /*          if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)              */
 /*          proceed = .true.                                                    */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             do jcell = 2, ncell                                              */
 /*                xr = xi - x(k)                                                */
@@ -1055,17 +1055,17 @@ namespace HTLib2.Bioinfo
 /*                      end if                                                  */
 /*                   end if                                                     */
 /*                   scale = scale - 1.0d0                                      */
-/// c                                                                            */
-/// c     compute chain rule terms for Hessian matrix elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute chain rule terms for Hessian matrix elements                  */
+/// c                                                                           */
 /*                   de = -fik * ((erfterm+scale)/rb2                           */
 /*      &                    + (2.0d0*aewald/rootpi)*exp(-rew**2)/r)            */
 /*                   d2e = -2.0d0*de/rb + 2.0d0*(fik/(rb*rb2))*scale            */
 /*      &                     + (4.0d0*fik*aewald**3/rootpi)*expterm            */
 /*      &                     + 2.0d0*(fik/(rb*rb2))*scale                      */
-/// c                                                                            */
-/// c     form the individual Hessian element components                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     form the individual Hessian element components                        */
+/// c                                                                           */
 /*                   de = de / r                                                */
 /*                   d2e = (d2e-de) / r2                                        */
 /*                   d2edx = d2e * xr                                           */
@@ -1080,9 +1080,9 @@ namespace HTLib2.Bioinfo
 /*                   term(3,1) = term(1,3)                                      */
 /*                   term(3,2) = term(2,3)                                      */
 /*                   term(3,3) = d2edz*zr + de                                  */
-/// c                                                                            */
-/// c     increment diagonal and off-diagonal Hessian elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment diagonal and off-diagonal Hessian elements                  */
+/// c                                                                           */
 /*                   do j = 1, 3                                                */
 /*                      hessx(j,i) = hessx(j,i) + term(1,j)                     */
 /*                      hessy(j,i) = hessy(j,i) + term(2,j)                     */
@@ -1095,26 +1095,26 @@ namespace HTLib2.Bioinfo
 /*             end do                                                           */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (cscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     #################################################################      */
-/// c     ##                                                             ##      */
-/// c     ##  subroutine echarge2e  --  real Ewald charge Hessian; list  ##      */
-/// c     ##                                                             ##      */
-/// c     #################################################################      */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge2e" calculates second derivatives of the real space            */
-/// c     charge-charge interaction energy for a single atom using a             */
-/// c     pairwise neighbor list                                                 */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     #################################################################     */
+/// c     ##                                                             ##     */
+/// c     ##  subroutine echarge2e  --  real Ewald charge Hessian; list  ##     */
+/// c     ##                                                             ##     */
+/// c     #################################################################     */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge2e" calculates second derivatives of the real space           */
+/// c     charge-charge interaction energy for a single atom using a            */
+/// c     pairwise neighbor list                                                */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge2e (i)                                               */
 /*       use atoms                                                              */
 /*       use bound                                                              */
@@ -1145,10 +1145,10 @@ namespace HTLib2.Bioinfo
 /*       logical proceed                                                        */
 /*       character*6 mode                                                       */
 /*       external erfc                                                          */
-/// c                                                                            */
-/// c                                                                            */
-/// c     first see if the atom of interest carries a charge                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     first see if the atom of interest carries a charge                    */
+/// c                                                                           */
 /*       do kk = 1, nion                                                        */
 /*          k = iion(kk)                                                        */
 /*          if (k .eq. i) then                                                  */
@@ -1159,24 +1159,24 @@ namespace HTLib2.Bioinfo
 /*       end do                                                                 */
 /*       return                                                                 */
 /*    10 continue                                                               */
-/// c                                                                            */
-/// c     store the coordinates of the atom of interest                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     store the coordinates of the atom of interest                         */
+/// c                                                                           */
 /*       xi = x(i)                                                              */
 /*       yi = y(i)                                                              */
 /*       zi = z(i)                                                              */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (cscale(n))                                                   */
-/// c                                                                            */
-/// c     set cutoff distances and switching function coefficients               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set cutoff distances and switching function coefficients              */
+/// c                                                                           */
 /*       mode = 'EWALD'                                                         */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     initialize connected atom exclusion coefficients                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     initialize connected atom exclusion coefficients                      */
+/// c                                                                           */
 /*       do j = 1, nion                                                         */
 /*          cscale(iion(j)) = 1.0d0                                             */
 /*       end do                                                                 */
@@ -1193,25 +1193,25 @@ namespace HTLib2.Bioinfo
 /*       do j = 1, n15(in)                                                      */
 /*          cscale(i15(j,in)) = c5scale                                         */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(i,iion,jion,x,y,z,fi,                 */
 /* !$OMP& pchg,nelst,elst,cscale,use_group,off2,aewald,ebuffer)                 */
 /* !$OMP& shared (hessx,hessy,hessz)                                            */
 /* !$OMP DO reduction(+:hessx,hessy,hessz)                                      */
-/// c                                                                            */
-/// c     calculate the real space Ewald interaction Hessian elements            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the real space Ewald interaction Hessian elements           */
+/// c                                                                           */
 /*       do kk = 1, nelst(i)                                                    */
 /*          k = elst(kk,i)                                                      */
 /*          kn = jion(k)                                                        */
 /*          if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)              */
 /*          proceed = .true.                                                    */
 /*          if (proceed)  proceed = (kn .ne. i)                                 */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xr = xi - x(k)                                                   */
 /*             yr = yi - y(k)                                                   */
@@ -1229,17 +1229,17 @@ namespace HTLib2.Bioinfo
 /*                scale = cscale(kn)                                            */
 /*                if (use_group)  scale = scale * fgrp                          */
 /*                scale = scale - 1.0d0                                         */
-/// c                                                                            */
-/// c     compute chain rule terms for Hessian matrix elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute chain rule terms for Hessian matrix elements                  */
+/// c                                                                           */
 /*                de = -fik * ((erfterm+scale)/rb2                              */
 /*      &                        + (2.0d0*aewald/rootpi)*expterm/r)             */
 /*                d2e = -2.0d0*de/rb + 2.0d0*(fik/(rb*rb2))*scale               */
 /*      &                  + (4.0d0*fik*aewald**3/rootpi)*expterm               */
 /*      &                  + 2.0d0*(fik/(rb*rb2))*scale                         */
-/// c                                                                            */
-/// c     form the individual Hessian element components                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     form the individual Hessian element components                        */
+/// c                                                                           */
 /*                de = de / r                                                   */
 /*                d2e = (d2e-de) / r2                                           */
 /*                d2edx = d2e * xr                                              */
@@ -1254,9 +1254,9 @@ namespace HTLib2.Bioinfo
 /*                term(3,1) = term(1,3)                                         */
 /*                term(3,2) = term(2,3)                                         */
 /*                term(3,3) = d2edz*zr + de                                     */
-/// c                                                                            */
-/// c     increment diagonal and off-diagonal Hessian elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment diagonal and off-diagonal Hessian elements                  */
+/// c                                                                           */
 /*                do j = 1, 3                                                   */
 /*                   hessx(j,i) = hessx(j,i) + term(1,j)                        */
 /*                   hessy(j,i) = hessy(j,i) + term(2,j)                        */
@@ -1268,31 +1268,31 @@ namespace HTLib2.Bioinfo
 /*             end if                                                           */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (cscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ##############################################################         */
-/// c     ##                                                          ##         */
-/// c     ##  subroutine echarge2f  --  charge Hessian for smoothing  ##         */
-/// c     ##                                                          ##         */
-/// c     ##############################################################         */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge2f" calculates second derivatives of the charge-charge         */
-/// c     interaction energy for a single atom for use with potential            */
-/// c     smoothing methods                                                      */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ##############################################################        */
+/// c     ##                                                          ##        */
+/// c     ##  subroutine echarge2f  --  charge Hessian for smoothing  ##        */
+/// c     ##                                                          ##        */
+/// c     ##############################################################        */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge2f" calculates second derivatives of the charge-charge        */
+/// c     interaction energy for a single atom for use with potential           */
+/// c     smoothing methods                                                     */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge2f (i)                                               */
 /*       use atoms                                                              */
 /*       use charge                                                             */
@@ -1319,10 +1319,10 @@ namespace HTLib2.Bioinfo
 /*       real*8, allocatable :: cscale(:)                                       */
 /*       logical proceed                                                        */
 /*       external erf                                                           */
-/// c                                                                            */
-/// c                                                                            */
-/// c     first see if the atom of interest carries a charge                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     first see if the atom of interest carries a charge                    */
+/// c                                                                           */
 /*       do kk = 1, nion                                                        */
 /*          k = iion(kk)                                                        */
 /*          if (k .eq. i) then                                                  */
@@ -1333,19 +1333,19 @@ namespace HTLib2.Bioinfo
 /*       end do                                                                 */
 /*       return                                                                 */
 /*    10 continue                                                               */
-/// c                                                                            */
-/// c     store the coordinates of the atom of interest                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     store the coordinates of the atom of interest                         */
+/// c                                                                           */
 /*       xi = x(i)                                                              */
 /*       yi = y(i)                                                              */
 /*       zi = z(i)                                                              */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (cscale(n))                                                   */
-/// c                                                                            */
-/// c     initialize connected atom exclusion coefficients                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     initialize connected atom exclusion coefficients                      */
+/// c                                                                           */
 /*       do j = 1, nion                                                         */
 /*          cscale(iion(j)) = 1.0d0                                             */
 /*       end do                                                                 */
@@ -1362,13 +1362,13 @@ namespace HTLib2.Bioinfo
 /*       do j = 1, n15(in)                                                      */
 /*          cscale(i15(j,in)) = c5scale                                         */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set the smallest exponential terms to be calculated                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the smallest exponential terms to be calculated                   */
+/// c                                                                           */
 /*       expcut = -50.0d0                                                       */
-/// c                                                                            */
-/// c     set the extent of smoothing to be performed                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the extent of smoothing to be performed                           */
+/// c                                                                           */
 /*       width = deform * diffc                                                 */
 /*       if (use_dem) then                                                      */
 /*          if (width .gt. 0.0d0)  width = 0.5d0 / sqrt(width)                  */
@@ -1377,18 +1377,18 @@ namespace HTLib2.Bioinfo
 /*       end if                                                                 */
 /*       width2 = width * width                                                 */
 /*       width3 = width * width2                                                */
-/// c                                                                            */
-/// c     calculate the charge interaction energy Hessian elements               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the charge interaction energy Hessian elements              */
+/// c                                                                           */
 /*       do kk = 1, nion                                                        */
 /*          k = iion(kk)                                                        */
 /*          kn = jion(k)                                                        */
 /*          proceed = .true.                                                    */
 /*          if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)              */
 /*          if (proceed)  proceed = (kn .ne. i)                                 */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xr = xi - x(k)                                                   */
 /*             yr = yi - y(k)                                                   */
@@ -1398,14 +1398,14 @@ namespace HTLib2.Bioinfo
 /*             rb = r + ebuffer                                                 */
 /*             rb2 = rb * rb                                                    */
 /*             fik = fi * pchg(k) * cscale(kn)                                  */
-/// c                                                                            */
-/// c     compute chain rule terms for Hessian matrix elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute chain rule terms for Hessian matrix elements                  */
+/// c                                                                           */
 /*             de = -fik / rb2                                                  */
 /*             d2e = -2.0d0 * de/rb                                             */
-/// c                                                                            */
-/// c     transform the potential function via smoothing                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     transform the potential function via smoothing                        */
+/// c                                                                           */
 /*             if (use_dem) then                                                */
 /*                if (width .gt. 0.0d0) then                                    */
 /*                   erfterm = erf(width*rb)                                    */
@@ -1445,16 +1445,16 @@ namespace HTLib2.Bioinfo
 /*                de = -fik / (wterm*wterm)                                     */
 /*                d2e = -2.0d0 * de / wterm                                     */
 /*             end if                                                           */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*             if (use_group) then                                              */
 /*                de = de * fgrp                                                */
 /*                d2e = d2e * fgrp                                              */
 /*             end if                                                           */
-/// c                                                                            */
-/// c     form the individual Hessian element components                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     form the individual Hessian element components                        */
+/// c                                                                           */
 /*             de = de / r                                                      */
 /*             d2e = (d2e-de) / r2                                              */
 /*             d2edx = d2e * xr                                                 */
@@ -1469,9 +1469,9 @@ namespace HTLib2.Bioinfo
 /*             term(3,1) = term(1,3)                                            */
 /*             term(3,2) = term(2,3)                                            */
 /*             term(3,3) = d2edz*zr + de                                        */
-/// c                                                                            */
-/// c     increment diagonal and off-diagonal Hessian elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment diagonal and off-diagonal Hessian elements                  */
+/// c                                                                           */
 /*             do j = 1, 3                                                      */
 /*                hessx(j,i) = hessx(j,i) + term(1,j)                           */
 /*                hessy(j,i) = hessy(j,i) + term(2,j)                           */
@@ -1482,9 +1482,9 @@ namespace HTLib2.Bioinfo
 /*             end do                                                           */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (cscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */

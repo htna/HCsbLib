@@ -14,23 +14,23 @@ namespace HTLib2.Bioinfo
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // This is the direct pair branch with charge centers equal to the supplied sites.
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###################################################                    */
-/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                    */
-/// c     ##              All Rights Reserved              ##                    */
-/// c     ###################################################                    */
-/// c                                                                            */
-/// c     ##############################################################         */
-/// c     ##                                                          ##         */
-/// c     ##  subroutine echarge  --  charge-charge potential energy  ##         */
-/// c     ##                                                          ##         */
-/// c     ##############################################################         */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge" calculates the charge-charge interaction energy              */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     ##############################################################        */
+/// c     ##                                                          ##        */
+/// c     ##  subroutine echarge  --  charge-charge potential energy  ##        */
+/// c     ##                                                          ##        */
+/// c     ##############################################################        */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge" calculates the charge-charge interaction energy             */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge                                                     */
 /*       use energi                                                             */
 /*       use extfld                                                             */
@@ -39,10 +39,10 @@ namespace HTLib2.Bioinfo
 /*       implicit none                                                          */
 /*       real*8 exf                                                             */
 /*       character*6 mode                                                       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     choose the method for summing over pairwise interactions               */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     choose the method for summing over pairwise interactions              */
+/// c                                                                           */
 /*       if (use_smooth) then                                                   */
 /*          call echarge0g                                                      */
 /*       else if (use_ewald) then                                               */
@@ -60,9 +60,9 @@ namespace HTLib2.Bioinfo
 /*       else                                                                   */
 /*          call echarge0a                                                      */
 /*       end if                                                                 */
-/// c                                                                            */
-/// c     get contribution from external electric field if used                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get contribution from external electric field if used                 */
+/// c                                                                           */
 /*       if (use_exfld) then                                                    */
 /*          mode = 'CHARGE'                                                     */
 /*          call exfield (mode,exf)                                             */
@@ -70,19 +70,19 @@ namespace HTLib2.Bioinfo
 /*       end if                                                                 */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###############################################################        */
-/// c     ##                                                           ##        */
-/// c     ##  subroutine echarge0a  --  charge energy via double loop  ##        */
-/// c     ##                                                           ##        */
-/// c     ###############################################################        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge0a" calculates the charge-charge interaction energy            */
-/// c     using a pairwise double loop                                           */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###############################################################       */
+/// c     ##                                                           ##       */
+/// c     ##  subroutine echarge0a  --  charge energy via double loop  ##       */
+/// c     ##                                                           ##       */
+/// c     ###############################################################       */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge0a" calculates the charge-charge interaction energy           */
+/// c     using a pairwise double loop                                          */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge0a                                                   */  public static double echarge
 /*       use atoms                                                              */
 /*       use bound                                                              */
@@ -121,31 +121,31 @@ namespace HTLib2.Bioinfo
 /*       real*8, allocatable :: cscale(:)                                       */      double cscale           ;
 /*       logical proceed,usei                                                   */
 /*       character*6 mode                                                       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the charge interaction energy                                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the charge interaction energy                                */
+/// c                                                                           */
 /*       ec = 0.0d0                                                             */
 /*       if (nion .eq. 0)  return                                               */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (cscale(n))                                                   */
-/// c                                                                            */
-/// c     initialize connected atom exclusion coefficients                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     initialize connected atom exclusion coefficients                      */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          cscale(i) = 1.0d0                                                   */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set conversion factor, cutoff and switching coefficients               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set conversion factor, cutoff and switching coefficients              */
+/// c                                                                           */
 /*       f = electric / dielec                                                  */      f = electric / dielec;
 /*       mode = 'CHARGE'                                                        */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     calculate the charge interaction energy term                           */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the charge interaction energy term                          */
+/// c                                                                           */
 /*       do ii = 1, nion-1                                                      */
 /*          i = iion(ii)                                                        */
 /*          in = jion(i)                                                        */
@@ -158,8 +158,8 @@ namespace HTLib2.Bioinfo
 /*          zi = z(i) - zic                                                     */      zi = z_i - zic ;
 /*          fi = f * pchg(i)                                                    */      fi = f * pchg_i;
 /*          usei = (use(i) .or. use(ic))                                        */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
 /* c                                                                            */      switch(intertype) {
 /*          cscale(in) = c1scale                                                */
 /*          do j = 1, n12(in)                                                   */          case InterType.i12:
@@ -184,9 +184,9 @@ namespace HTLib2.Bioinfo
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             if (proceed)  proceed = (usei .or. use(k) .or. use(kc))          */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xc = xic - x(kc)                                              */      xc = xic - x_kc;
 /*                yc = yic - y(kc)                                              */      yc = yic - y_kc;
@@ -202,9 +202,9 @@ namespace HTLib2.Bioinfo
 /*                   rb = r + ebuffer                                           */          rb = r + ebuffer          ;
 /*                   fik = fi * pchg(k) * cscale(kn)                            */          fik = fi * pchg_j * cscale;
 /*                   e = fik / rb                                               */          e = fik / rb              ;
-/// c                                                                            */
-/// c     use shifted energy switching if near the cutoff distance               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use shifted energy switching if near the cutoff distance              */
+/// c                                                                           */
 /*                   shift = fik / (0.5d0*(off+cut))                            */          shift = fik / (0.5*(off+cut));
 /*                   e = e - shift                                              */          e = e - shift;
 /*                   if (rc2 .gt. cut2) then                                    */          if (rc2 > cut2) {
@@ -220,17 +220,17 @@ namespace HTLib2.Bioinfo
 /*      &                               + f3*rc3 + f2*rc2 + f1*rc + f0)         */                             + f3*rc3 + f2*rc2 + f1*rc + f0) ;
 /*                      e = e*taper + trans                                     */             e = e*taper + trans                             ;
 /*                   end if                                                     */          }
-/// c                                                                            */
-/// c     increment the overall charge-charge energy component                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the overall charge-charge energy component                  */
+/// c                                                                           */
 /*                   if (use_group)  e = e * fgrp                               */
 /*                   ec = ec + e                                                */
 /*                end if                                                        */      }
 /*             end if                                                           */      return e;
 /*          end do                                                              */  }
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          cscale(in) = 1.0d0                                                  */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = 1.0d0                                        */
@@ -245,14 +245,14 @@ namespace HTLib2.Bioinfo
 /*             cscale(i15(j,in)) = 1.0d0                                        */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     for periodic boundary conditions with large cutoffs                    */
-/// c     neighbors must be found by the replicates method                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     for periodic boundary conditions with large cutoffs                   */
+/// c     neighbors must be found by the replicates method                      */
+/// c                                                                           */
 /*       if (.not. use_replica)  return                                         */
-/// c                                                                            */
-/// c     calculate interaction energy with other unit cells                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate interaction energy with other unit cells                    */
+/// c                                                                           */
 /*       do ii = 1, nion                                                        */
 /*          i = iion(ii)                                                        */
 /*          in = jion(i)                                                        */
@@ -265,9 +265,9 @@ namespace HTLib2.Bioinfo
 /*          zi = z(i) - zic                                                     */
 /*          fi = f * pchg(i)                                                    */
 /*          usei = (use(i) .or. use(ic))                                        */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          cscale(in) = c1scale                                                */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = c2scale                                      */
@@ -281,9 +281,9 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(in)                                                   */
 /*             cscale(i15(j,in)) = c5scale                                      */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = ii, nion                                                    */
 /*             k = iion(kk)                                                     */
 /*             kn = jion(k)                                                     */
@@ -291,9 +291,9 @@ namespace HTLib2.Bioinfo
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             if (proceed)  proceed = (usei .or. use(k) .or. use(kc))          */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                do j = 2, ncell                                               */
 /*                   xc = xic - x(kc)                                           */
@@ -313,9 +313,9 @@ namespace HTLib2.Bioinfo
 /*                         if (r2 .le. polycut2)  fik = fik * cscale(kn)        */
 /*                      end if                                                  */
 /*                      e = fik / rb                                            */
-/// c                                                                            */
-/// c     use shifted energy switching if near the cutoff distance               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use shifted energy switching if near the cutoff distance              */
+/// c                                                                           */
 /*                      shift = fik / (0.5d0*(off+cut))                         */
 /*                      e = e - shift                                           */
 /*                      if (rc2 .gt. cut2) then                                 */
@@ -331,9 +331,9 @@ namespace HTLib2.Bioinfo
 /*      &                                  + f3*rc3 + f2*rc2 + f1*rc + f0)      */
 /*                         e = e*taper + trans                                  */
 /*                      end if                                                  */
-/// c                                                                            */
-/// c     increment the overall charge-charge energy component                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the overall charge-charge energy component                  */
+/// c                                                                           */
 /*                      if (i .eq. k)  e = 0.5d0 * e                            */
 /*                      if (use_group)  e = e * fgrp                            */
 /*                      ec = ec + e                                             */
@@ -341,9 +341,9 @@ namespace HTLib2.Bioinfo
 /*                end do                                                        */
 /*             end if                                                           */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          cscale(in) = 1.0d0                                                  */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = 1.0d0                                        */
@@ -358,25 +358,25 @@ namespace HTLib2.Bioinfo
 /*             cscale(i15(j,in)) = 1.0d0                                        */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (cscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ################################################################       */
-/// c     ##                                                            ##       */
-/// c     ##  subroutine echarge0b  --  method of lights charge energy  ##       */
-/// c     ##                                                            ##       */
-/// c     ################################################################       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge0b" calculates the charge-charge interaction energy            */
-/// c     using the method of lights                                             */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ################################################################      */
+/// c     ##                                                            ##      */
+/// c     ##  subroutine echarge0b  --  method of lights charge energy  ##      */
+/// c     ##                                                            ##      */
+/// c     ################################################################      */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge0b" calculates the charge-charge interaction energy           */
+/// c     using the method of lights                                            */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge0b                                                   */
 /*       use atoms                                                              */
 /*       use bound                                                              */
@@ -414,34 +414,34 @@ namespace HTLib2.Bioinfo
 /*       logical proceed,usei,prime                                             */
 /*       logical unique,repeat                                                  */
 /*       character*6 mode                                                       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the charge interaction energy                                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the charge interaction energy                                */
+/// c                                                                           */
 /*       ec = 0.0d0                                                             */
 /*       if (nion .eq. 0)  return                                               */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (cscale(n))                                                   */
 /*       allocate (xsort(8*n))                                                  */
 /*       allocate (ysort(8*n))                                                  */
 /*       allocate (zsort(8*n))                                                  */
-/// c                                                                            */
-/// c     initialize connected atom exclusion coefficients                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     initialize connected atom exclusion coefficients                      */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          cscale(i) = 1.0d0                                                   */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set conversion factor, cutoff and switching coefficients               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set conversion factor, cutoff and switching coefficients              */
+/// c                                                                           */
 /*       f = electric / dielec                                                  */
 /*       mode = 'CHARGE'                                                        */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     transfer the interaction site coordinates to sorting arrays            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     transfer the interaction site coordinates to sorting arrays           */
+/// c                                                                           */
 /*       do ii = 1, nion                                                        */
 /*          i = iion(ii)                                                        */
 /*          ic = kion(i)                                                        */
@@ -449,14 +449,14 @@ namespace HTLib2.Bioinfo
 /*          ysort(ii) = y(ic)                                                   */
 /*          zsort(ii) = z(ic)                                                   */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     use the method of lights to generate neighbors                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use the method of lights to generate neighbors                        */
+/// c                                                                           */
 /*       unique = .true.                                                        */
 /*       call lights (off,nion,xsort,ysort,zsort,unique)                        */
-/// c                                                                            */
-/// c     loop over all atoms computing the interactions                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     loop over all atoms computing the interactions                        */
+/// c                                                                           */
 /*       do ii = 1, nion                                                        */
 /*          i = iion(ii)                                                        */
 /*          in = jion(i)                                                        */
@@ -469,9 +469,9 @@ namespace HTLib2.Bioinfo
 /*          zi = z(i) - z(ic)                                                   */
 /*          fi = f * pchg(i)                                                    */
 /*          usei = (use(i) .or. use(ic))                                        */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          cscale(in) = c1scale                                                */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = c2scale                                      */
@@ -485,9 +485,9 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(in)                                                   */
 /*             cscale(i15(j,in)) = c5scale                                      */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     loop over method of lights neighbors of current atom                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     loop over method of lights neighbors of current atom                  */
+/// c                                                                           */
 /*          if (kbx(ii) .le. kex(ii)) then                                      */
 /*             repeat = .false.                                                 */
 /*             start = kbx(ii) + 1                                              */
@@ -517,15 +517,15 @@ namespace HTLib2.Bioinfo
 /*             kn = jion(k)                                                     */
 /*             kc = kion(k)                                                     */
 /*             prime = (kk .le. nion)                                           */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             if (proceed)  proceed = (usei .or. use(k) .or. use(kc))          */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xc = xic - xsort(j)                                           */
 /*                yc = yic - ysort(kgy)                                         */
@@ -557,9 +557,9 @@ namespace HTLib2.Bioinfo
 /*                      if (r2 .gt. polycut2)  fik = fi * pchg(k)               */
 /*                   end if                                                     */
 /*                   e = fik / rb                                               */
-/// c                                                                            */
-/// c     use shifted energy switching if near the cutoff distance               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use shifted energy switching if near the cutoff distance              */
+/// c                                                                           */
 /*                   shift = fik / (0.5d0*(off+cut))                            */
 /*                   e = e - shift                                              */
 /*                   if (rc2 .gt. cut2) then                                    */
@@ -575,9 +575,9 @@ namespace HTLib2.Bioinfo
 /*      &                               + f3*rc3 + f2*rc2 + f1*rc + f0)         */
 /*                      e = e*taper + trans                                     */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     increment the overall charge-charge energy component                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the overall charge-charge energy component                  */
+/// c                                                                           */
 /*                   if (use_group)  e = e * fgrp                               */
 /*                   ec = ec + e                                                */
 /*                end if                                                        */
@@ -590,9 +590,9 @@ namespace HTLib2.Bioinfo
 /*             stop = nlight                                                    */
 /*             goto 10                                                          */
 /*          end if                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          cscale(in) = 1.0d0                                                  */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = 1.0d0                                        */
@@ -607,28 +607,28 @@ namespace HTLib2.Bioinfo
 /*             cscale(i15(j,in)) = 1.0d0                                        */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (cscale)                                                    */
 /*       deallocate (xsort)                                                     */
 /*       deallocate (ysort)                                                     */
 /*       deallocate (zsort)                                                     */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     #################################################################      */
-/// c     ##                                                             ##      */
-/// c     ##  subroutine echarge0c  --  charge energy via neighbor list  ##      */
-/// c     ##                                                             ##      */
-/// c     #################################################################      */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge0c" calculates the charge-charge interaction energy            */
-/// c     using a pairwise neighbor list                                         */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     #################################################################     */
+/// c     ##                                                             ##     */
+/// c     ##  subroutine echarge0c  --  charge energy via neighbor list  ##     */
+/// c     ##                                                             ##     */
+/// c     #################################################################     */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge0c" calculates the charge-charge interaction energy           */
+/// c     using a pairwise neighbor list                                        */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge0c                                                   */
 /*       use atoms                                                              */
 /*       use bound                                                              */
@@ -657,31 +657,31 @@ namespace HTLib2.Bioinfo
 /*       real*8, allocatable :: cscale(:)                                       */
 /*       logical proceed,usei                                                   */
 /*       character*6 mode                                                       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the charge interaction energy                                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the charge interaction energy                                */
+/// c                                                                           */
 /*       ec = 0.0d0                                                             */
 /*       if (nion .eq. 0)  return                                               */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (cscale(n))                                                   */
-/// c                                                                            */
-/// c     initialize connected atom exclusion coefficients                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     initialize connected atom exclusion coefficients                      */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          cscale(i) = 1.0d0                                                   */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set conversion factor, cutoff and switching coefficients               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set conversion factor, cutoff and switching coefficients              */
+/// c                                                                           */
 /*       f = electric / dielec                                                  */
 /*       mode = 'CHARGE'                                                        */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(nion,iion,jion,kion,use,              */
 /* !$OMP& x,y,z,f,pchg,nelst,elst,n12,n13,n14,n15,i12,i13,i14,i15,              */
 /* !$OMP& c1scale,c2scale,c3scale,c4scale,c5scale,use_group,use_bounds,         */
@@ -689,9 +689,9 @@ namespace HTLib2.Bioinfo
 /* !$OMP& ebuffer)                                                              */
 /* !$OMP& firstprivate(cscale) shared (ec)                                      */
 /* !$OMP DO reduction(+:ec)                                                     */
-/// c                                                                            */
-/// c     calculate the charge interaction energy term                           */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the charge interaction energy term                          */
+/// c                                                                           */
 /*       do ii = 1, nion                                                        */
 /*          i = iion(ii)                                                        */
 /*          in = jion(i)                                                        */
@@ -704,9 +704,9 @@ namespace HTLib2.Bioinfo
 /*          zi = z(i) - zic                                                     */
 /*          fi = f * pchg(i)                                                    */
 /*          usei = (use(i) .or. use(ic))                                        */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          cscale(in) = c1scale                                                */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = c2scale                                      */
@@ -720,9 +720,9 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(in)                                                   */
 /*             cscale(i15(j,in)) = c5scale                                      */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = 1, nelst(i)                                                 */
 /*             k = elst(kk,i)                                                   */
 /*             kn = jion(k)                                                     */
@@ -730,9 +730,9 @@ namespace HTLib2.Bioinfo
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             if (proceed)  proceed = (usei .or. use(k) .or. use(kc))          */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xc = xic - x(kc)                                              */
 /*                yc = yic - y(kc)                                              */
@@ -748,9 +748,9 @@ namespace HTLib2.Bioinfo
 /*                   rb = r + ebuffer                                           */
 /*                   fik = fi * pchg(k) * cscale(kn)                            */
 /*                   e = fik / rb                                               */
-/// c                                                                            */
-/// c     use shifted energy switching if near the cutoff distance               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use shifted energy switching if near the cutoff distance              */
+/// c                                                                           */
 /*                   shift = fik / (0.5d0*(off+cut))                            */
 /*                   e = e - shift                                              */
 /*                   if (rc2 .gt. cut2) then                                    */
@@ -766,17 +766,17 @@ namespace HTLib2.Bioinfo
 /*      &                               + f3*rc3 + f2*rc2 + f1*rc + f0)         */
 /*                      e = e*taper + trans                                     */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     increment the overall charge-charge energy component                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the overall charge-charge energy component                  */
+/// c                                                                           */
 /*                   if (use_group)  e = e * fgrp                               */
 /*                   ec = ec + e                                                */
 /*                end if                                                        */
 /*             end if                                                           */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          cscale(in) = 1.0d0                                                  */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = 1.0d0                                        */
@@ -791,30 +791,30 @@ namespace HTLib2.Bioinfo
 /*             cscale(i15(j,in)) = 1.0d0                                        */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (cscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     #################################################################      */
-/// c     ##                                                             ##      */
-/// c     ##  subroutine echarge0d  --  double loop Ewald charge energy  ##      */
-/// c     ##                                                             ##      */
-/// c     #################################################################      */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge0d" calculates the charge-charge interaction energy            */
-/// c     using a particle mesh Ewald summation                                  */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     #################################################################     */
+/// c     ##                                                             ##     */
+/// c     ##  subroutine echarge0d  --  double loop Ewald charge energy  ##     */
+/// c     ##                                                             ##     */
+/// c     #################################################################     */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge0d" calculates the charge-charge interaction energy           */
+/// c     using a particle mesh Ewald summation                                 */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge0d                                                   */
 /*       use atoms                                                              */
 /*       use bound                                                              */
@@ -846,48 +846,48 @@ namespace HTLib2.Bioinfo
 /*       logical proceed,usei                                                   */
 /*       character*6 mode                                                       */
 /*       external erfc                                                          */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the Ewald charge interaction energy                           */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the Ewald charge interaction energy                          */
+/// c                                                                           */
 /*       ec = 0.0d0                                                             */
 /*       if (nion .eq. 0)  return                                               */
-/// c                                                                            */
-/// c     set grid size, spline order and Ewald coefficient                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set grid size, spline order and Ewald coefficient                     */
+/// c                                                                           */
 /*       nfft1 = nefft1                                                         */
 /*       nfft2 = nefft2                                                         */
 /*       nfft3 = nefft3                                                         */
 /*       bsorder = bseorder                                                     */
 /*       aewald = aeewald                                                       */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (cscale(n))                                                   */
-/// c                                                                            */
-/// c     initialize connected atom exclusion coefficients                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     initialize connected atom exclusion coefficients                      */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          cscale(i) = 1.0d0                                                   */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set conversion factor, cutoff and switching coefficients               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set conversion factor, cutoff and switching coefficients              */
+/// c                                                                           */
 /*       f = electric / dielec                                                  */
 /*       mode = 'EWALD'                                                         */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     compute the Ewald self-energy term over all the atoms                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the Ewald self-energy term over all the atoms                 */
+/// c                                                                           */
 /*       fs = -f * aewald / rootpi                                              */
 /*       do ii = 1, nion                                                        */
 /*          i = iion(ii)                                                        */
 /*          e = fs * pchg(i)**2                                                 */
 /*          ec = ec + e                                                         */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     compute the uniform background charge correction term                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the uniform background charge correction term                 */
+/// c                                                                           */
 /*       fs = -0.5d0 * f * pi / (volbox*aewald**2)                              */
 /*       sum = 0.0d0                                                            */
 /*       do ii = 1, nion                                                        */
@@ -896,9 +896,9 @@ namespace HTLib2.Bioinfo
 /*       end do                                                                 */
 /*       e = fs * sum**2                                                        */
 /*       ec = ec + e                                                            */
-/// c                                                                            */
-/// c     compute the cell dipole boundary correction term                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the cell dipole boundary correction term                      */
+/// c                                                                           */
 /*       if (boundary .eq. 'VACUUM') then                                       */
 /*          xd = 0.0d0                                                          */
 /*          yd = 0.0d0                                                          */
@@ -912,13 +912,13 @@ namespace HTLib2.Bioinfo
 /*          e = (2.0d0/3.0d0) * f * (pi/volbox) * (xd*xd+yd*yd+zd*zd)           */
 /*          ec = ec + e                                                         */
 /*       end if                                                                 */
-/// c                                                                            */
-/// c     compute the reciprocal space part of the Ewald summation               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the reciprocal space part of the Ewald summation              */
+/// c                                                                           */
 /*       call ecrecip                                                           */
-/// c                                                                            */
-/// c     compute the real space portion of the Ewald summation                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the real space portion of the Ewald summation                 */
+/// c                                                                           */
 /*       do ii = 1, nion-1                                                      */
 /*          i = iion(ii)                                                        */
 /*          in = jion(i)                                                        */
@@ -927,9 +927,9 @@ namespace HTLib2.Bioinfo
 /*          zi = z(i)                                                           */
 /*          fi = f * pchg(i)                                                    */
 /*          usei = use(i)                                                       */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          cscale(in) = c1scale                                                */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = c2scale                                      */
@@ -943,18 +943,18 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(in)                                                   */
 /*             cscale(i15(j,in)) = c5scale                                      */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = ii+1, nion                                                  */
 /*             k = iion(kk)                                                     */
 /*             kn = jion(k)                                                     */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             proceed = .true.                                                 */
 /*             if (proceed)  proceed = (usei .or. use(k))                       */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xr = xi - x(k)                                                */
 /*                yr = yi - y(k)                                                */
@@ -971,16 +971,16 @@ namespace HTLib2.Bioinfo
 /*                   if (use_group)  scale = scale * fgrp                       */
 /*                   scale = scale - 1.0d0                                      */
 /*                   e = (fik/rb) * (erfterm+scale)                             */
-/// c                                                                            */
-/// c     increment the overall charge-charge energy component                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the overall charge-charge energy component                  */
+/// c                                                                           */
 /*                   ec = ec + e                                                */
 /*                end if                                                        */
 /*             end if                                                           */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          cscale(in) = 1.0d0                                                  */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = 1.0d0                                        */
@@ -995,14 +995,14 @@ namespace HTLib2.Bioinfo
 /*             cscale(i15(j,in)) = 1.0d0                                        */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     for periodic boundary conditions with large cutoffs                    */
-/// c     neighbors must be found by the replicates method                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     for periodic boundary conditions with large cutoffs                   */
+/// c     neighbors must be found by the replicates method                      */
+/// c                                                                           */
 /*       if (.not. use_replica)  return                                         */
-/// c                                                                            */
-/// c     calculate real space portion involving other unit cells                */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate real space portion involving other unit cells               */
+/// c                                                                           */
 /*       do ii = 1, nion                                                        */
 /*          i = iion(ii)                                                        */
 /*          in = jion(i)                                                        */
@@ -1011,9 +1011,9 @@ namespace HTLib2.Bioinfo
 /*          zi = z(i)                                                           */
 /*          fi = f * pchg(i)                                                    */
 /*          usei = use(i)                                                       */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          cscale(in) = c1scale                                                */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = c2scale                                      */
@@ -1027,18 +1027,18 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(in)                                                   */
 /*             cscale(i15(j,in)) = c5scale                                      */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = ii, nion                                                    */
 /*             k = iion(kk)                                                     */
 /*             kn = jion(k)                                                     */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             proceed = .true.                                                 */
 /*             if (proceed)  proceed = (usei .or. use(k))                       */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                do j = 2, ncell                                               */
 /*                   xr = xi - x(k)                                             */
@@ -1061,18 +1061,18 @@ namespace HTLib2.Bioinfo
 /*                      end if                                                  */
 /*                      scale = scale - 1.0d0                                   */
 /*                      e = (fik/rb) * (erfterm+scale)                          */
-/// c                                                                            */
-/// c     increment the overall charge-charge energy component                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the overall charge-charge energy component                  */
+/// c                                                                           */
 /*                      if (i .eq. k)  e = 0.5d0 * e                            */
 /*                      ec = ec + e                                             */
 /*                   end if                                                     */
 /*                end do                                                        */
 /*             end if                                                           */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          cscale(in) = 1.0d0                                                  */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = 1.0d0                                        */
@@ -1087,25 +1087,25 @@ namespace HTLib2.Bioinfo
 /*             cscale(i15(j,in)) = 1.0d0                                        */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (cscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ################################################################       */
-/// c     ##                                                            ##       */
-/// c     ##  subroutine echarge0e  --  Ewald charge energy via lights  ##       */
-/// c     ##                                                            ##       */
-/// c     ################################################################       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge0e" calculates the charge-charge interaction energy            */
-/// c     using a particle mesh Ewald summation and the method of lights         */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ################################################################      */
+/// c     ##                                                            ##      */
+/// c     ##  subroutine echarge0e  --  Ewald charge energy via lights  ##      */
+/// c     ##                                                            ##      */
+/// c     ################################################################      */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge0e" calculates the charge-charge interaction energy           */
+/// c     using a particle mesh Ewald summation and the method of lights        */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge0e                                                   */
 /*       use atoms                                                              */
 /*       use bound                                                              */
@@ -1144,51 +1144,51 @@ namespace HTLib2.Bioinfo
 /*       logical unique,repeat                                                  */
 /*       character*6 mode                                                       */
 /*       external erfc                                                          */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the Ewald charge interaction energy                           */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the Ewald charge interaction energy                          */
+/// c                                                                           */
 /*       ec = 0.0d0                                                             */
 /*       if (nion .eq. 0)  return                                               */
-/// c                                                                            */
-/// c     set grid size, spline order and Ewald coefficient                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set grid size, spline order and Ewald coefficient                     */
+/// c                                                                           */
 /*       nfft1 = nefft1                                                         */
 /*       nfft2 = nefft2                                                         */
 /*       nfft3 = nefft3                                                         */
 /*       bsorder = bseorder                                                     */
 /*       aewald = aeewald                                                       */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (cscale(n))                                                   */
 /*       allocate (xsort(8*n))                                                  */
 /*       allocate (ysort(8*n))                                                  */
 /*       allocate (zsort(8*n))                                                  */
-/// c                                                                            */
-/// c     initialize connected atom exclusion coefficients                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     initialize connected atom exclusion coefficients                      */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          cscale(i) = 1.0d0                                                   */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set conversion factor, cutoff and switching coefficients               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set conversion factor, cutoff and switching coefficients              */
+/// c                                                                           */
 /*       f = electric / dielec                                                  */
 /*       mode = 'EWALD'                                                         */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     compute the Ewald self-energy term over all the atoms                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the Ewald self-energy term over all the atoms                 */
+/// c                                                                           */
 /*       fs = -f * aewald / rootpi                                              */
 /*       do ii = 1, nion                                                        */
 /*          i = iion(ii)                                                        */
 /*          e = fs * pchg(i)**2                                                 */
 /*          ec = ec + e                                                         */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     compute the uniform background charge correction term                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the uniform background charge correction term                 */
+/// c                                                                           */
 /*       fs = -0.5d0 * f * pi / (volbox*aewald**2)                              */
 /*       sum = 0.0d0                                                            */
 /*       do ii = 1, nion                                                        */
@@ -1197,9 +1197,9 @@ namespace HTLib2.Bioinfo
 /*       end do                                                                 */
 /*       e = fs * sum**2                                                        */
 /*       ec = ec + e                                                            */
-/// c                                                                            */
-/// c     compute the cell dipole boundary correction term                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the cell dipole boundary correction term                      */
+/// c                                                                           */
 /*       if (boundary .eq. 'VACUUM') then                                       */
 /*          xd = 0.0d0                                                          */
 /*          yd = 0.0d0                                                          */
@@ -1213,14 +1213,14 @@ namespace HTLib2.Bioinfo
 /*          e = (2.0d0/3.0d0) * f * (pi/volbox) * (xd*xd+yd*yd+zd*zd)           */
 /*          ec = ec + e                                                         */
 /*       end if                                                                 */
-/// c                                                                            */
-/// c     compute the reciprocal space part of the Ewald summation               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the reciprocal space part of the Ewald summation              */
+/// c                                                                           */
 /*       call ecrecip                                                           */
-/// c                                                                            */
-/// c     compute the real space portion of the Ewald summation;                 */
-/// c     transfer the interaction site coordinates to sorting arrays            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the real space portion of the Ewald summation;                */
+/// c     transfer the interaction site coordinates to sorting arrays           */
+/// c                                                                           */
 /*       do ii = 1, nion                                                        */
 /*          i = iion(ii)                                                        */
 /*          ic = kion(i)                                                        */
@@ -1228,14 +1228,14 @@ namespace HTLib2.Bioinfo
 /*          ysort(ii) = y(ic)                                                   */
 /*          zsort(ii) = z(ic)                                                   */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     use the method of lights to generate neighbors                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use the method of lights to generate neighbors                        */
+/// c                                                                           */
 /*       unique = .true.                                                        */
 /*       call lights (off,nion,xsort,ysort,zsort,unique)                        */
-/// c                                                                            */
-/// c     loop over all atoms computing the interactions                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     loop over all atoms computing the interactions                        */
+/// c                                                                           */
 /*       do ii = 1, nion                                                        */
 /*          i = iion(ii)                                                        */
 /*          in = jion(i)                                                        */
@@ -1244,9 +1244,9 @@ namespace HTLib2.Bioinfo
 /*          zi = zsort(rgz(ii))                                                 */
 /*          fi = f * pchg(i)                                                    */
 /*          usei = (use(i))                                                     */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          cscale(in) = c1scale                                                */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = c2scale                                      */
@@ -1260,9 +1260,9 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(in)                                                   */
 /*             cscale(i15(j,in)) = c5scale                                      */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     loop over method of lights neighbors of current atom                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     loop over method of lights neighbors of current atom                  */
+/// c                                                                           */
 /*          if (kbx(ii) .le. kex(ii)) then                                      */
 /*             repeat = .false.                                                 */
 /*             start = kbx(ii) + 1                                              */
@@ -1291,15 +1291,15 @@ namespace HTLib2.Bioinfo
 /*             k = iion(kmap)                                                   */
 /*             kn = jion(k)                                                     */
 /*             prime = (kk .le. nion)                                           */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             proceed = .true.                                                 */
 /*             if (proceed)  proceed = (usei .or. use(k))                       */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xr = xi - xsort(j)                                            */
 /*                yr = yi - ysort(kgy)                                          */
@@ -1332,9 +1332,9 @@ namespace HTLib2.Bioinfo
 /*                   end if                                                     */
 /*                   scale = scale - 1.0d0                                      */
 /*                   e = (fik/rb) * (erfterm+scale)                             */
-/// c                                                                            */
-/// c     increment the overall charge-charge energy component                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the overall charge-charge energy component                  */
+/// c                                                                           */
 /*                   ec = ec + e                                                */
 /*                end if                                                        */
 /*             end if                                                           */
@@ -1346,9 +1346,9 @@ namespace HTLib2.Bioinfo
 /*             stop = nlight                                                    */
 /*             goto 10                                                          */
 /*          end if                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          cscale(in) = 1.0d0                                                  */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = 1.0d0                                        */
@@ -1363,28 +1363,28 @@ namespace HTLib2.Bioinfo
 /*             cscale(i15(j,in)) = 1.0d0                                        */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (cscale)                                                    */
 /*       deallocate (xsort)                                                     */
 /*       deallocate (ysort)                                                     */
 /*       deallocate (zsort)                                                     */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ##############################################################         */
-/// c     ##                                                          ##         */
-/// c     ##  subroutine echarge0f  --  Ewald charge energy via list  ##         */
-/// c     ##                                                          ##         */
-/// c     ##############################################################         */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge0f" calculates the charge-charge interaction energy            */
-/// c     using a particle mesh Ewald summation and a neighbor list              */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ##############################################################        */
+/// c     ##                                                          ##        */
+/// c     ##  subroutine echarge0f  --  Ewald charge energy via list  ##        */
+/// c     ##                                                          ##        */
+/// c     ##############################################################        */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge0f" calculates the charge-charge interaction energy           */
+/// c     using a particle mesh Ewald summation and a neighbor list             */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge0f                                                   */
 /*       use atoms                                                              */
 /*       use bound                                                              */
@@ -1416,48 +1416,48 @@ namespace HTLib2.Bioinfo
 /*       logical proceed,usei                                                   */
 /*       character*6 mode                                                       */
 /*       external erfc                                                          */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the Ewald charge interaction energy                           */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the Ewald charge interaction energy                          */
+/// c                                                                           */
 /*       ec = 0.0d0                                                             */
 /*       if (nion .eq. 0)  return                                               */
-/// c                                                                            */
-/// c     set grid size, spline order and Ewald coefficient                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set grid size, spline order and Ewald coefficient                     */
+/// c                                                                           */
 /*       nfft1 = nefft1                                                         */
 /*       nfft2 = nefft2                                                         */
 /*       nfft3 = nefft3                                                         */
 /*       bsorder = bseorder                                                     */
 /*       aewald = aeewald                                                       */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (cscale(n))                                                   */
-/// c                                                                            */
-/// c     initialize connected atom exclusion coefficients                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     initialize connected atom exclusion coefficients                      */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          cscale(i) = 1.0d0                                                   */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set conversion factor, cutoff and switching coefficients               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set conversion factor, cutoff and switching coefficients              */
+/// c                                                                           */
 /*       f = electric / dielec                                                  */
 /*       mode = 'EWALD'                                                         */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     compute the Ewald self-energy term over all the atoms                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the Ewald self-energy term over all the atoms                 */
+/// c                                                                           */
 /*       fs = -f * aewald / rootpi                                              */
 /*       do ii = 1, nion                                                        */
 /*          i = iion(ii)                                                        */
 /*          e = fs * pchg(i)**2                                                 */
 /*          ec = ec + e                                                         */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     compute the uniform background charge correction term                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the uniform background charge correction term                 */
+/// c                                                                           */
 /*       fs = -0.5d0 * f * pi / (volbox*aewald**2)                              */
 /*       sum = 0.0d0                                                            */
 /*       do ii = 1, nion                                                        */
@@ -1466,9 +1466,9 @@ namespace HTLib2.Bioinfo
 /*       end do                                                                 */
 /*       e = fs * sum**2                                                        */
 /*       ec = ec + e                                                            */
-/// c                                                                            */
-/// c     compute the cell dipole boundary correction term                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the cell dipole boundary correction term                      */
+/// c                                                                           */
 /*       if (boundary .eq. 'VACUUM') then                                       */
 /*          xd = 0.0d0                                                          */
 /*          yd = 0.0d0                                                          */
@@ -1482,21 +1482,21 @@ namespace HTLib2.Bioinfo
 /*          e = (2.0d0/3.0d0) * f * (pi/volbox) * (xd*xd+yd*yd+zd*zd)           */
 /*          ec = ec + e                                                         */
 /*       end if                                                                 */
-/// c                                                                            */
-/// c     compute the reciprocal space part of the Ewald summation               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the reciprocal space part of the Ewald summation              */
+/// c                                                                           */
 /*       call ecrecip                                                           */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(nion,iion,jion,use,x,y,z,             */
 /* !$OMP& f,pchg,nelst,elst,n12,n13,n14,n15,i12,i13,i14,i15,c1scale,            */
 /* !$OMP& c2scale,c3scale,c4scale,c5scale,use_group,off2,aewald,ebuffer)        */
 /* !$OMP& firstprivate(cscale) shared (ec)                                      */
 /* !$OMP DO reduction(+:ec)                                                     */
-/// c                                                                            */
-/// c     compute the real space portion of the Ewald summation                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the real space portion of the Ewald summation                 */
+/// c                                                                           */
 /*       do ii = 1, nion                                                        */
 /*          i = iion(ii)                                                        */
 /*          in = jion(i)                                                        */
@@ -1505,9 +1505,9 @@ namespace HTLib2.Bioinfo
 /*          zi = z(i)                                                           */
 /*          fi = f * pchg(i)                                                    */
 /*          usei = use(i)                                                       */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          cscale(in) = c1scale                                                */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = c2scale                                      */
@@ -1521,18 +1521,18 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(in)                                                   */
 /*             cscale(i15(j,in)) = c5scale                                      */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = 1, nelst(i)                                                 */
 /*             k = elst(kk,i)                                                   */
 /*             kn = jion(k)                                                     */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             proceed = .true.                                                 */
 /*             if (proceed)  proceed = (usei .or. use(k))                       */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xr = xi - x(k)                                                */
 /*                yr = yi - y(k)                                                */
@@ -1549,16 +1549,16 @@ namespace HTLib2.Bioinfo
 /*                   if (use_group)  scale = scale * fgrp                       */
 /*                   scale = scale - 1.0d0                                      */
 /*                   e = (fik/rb) * (erfterm+scale)                             */
-/// c                                                                            */
-/// c     increment the overall charge-charge energy component                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the overall charge-charge energy component                  */
+/// c                                                                           */
 /*                   ec = ec + e                                                */
 /*                end if                                                        */
 /*             end if                                                           */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          cscale(in) = 1.0d0                                                  */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = 1.0d0                                        */
@@ -1573,30 +1573,30 @@ namespace HTLib2.Bioinfo
 /*             cscale(i15(j,in)) = 1.0d0                                        */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (cscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     #############################################################          */
-/// c     ##                                                         ##          */
-/// c     ##  subroutine echarge0g  --  charge energy for smoothing  ##          */
-/// c     ##                                                         ##          */
-/// c     #############################################################          */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "echarge0g" calculates the charge-charge interaction energy            */
-/// c     for use with potential smoothing methods                               */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     #############################################################         */
+/// c     ##                                                         ##         */
+/// c     ##  subroutine echarge0g  --  charge energy for smoothing  ##         */
+/// c     ##                                                         ##         */
+/// c     #############################################################         */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "echarge0g" calculates the charge-charge interaction energy           */
+/// c     for use with potential smoothing methods                              */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine echarge0g                                                   */
 /*       use atoms                                                              */
 /*       use charge                                                             */
@@ -1620,29 +1620,29 @@ namespace HTLib2.Bioinfo
 /*       real*8, allocatable :: cscale(:)                                       */
 /*       logical proceed,usei                                                   */
 /*       external erf                                                           */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the charge interaction energy                                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the charge interaction energy                                */
+/// c                                                                           */
 /*       ec = 0.0d0                                                             */
 /*       if (nion .eq. 0)  return                                               */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (cscale(n))                                                   */
-/// c                                                                            */
-/// c     initialize connected atom exclusion coefficients                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     initialize connected atom exclusion coefficients                      */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          cscale(i) = 1.0d0                                                   */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set the energy units conversion factor                                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the energy units conversion factor                                */
+/// c                                                                           */
 /*       f = electric / dielec                                                  */
-/// c                                                                            */
-/// c     set the extent of smoothing to be performed                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the extent of smoothing to be performed                           */
+/// c                                                                           */
 /*       width = deform * diffc                                                 */
 /*       if (use_dem) then                                                      */
 /*          if (width .gt. 0.0d0)  width = 0.5d0 / sqrt(width)                  */
@@ -1651,9 +1651,9 @@ namespace HTLib2.Bioinfo
 /*       end if                                                                 */
 /*       width2 = width * width                                                 */
 /*       width3 = width * width2                                                */
-/// c                                                                            */
-/// c     calculate the charge interaction energy term                           */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the charge interaction energy term                          */
+/// c                                                                           */
 /*       do ii = 1, nion-1                                                      */
 /*          i = iion(ii)                                                        */
 /*          in = jion(i)                                                        */
@@ -1662,9 +1662,9 @@ namespace HTLib2.Bioinfo
 /*          zi = z(i)                                                           */
 /*          fi = f * pchg(i)                                                    */
 /*          usei = (use(i))                                                     */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          cscale(in) = c1scale                                                */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = c2scale                                      */
@@ -1678,18 +1678,18 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(in)                                                   */
 /*             cscale(i15(j,in)) = c5scale                                      */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = ii+1, nion                                                  */
 /*             k = iion(kk)                                                     */
 /*             kn = jion(k)                                                     */
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             if (proceed)  proceed = (usei .or. use(k))                       */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xr = xi - x(k)                                                */
 /*                yr = yi - y(k)                                                */
@@ -1699,9 +1699,9 @@ namespace HTLib2.Bioinfo
 /*                rb = r + ebuffer                                              */
 /*                fik = fi * pchg(k) * cscale(kn)                               */
 /*                e = fik / rb                                                  */
-/// c                                                                            */
-/// c     transform the potential function via smoothing                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     transform the potential function via smoothing                        */
+/// c                                                                           */
 /*                if (use_dem) then                                             */
 /*                   if (width .gt. 0.0d0) then                                 */
 /*                      e = e * erf(width*rb)                                   */
@@ -1720,16 +1720,16 @@ namespace HTLib2.Bioinfo
 /*                else if (use_stophat) then                                    */
 /*                   e = fik / (rb+width)                                       */
 /*                end if                                                        */
-/// c                                                                            */
-/// c     increment the overall charge-charge energy component                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the overall charge-charge energy component                  */
+/// c                                                                           */
 /*                if (use_group)  e = e * fgrp                                  */
 /*                ec = ec + e                                                   */
 /*             end if                                                           */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          cscale(in) = 1.0d0                                                  */
 /*          do j = 1, n12(in)                                                   */
 /*             cscale(i12(j,in)) = 1.0d0                                        */
@@ -1744,38 +1744,38 @@ namespace HTLib2.Bioinfo
 /*             cscale(i15(j,in)) = 1.0d0                                        */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (cscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ##################################################################     */
-/// c     ##                                                              ##     */
-/// c     ##  subroutine ecrecip  --  PME reciprocal space charge energy  ##     */
-/// c     ##                                                              ##     */
-/// c     ##################################################################     */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "ecrecip" evaluates the reciprocal space portion of the particle       */
-/// c     mesh Ewald energy due to partial charges                               */
-/// c                                                                            */
-/// c     literature reference:                                                  */
-/// c                                                                            */
-/// c     U. Essmann, L. Perera, M. L Berkowitz, T. Darden, H. Lee and           */
-/// c     L. G. Pedersen, "A Smooth Particle Mesh Ewald Method", Journal         */
-/// c     of Chemical Physics, 103, 8577-8593 (1995)                             */
-/// c                                                                            */
-/// c     W. Smith and D. Fincham, "The Ewald Sum in Truncated Octahedral        */
-/// c     and Rhombic Dodecahedral Boundary Conditions", Molecular               */
-/// c     Simulation, 10, 67-71 (1993)                                           */
-/// c                                                                            */
-/// c     modifications for nonperiodic systems suggested by Tom Darden          */
-/// c     during May 2007                                                        */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ##################################################################    */
+/// c     ##                                                              ##    */
+/// c     ##  subroutine ecrecip  --  PME reciprocal space charge energy  ##    */
+/// c     ##                                                              ##    */
+/// c     ##################################################################    */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "ecrecip" evaluates the reciprocal space portion of the particle      */
+/// c     mesh Ewald energy due to partial charges                              */
+/// c                                                                           */
+/// c     literature reference:                                                 */
+/// c                                                                           */
+/// c     U. Essmann, L. Perera, M. L Berkowitz, T. Darden, H. Lee and          */
+/// c     L. G. Pedersen, "A Smooth Particle Mesh Ewald Method", Journal        */
+/// c     of Chemical Physics, 103, 8577-8593 (1995)                            */
+/// c                                                                           */
+/// c     W. Smith and D. Fincham, "The Ewald Sum in Truncated Octahedral       */
+/// c     and Rhombic Dodecahedral Boundary Conditions", Molecular              */
+/// c     Simulation, 10, 67-71 (1993)                                          */
+/// c                                                                           */
+/// c     modifications for nonperiodic systems suggested by Tom Darden         */
+/// c     during May 2007                                                       */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine ecrecip                                                     */
 /*       use bound                                                              */
 /*       use boxes                                                              */
@@ -1796,35 +1796,35 @@ namespace HTLib2.Bioinfo
 /*       real*8 hsq,struc2                                                      */
 /*       real*8 h1,h2,h3                                                        */
 /*       real*8 r1,r2,r3                                                        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     return if the Ewald coefficient is zero                                */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     return if the Ewald coefficient is zero                               */
+/// c                                                                           */
 /*       if (aewald .lt. 1.0d-6)  return                                        */
 /*       f = 0.5d0 * electric / dielec                                          */
-/// c                                                                            */
-/// c     perform dynamic allocation of some global arrays                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some global arrays                      */
+/// c                                                                           */
 /*       ntot = nfft1 * nfft2 * nfft3                                           */
 /*       if (allocated(qgrid)) then                                             */
 /*          if (size(qgrid) .ne. 2*ntot)  call fftclose                         */
 /*       end if                                                                 */
 /*       if (.not. allocated(qgrid))  call fftsetup                             */
-/// c                                                                            */
-/// c     setup spatial decomposition and B-spline coefficients                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     setup spatial decomposition and B-spline coefficients                 */
+/// c                                                                           */
 /*       call getchunk                                                          */
 /*       call moduli                                                            */
 /*       call bspline_fill                                                      */
 /*       call table_fill                                                        */
-/// c                                                                            */
-/// c     assign PME grid and perform 3-D FFT forward transform                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     assign PME grid and perform 3-D FFT forward transform                 */
+/// c                                                                           */
 /*       call grid_pchg                                                         */
 /*       call fftfront                                                          */
-/// c                                                                            */
-/// c     use scalar sum to get the reciprocal space energy                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use scalar sum to get the reciprocal space energy                     */
+/// c                                                                           */
 /*       pterm = (pi/aewald)**2                                                 */
 /*       volterm = pi * volbox                                                  */
 /*       nf1 = (nfft1+1) / 2                                                    */
@@ -1865,9 +1865,9 @@ namespace HTLib2.Bioinfo
 /*             ec = ec + e                                                      */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     account for zeroth grid point for nonperiodic system                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     account for zeroth grid point for nonperiodic system                  */
+/// c                                                                           */
 /*       qgrid(1,1,1,1) = 0.0d0                                                 */
 /*       qgrid(2,1,1,1) = 0.0d0                                                 */
 /*       if (.not. use_bounds) then                                             */

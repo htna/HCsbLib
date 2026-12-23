@@ -35,24 +35,24 @@ namespace HTLib2.Bioinfo
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###################################################                    */
-/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                    */
-/// c     ##              All Rights Reserved              ##                    */
-/// c     ###################################################                    */
-/// c                                                                            */
-/// c     ###############################################################        */
-/// c     ##                                                           ##        */
-/// c     ##  subroutine elj1  --  Lennard-Jones energy & derivatives  ##        */
-/// c     ##                                                           ##        */
-/// c     ###############################################################        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "elj1" calculates the Lennard-Jones 6-12 van der Waals energy          */
-/// c     and its first derivatives with respect to Cartesian coordinates        */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     ###############################################################       */
+/// c     ##                                                           ##       */
+/// c     ##  subroutine elj1  --  Lennard-Jones energy & derivatives  ##       */
+/// c     ##                                                           ##       */
+/// c     ###############################################################       */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "elj1" calculates the Lennard-Jones 6-12 van der Waals energy         */
+/// c     and its first derivatives with respect to Cartesian coordinates       */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine elj1                                                        */
 /*       use energi                                                             */
 /*       use limits                                                             */
@@ -62,10 +62,10 @@ namespace HTLib2.Bioinfo
 /*       implicit none                                                          */
 /*       real*8 elrc,vlrc                                                       */
 /*       character*6 mode                                                       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     choose the method for summing over pairwise interactions               */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     choose the method for summing over pairwise interactions              */
+/// c                                                                           */
 /*       if (use_stophat) then                                                  */
 /*          call elj1e                                                          */
 /*       else if (use_smooth) then                                              */
@@ -77,9 +77,9 @@ namespace HTLib2.Bioinfo
 /*       else                                                                   */
 /*          call elj1a                                                          */
 /*       end if                                                                 */
-/// c                                                                            */
-/// c     apply the long range van der Waals correction if used                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     apply the long range van der Waals correction if used                 */
+/// c                                                                           */
 /*       if (use_vcorr) then                                                    */
 /*          mode = 'VDW'                                                        */
 /*          call evcorr1 (mode,elrc,vlrc)                                       */
@@ -90,19 +90,19 @@ namespace HTLib2.Bioinfo
 /*       end if                                                                 */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ##################################################################     */
-/// c     ##                                                              ##     */
-/// c     ##  subroutine elj1a  --  double loop Lennard-Jones vdw derivs  ##     */
-/// c     ##                                                              ##     */
-/// c     ##################################################################     */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "elj1a" calculates the Lennard-Jones 6-12 van der Waals energy         */
-/// c     and its first derivatives using a pairwise double loop                 */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ##################################################################    */
+/// c     ##                                                              ##    */
+/// c     ##  subroutine elj1a  --  double loop Lennard-Jones vdw derivs  ##    */
+/// c     ##                                                              ##    */
+/// c     ##################################################################    */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "elj1a" calculates the Lennard-Jones 6-12 van der Waals energy        */
+/// c     and its first derivatives using a pairwise double loop                */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine elj1a                                                       */  public static void elj1
 /*       use atomid                                                             */
 /*       use atoms                                                              */
@@ -147,10 +147,10 @@ namespace HTLib2.Bioinfo
 /*       logical proceed,usei                                                   */
 /*       logical muti,mutk,mutik                                                */
 /*       character*6 mode                                                       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the van der Waals energy and first derivatives                */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the van der Waals energy and first derivatives               */
+/// c                                                                           */
 /*       ev = 0.0d0                                                             */
 /*       do i = 1, n                                                            */
 /*          dev(1,i) = 0.0d0                                                    */
@@ -158,21 +158,21 @@ namespace HTLib2.Bioinfo
 /*          dev(3,i) = 0.0d0                                                    */
 /*       end do                                                                 */
 /*       if (nvdw .eq. 0)  return                                               */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (iv14(n))                                                     */
 /*       allocate (vscale(n))                                                   */
-/// c                                                                            */
-/// c     set arrays needed to scale connected atom interactions                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set arrays needed to scale connected atom interactions                */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          iv14(i) = 0                                                         */
 /*          vscale(i) = 1.0d0                                                   */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set the coefficients for the switching function                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the coefficients for the switching function                       */
+/// c                                                                           */
 /*       mode = 'VDW'                                                           */      // reduct(i) = 0.0d0                            initprm.f:189   : initialize values of some force field parameters
 /*       call switch (mode)                                                     */      // rdn = reduct(k)                              kvdw.f:68       : process keywords containing van der Waals parameters
 /* c                                                                            */      // read (string,*,err=10,end=10)  rd,ep,rdn     kvdw.f:70       : process keywords containing van der Waals parameters
@@ -186,9 +186,9 @@ namespace HTLib2.Bioinfo
 /*          yred(i) = rdn*(y(i)-y(iv)) + y(iv)                                  */      /// xred(i) = x(i)      because xred(i) = rdn*(x(i)-x(ii)) + x(ii)
 /*          zred(i) = rdn*(z(i)-z(iv)) + z(iv)                                  */      ///                                     = 0*(x(i)-x(ii)) + x(i)     = 0*0 + x(i) 
 /*       end do                                                                 */      ///                                     = x(i)
-/// c                                                                            */
-/// c     find van der Waals energy and derivatives via double loop              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find van der Waals energy and derivatives via double loop             */
+/// c                                                                           */
 /*       do ii = 1, nvdw-1                                                      */
 /*          i = ivdw(ii)                                                        */
 /*          it = jvdw(i)                                                        */
@@ -202,7 +202,7 @@ namespace HTLib2.Bioinfo
 /*          muti = mut(i)                                                       */
 /* c                                                                            */          case InterType.nbnd:
 /*                                                                              */              vscale = 1.0;
-/// c     set exclusion coefficients for connected atoms                         */
+/// c     set exclusion coefficients for connected atoms                        */
 /* c                                                                            */              break;
 /*          do j = 1, n12(i)                                                    */          case InterType.i12:
 /*             vscale(i12(j,i)) = v2scale                                       */              vscale = v2scale;
@@ -217,9 +217,9 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(i)                                                    */              throw new Exception();
 /*             vscale(i15(j,i)) = v5scale                                       */      }
 /*          end do                                                              */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = ii+1, nvdw                                                  */
 /*             k = ivdw(kk)                                                     */
 /*             kt = jvdw(k)                                                     */
@@ -228,18 +228,18 @@ namespace HTLib2.Bioinfo
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             if (proceed)  proceed = (usei .or. use(k) .or. use(kv))          */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xr = xi - xred(k)                                             */      xr = xi - coord_j[0];
 /*                yr = yi - yred(k)                                             */      yr = yi - coord_j[1];
 /*                zr = zi - zred(k)                                             */      zr = zi - coord_j[2];
 /*                call image (xr,yr,zr)                                         */
 /*                rik2 = xr*xr + yr*yr + zr*zr                                  */      rik2 = xr*xr + yr*yr + zr*zr;
-/// c                                                                            */
-/// c     check for an interaction distance less than the cutoff                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     check for an interaction distance less than the cutoff                */
+/// c                                                                           */
 /*                if (rik2 .le. off2) then                                      */      if (rik2 <= off2) {
 /*                   rv = radmin(kt,it)                                         */          rv =         rmin2_i +   rmin2_j    ;
 /*                   eps = epsilon(kt,it)                                       */          eps = sqrt(epsilon_i * epsilon_j)   ;
@@ -249,9 +249,9 @@ namespace HTLib2.Bioinfo
 /*                   end if                                                     */          }                                   ;
 /*                   eps = eps * vscale(k)                                      */          eps = eps * vscale                  ;
 /*                   rik = sqrt(rik2)                                           */          rik = sqrt(rik2)                    ;
-/// c                                                                            */
-/// c     set use of lambda scaling for decoupling or annihilation               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set use of lambda scaling for decoupling or annihilation              */
+/// c                                                                           */
 /*                   mutik = .false.                                            */
 /*                   if (muti .or. mutk) then                                   */
 /*                      if (vcouple .eq. 1) then                                */
@@ -260,9 +260,9 @@ namespace HTLib2.Bioinfo
 /*                         mutik = .true.                                       */
 /*                      end if                                                  */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     get interaction energy, via soft core lambda scaling as needed         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get interaction energy, via soft core lambda scaling as needed        */
+/// c                                                                           */
 /*                   if (mutik) then                                            */
 /*                      p6 = 2.0d0 * rik2**3 / rv**6                            */
 /*                      sc = p6 + 0.5d0*(1.0d0-vlambda)                         */
@@ -276,9 +276,9 @@ namespace HTLib2.Bioinfo
 /*                      e = eps * (p12 - 2.0d0*p6)                              */          e = eps * (p12-2.0*p6)              ;
 /*                      de = eps * (p12-p6) * (-12.0d0/rik)                     */          de = eps * (p12-p6) * (-12.0/rik)   ;
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     use energy switching if near the cutoff distance                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use energy switching if near the cutoff distance                      */
+/// c                                                                           */
 /*                   if (rik2 .gt. cut2) then                                   */          if (rik2 > cut2) {
 /*                      rik3 = rik2 * rik                                       */              rik3 = rik2 * rik                          ;
 /*                      rik4 = rik2 * rik2                                      */              rik4 = rik2 * rik2                         ;
@@ -290,23 +290,23 @@ namespace HTLib2.Bioinfo
 /*                      de = e*dtaper + de*taper                                */              de = e*dtaper + de*taper                   ;   
 /*                      e = e * taper                                           */              e = e * taper                              ;   
 /*                   end if                                                     */          }
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                   if (use_group) then                                        */
 /*                      e = e * fgrp                                            */
 /*                      de = de * fgrp                                          */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     find the chain rule terms for derivative components                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find the chain rule terms for derivative components                   */
+/// c                                                                           */
 /*                   de = de / rik                                              */          de = de / rik ;
 /*                   dedx = de * xr                                             */          dedx = de * xr;
 /*                   dedy = de * yr                                             */          dedy = de * yr;
 /*                   dedz = de * zr                                             */          dedz = de * zr;
-/// c                                                                            */
-/// c     increment the total van der Waals energy and derivatives               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the total van der Waals energy and derivatives              */
+/// c                                                                           */
 /*                   ev = ev + e                                                */          enrg = enrg + e;
 /*                   if (i .eq. iv) then                                        */
 /*                      dev(1,i) = dev(1,i) + dedx                              */          forc_i[1-1] = forc_i[1-1] + dedx;
@@ -334,9 +334,9 @@ namespace HTLib2.Bioinfo
 /*                      dev(2,kv) = dev(2,kv) - dedy*redkv                      */
 /*                      dev(3,kv) = dev(3,kv) - dedz*redkv                      */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     increment the internal virial tensor components                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the internal virial tensor components                       */
+/// c                                                                           */
 /*                   vxx = xr * dedx                                            */
 /*                   vyx = yr * dedx                                            */
 /*                   vzx = zr * dedx                                            */
@@ -355,9 +355,9 @@ namespace HTLib2.Bioinfo
 /*                end if                                                        */      }
 /*             end if                                                           */
 /*          end do                                                              */  }
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
@@ -371,14 +371,14 @@ namespace HTLib2.Bioinfo
 /*             vscale(i15(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     for periodic boundary conditions with large cutoffs                    */
-/// c     neighbors must be found by the replicates method                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     for periodic boundary conditions with large cutoffs                   */
+/// c     neighbors must be found by the replicates method                      */
+/// c                                                                           */
 /*       if (.not. use_replica)  return                                         */
-/// c                                                                            */
-/// c     calculate interaction energy with other unit cells                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate interaction energy with other unit cells                    */
+/// c                                                                           */
 /*       do ii = 1, nvdw                                                        */
 /*          i = ivdw(ii)                                                        */
 /*          it = jvdw(i)                                                        */
@@ -389,9 +389,9 @@ namespace HTLib2.Bioinfo
 /*          yi = yred(i)                                                        */
 /*          zi = zred(i)                                                        */
 /*          usei = (use(i) .or. use(iv))                                        */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = v2scale                                       */
 /*          end do                                                              */
@@ -405,9 +405,9 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(i)                                                    */
 /*             vscale(i15(j,i)) = v5scale                                       */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = ii, nvdw                                                    */
 /*             k = ivdw(kk)                                                     */
 /*             kt = jvdw(k)                                                     */
@@ -415,9 +415,9 @@ namespace HTLib2.Bioinfo
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             if (proceed)  proceed = (usei .or. use(k) .or. use(kv))          */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                do j = 2, ncell                                               */
 /*                   xr = xi - xred(k)                                          */
@@ -425,9 +425,9 @@ namespace HTLib2.Bioinfo
 /*                   zr = zi - zred(k)                                          */
 /*                   call imager (xr,yr,zr,j)                                   */
 /*                   rik2 = xr*xr + yr*yr + zr*zr                               */
-/// c                                                                            */
-/// c     check for an interaction distance less than the cutoff                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     check for an interaction distance less than the cutoff                */
+/// c                                                                           */
 /*                   if (rik2 .le. off2) then                                   */
 /*                      rv = radmin(kt,it)                                      */
 /*                      eps = epsilon(kt,it)                                    */
@@ -441,9 +441,9 @@ namespace HTLib2.Bioinfo
 /*                         end if                                               */
 /*                      end if                                                  */
 /*                      rik = sqrt(rik2)                                        */
-/// c                                                                            */
-/// c     set use of lambda scaling for decoupling or annihilation               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set use of lambda scaling for decoupling or annihilation              */
+/// c                                                                           */
 /*                      mutik = .false.                                         */
 /*                      if (muti .or. mutk) then                                */
 /*                         if (vcouple .eq. 1) then                             */
@@ -452,9 +452,9 @@ namespace HTLib2.Bioinfo
 /*                            mutik = .true.                                    */
 /*                         end if                                               */
 /*                      end if                                                  */
-/// c                                                                            */
-/// c     get interaction energy, via soft core lambda scaling as needed         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get interaction energy, via soft core lambda scaling as needed        */
+/// c                                                                           */
 /*                      if (mutik) then                                         */
 /*                         p6 = 2.0d0 * rik2**3 / rv**6                         */
 /*                         sc = p6 + 0.5d0*(1.0d0-vlambda)                      */
@@ -468,9 +468,9 @@ namespace HTLib2.Bioinfo
 /*                         e = eps * (p12 - 2.0d0*p6)                           */
 /*                         de = eps * (p12-p6) * (-12.0d0/rik)                  */
 /*                      end if                                                  */
-/// c                                                                            */
-/// c     use energy switching if near the cutoff distance                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use energy switching if near the cutoff distance                      */
+/// c                                                                           */
 /*                      if (rik2 .gt. cut2) then                                */
 /*                         rik3 = rik2 * rik                                    */
 /*                         rik4 = rik2 * rik2                                   */
@@ -482,23 +482,23 @@ namespace HTLib2.Bioinfo
 /*                         de = e*dtaper + de*taper                             */
 /*                         e = e * taper                                        */
 /*                      end if                                                  */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                      if (use_group) then                                     */
 /*                         e = e * fgrp                                         */
 /*                         de = de * fgrp                                       */
 /*                      end if                                                  */
-/// c                                                                            */
-/// c     find the chain rule terms for derivative components                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find the chain rule terms for derivative components                   */
+/// c                                                                           */
 /*                      de = de / rik                                           */
 /*                      dedx = de * xr                                          */
 /*                      dedy = de * yr                                          */
 /*                      dedz = de * zr                                          */
-/// c                                                                            */
-/// c     increment the total van der Waals energy and derivatives               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the total van der Waals energy and derivatives              */
+/// c                                                                           */
 /*                      if (i .eq. k)  e = 0.5d0 * e                            */
 /*                      ev = ev + e                                             */
 /*                      if (i .eq. iv) then                                     */
@@ -529,9 +529,9 @@ namespace HTLib2.Bioinfo
 /*                            dev(3,kv) = dev(3,kv) - dedz*redkv                */
 /*                         end if                                               */
 /*                      end if                                                  */
-/// c                                                                            */
-/// c     increment the internal virial tensor components                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the internal virial tensor components                       */
+/// c                                                                           */
 /*                      vxx = xr * dedx                                         */
 /*                      vyx = yr * dedx                                         */
 /*                      vzx = zr * dedx                                         */
@@ -551,9 +551,9 @@ namespace HTLib2.Bioinfo
 /*                end do                                                        */
 /*             end if                                                           */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
@@ -567,26 +567,26 @@ namespace HTLib2.Bioinfo
 /*             vscale(i15(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (iv14)                                                      */
 /*       deallocate (vscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     #################################################################      */
-/// c     ##                                                             ##      */
-/// c     ##  subroutine elj1b  --  Lennard-Jones vdw derivs via lights  ##      */
-/// c     ##                                                             ##      */
-/// c     #################################################################      */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "elj1b" calculates the Lennard-Jones 6-12 van der Waals energy         */
-/// c     and its first derivatives using the method of lights                   */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     #################################################################     */
+/// c     ##                                                             ##     */
+/// c     ##  subroutine elj1b  --  Lennard-Jones vdw derivs via lights  ##     */
+/// c     ##                                                             ##     */
+/// c     #################################################################     */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "elj1b" calculates the Lennard-Jones 6-12 van der Waals energy        */
+/// c     and its first derivatives using the method of lights                  */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine elj1b                                                       */
 /*       use atomid                                                             */
 /*       use atoms                                                              */
@@ -633,10 +633,10 @@ namespace HTLib2.Bioinfo
 /*       logical unique,repeat                                                  */
 /*       logical muti,mutk,mutik                                                */
 /*       character*6 mode                                                       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the van der Waals energy and first derivatives                */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the van der Waals energy and first derivatives               */
+/// c                                                                           */
 /*       ev = 0.0d0                                                             */
 /*       do i = 1, n                                                            */
 /*          dev(1,i) = 0.0d0                                                    */
@@ -644,29 +644,29 @@ namespace HTLib2.Bioinfo
 /*          dev(3,i) = 0.0d0                                                    */
 /*       end do                                                                 */
 /*       if (nvdw .eq. 0)  return                                               */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (iv14(n))                                                     */
 /*       allocate (vscale(n))                                                   */
 /*       allocate (xsort(8*n))                                                  */
 /*       allocate (ysort(8*n))                                                  */
 /*       allocate (zsort(8*n))                                                  */
-/// c                                                                            */
-/// c     set arrays needed to scale connected atom interactions                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set arrays needed to scale connected atom interactions                */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          iv14(i) = 0                                                         */
 /*          vscale(i) = 1.0d0                                                   */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set the coefficients for the switching function                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the coefficients for the switching function                       */
+/// c                                                                           */
 /*       mode = 'VDW'                                                           */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     apply any reduction factor to the atomic coordinates                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     apply any reduction factor to the atomic coordinates                  */
+/// c                                                                           */
 /*       do j = 1, nvdw                                                         */
 /*          i = ivdw(j)                                                         */
 /*          iv = ired(i)                                                        */
@@ -675,22 +675,22 @@ namespace HTLib2.Bioinfo
 /*          yred(j) = rdn*(y(i)-y(iv)) + y(iv)                                  */
 /*          zred(j) = rdn*(z(i)-z(iv)) + z(iv)                                  */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     transfer the interaction site coordinates to sorting arrays            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     transfer the interaction site coordinates to sorting arrays           */
+/// c                                                                           */
 /*       do i = 1, nvdw                                                         */
 /*          xsort(i) = xred(i)                                                  */
 /*          ysort(i) = yred(i)                                                  */
 /*          zsort(i) = zred(i)                                                  */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     use the method of lights to generate neighbors                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use the method of lights to generate neighbors                        */
+/// c                                                                           */
 /*       unique = .true.                                                        */
 /*       call lights (off,nvdw,xsort,ysort,zsort,unique)                        */
-/// c                                                                            */
-/// c     loop over all atoms computing the interactions                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     loop over all atoms computing the interactions                        */
+/// c                                                                           */
 /*       do ii = 1, nvdw                                                        */
 /*          i = ivdw(ii)                                                        */
 /*          it = jvdw(i)                                                        */
@@ -702,9 +702,9 @@ namespace HTLib2.Bioinfo
 /*          zi = zsort(rgz(ii))                                                 */
 /*          usei = (use(i) .or. use(iv))                                        */
 /*          muti = mut(i)                                                       */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = v2scale                                       */
 /*          end do                                                              */
@@ -718,9 +718,9 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(i)                                                    */
 /*             vscale(i15(j,i)) = v5scale                                       */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     loop over method of lights neighbors of current atom                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     loop over method of lights neighbors of current atom                  */
+/// c                                                                           */
 /*          if (kbx(ii) .le. kex(ii)) then                                      */
 /*             repeat = .false.                                                 */
 /*             start = kbx(ii) + 1                                              */
@@ -750,15 +750,15 @@ namespace HTLib2.Bioinfo
 /*             kv = ired(k)                                                     */
 /*             mutk = mut(k)                                                    */
 /*             prime = (kk .le. nvdw)                                           */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             if (proceed)  proceed = (usei .or. use(k) .or. use(kv))          */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xr = xi - xsort(j)                                            */
 /*                yr = yi - ysort(kgy)                                          */
@@ -777,9 +777,9 @@ namespace HTLib2.Bioinfo
 /*                   end if                                                     */
 /*                end if                                                        */
 /*                rik2 = xr*xr + yr*yr + zr*zr                                  */
-/// c                                                                            */
-/// c     check for an interaction distance less than the cutoff                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     check for an interaction distance less than the cutoff                */
+/// c                                                                           */
 /*                if (rik2 .le. off2) then                                      */
 /*                   rv = radmin(kt,it)                                         */
 /*                   eps = epsilon(kt,it)                                       */
@@ -791,9 +791,9 @@ namespace HTLib2.Bioinfo
 /*                      eps = eps * vscale(k)                                   */
 /*                   end if                                                     */
 /*                   rik = sqrt(rik2)                                           */
-/// c                                                                            */
-/// c     set use of lambda scaling for decoupling or annihilation               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set use of lambda scaling for decoupling or annihilation              */
+/// c                                                                           */
 /*                   mutik = .false.                                            */
 /*                   if (muti .or. mutk) then                                   */
 /*                      if (vcouple .eq. 1) then                                */
@@ -802,9 +802,9 @@ namespace HTLib2.Bioinfo
 /*                         mutik = .true.                                       */
 /*                      end if                                                  */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     get interaction energy, via soft core lambda scaling as needed         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get interaction energy, via soft core lambda scaling as needed        */
+/// c                                                                           */
 /*                   if (mutik) then                                            */
 /*                      p6 = 2.0d0 * rik2**3 / rv**6                            */
 /*                      sc = p6 + 0.5d0*(1.0d0-vlambda)                         */
@@ -818,9 +818,9 @@ namespace HTLib2.Bioinfo
 /*                      e = eps * (p12 - 2.0d0*p6)                              */
 /*                      de = eps * (p12-p6) * (-12.0d0/rik)                     */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     use energy switching if near the cutoff distance                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use energy switching if near the cutoff distance                      */
+/// c                                                                           */
 /*                   if (rik2 .gt. cut2) then                                   */
 /*                      rik3 = rik2 * rik                                       */
 /*                      rik4 = rik2 * rik2                                      */
@@ -832,23 +832,23 @@ namespace HTLib2.Bioinfo
 /*                      de = e*dtaper + de*taper                                */
 /*                      e = e * taper                                           */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                   if (use_group) then                                        */
 /*                      e = e * fgrp                                            */
 /*                      de = de * fgrp                                          */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     find the chain rule terms for derivative components                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find the chain rule terms for derivative components                   */
+/// c                                                                           */
 /*                   de = de / rik                                              */
 /*                   dedx = de * xr                                             */
 /*                   dedy = de * yr                                             */
 /*                   dedz = de * zr                                             */
-/// c                                                                            */
-/// c     increment the total van der Waals energy and derivatives               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the total van der Waals energy and derivatives              */
+/// c                                                                           */
 /*                   ev = ev + e                                                */
 /*                   if (i .eq. iv) then                                        */
 /*                      dev(1,i) = dev(1,i) + dedx                              */
@@ -876,9 +876,9 @@ namespace HTLib2.Bioinfo
 /*                      dev(2,kv) = dev(2,kv) - dedy*redkv                      */
 /*                      dev(3,kv) = dev(3,kv) - dedz*redkv                      */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     increment the internal virial tensor components                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the internal virial tensor components                       */
+/// c                                                                           */
 /*                   vxx = xr * dedx                                            */
 /*                   vyx = yr * dedx                                            */
 /*                   vzx = zr * dedx                                            */
@@ -904,9 +904,9 @@ namespace HTLib2.Bioinfo
 /*             stop = nlight                                                    */
 /*             goto 10                                                          */
 /*          end if                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
@@ -920,9 +920,9 @@ namespace HTLib2.Bioinfo
 /*             vscale(i15(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (iv14)                                                      */
 /*       deallocate (vscale)                                                    */
 /*       deallocate (xsort)                                                     */
@@ -930,19 +930,19 @@ namespace HTLib2.Bioinfo
 /*       deallocate (zsort)                                                     */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###############################################################        */
-/// c     ##                                                           ##        */
-/// c     ##  subroutine elj1c  --  Lennard-Jones vdw derivs via list  ##        */
-/// c     ##                                                           ##        */
-/// c     ###############################################################        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "elj1c" calculates the Lennard-Jones 12-6 van der Waals energy         */
-/// c     and its first derivatives using a pairwise neighbor list               */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###############################################################       */
+/// c     ##                                                           ##       */
+/// c     ##  subroutine elj1c  --  Lennard-Jones vdw derivs via list  ##       */
+/// c     ##                                                           ##       */
+/// c     ###############################################################       */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "elj1c" calculates the Lennard-Jones 12-6 van der Waals energy        */
+/// c     and its first derivatives using a pairwise neighbor list              */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine elj1c                                                       */
 /*       use atomid                                                             */
 /*       use atoms                                                              */
@@ -981,10 +981,10 @@ namespace HTLib2.Bioinfo
 /*       logical proceed,usei                                                   */
 /*       logical muti,mutk,mutik                                                */
 /*       character*6 mode                                                       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the van der Waals energy and first derivatives                */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the van der Waals energy and first derivatives               */
+/// c                                                                           */
 /*       ev = 0.0d0                                                             */
 /*       do i = 1, n                                                            */
 /*          dev(1,i) = 0.0d0                                                    */
@@ -992,26 +992,26 @@ namespace HTLib2.Bioinfo
 /*          dev(3,i) = 0.0d0                                                    */
 /*       end do                                                                 */
 /*       if (nvdw .eq. 0)  return                                               */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (iv14(n))                                                     */
 /*       allocate (vscale(n))                                                   */
-/// c                                                                            */
-/// c     set arrays needed to scale connected atom interactions                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set arrays needed to scale connected atom interactions                */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          iv14(i) = 0                                                         */
 /*          vscale(i) = 1.0d0                                                   */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set the coefficients for the switching function                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the coefficients for the switching function                       */
+/// c                                                                           */
 /*       mode = 'VDW'                                                           */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     apply any reduction factor to the atomic coordinates                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     apply any reduction factor to the atomic coordinates                  */
+/// c                                                                           */
 /*       do k = 1, nvdw                                                         */
 /*          i = ivdw(k)                                                         */
 /*          iv = ired(i)                                                        */
@@ -1020,9 +1020,9 @@ namespace HTLib2.Bioinfo
 /*          yred(i) = rdn*(y(i)-y(iv)) + y(iv)                                  */
 /*          zred(i) = rdn*(z(i)-z(iv)) + z(iv)                                  */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(nvdw,ivdw,jvdw,ired,kred,             */
 /* !$OMP& xred,yred,zred,use,nvlst,vlst,n12,n13,n14,n15,i12,i13,i14,            */
 /* !$OMP& i15,v2scale,v3scale,v4scale,v5scale,use_group,off2,radmin,            */
@@ -1030,9 +1030,9 @@ namespace HTLib2.Bioinfo
 /* !$OMP& c2,c3,c4,c5) firstprivate(vscale,iv14)                                */
 /* !$OMP& shared(ev,dev,vir)                                                    */
 /* !$OMP DO reduction(+:ev,dev,vir)                                             */
-/// c                                                                            */
-/// c     find van der Waals energy and derivatives via neighbor list            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find van der Waals energy and derivatives via neighbor list           */
+/// c                                                                           */
 /*       do ii = 1, nvdw                                                        */
 /*          i = ivdw(ii)                                                        */
 /*          it = jvdw(i)                                                        */
@@ -1044,9 +1044,9 @@ namespace HTLib2.Bioinfo
 /*          zi = zred(i)                                                        */
 /*          usei = (use(i) .or. use(iv))                                        */
 /*          muti = mut(i)                                                       */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = v2scale                                       */
 /*          end do                                                              */
@@ -1060,9 +1060,9 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(i)                                                    */
 /*             vscale(i15(j,i)) = v5scale                                       */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = 1, nvlst(i)                                                 */
 /*             k = vlst(kk,i)                                                   */
 /*             kt = jvdw(k)                                                     */
@@ -1071,18 +1071,18 @@ namespace HTLib2.Bioinfo
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             if (proceed)  proceed = (usei .or. use(k) .or. use(kv))          */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xr = xi - xred(k)                                             */
 /*                yr = yi - yred(k)                                             */
 /*                zr = zi - zred(k)                                             */
 /*                call image (xr,yr,zr)                                         */
 /*                rik2 = xr*xr + yr*yr + zr*zr                                  */
-/// c                                                                            */
-/// c     check for an interaction distance less than the cutoff                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     check for an interaction distance less than the cutoff                */
+/// c                                                                           */
 /*                if (rik2 .le. off2) then                                      */
 /*                   rv = radmin(kt,it)                                         */
 /*                   eps = epsilon(kt,it)                                       */
@@ -1092,9 +1092,9 @@ namespace HTLib2.Bioinfo
 /*                   end if                                                     */
 /*                   eps = eps * vscale(k)                                      */
 /*                   rik = sqrt(rik2)                                           */
-/// c                                                                            */
-/// c     set use of lambda scaling for decoupling or annihilation               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set use of lambda scaling for decoupling or annihilation              */
+/// c                                                                           */
 /*                   mutik = .false.                                            */
 /*                   if (muti .or. mutk) then                                   */
 /*                      if (vcouple .eq. 1) then                                */
@@ -1103,9 +1103,9 @@ namespace HTLib2.Bioinfo
 /*                         mutik = .true.                                       */
 /*                      end if                                                  */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     get interaction energy, via soft core lambda scaling as needed         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get interaction energy, via soft core lambda scaling as needed        */
+/// c                                                                           */
 /*                   if (mutik) then                                            */
 /*                      p6 = 2.0d0 * rik2**3 / rv**6                            */
 /*                      sc = p6 + 0.5d0*(1.0d0-vlambda)                         */
@@ -1119,9 +1119,9 @@ namespace HTLib2.Bioinfo
 /*                      e = eps * (p12 - 2.0d0*p6)                              */
 /*                      de = eps * (p12-p6) * (-12.0d0/rik)                     */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     use energy switching if near the cutoff distance                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use energy switching if near the cutoff distance                      */
+/// c                                                                           */
 /*                   if (rik2 .gt. cut2) then                                   */
 /*                      rik3 = rik2 * rik                                       */
 /*                      rik4 = rik2 * rik2                                      */
@@ -1133,23 +1133,23 @@ namespace HTLib2.Bioinfo
 /*                      de = e*dtaper + de*taper                                */
 /*                      e = e * taper                                           */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                   if (use_group) then                                        */
 /*                      e = e * fgrp                                            */
 /*                      de = de * fgrp                                          */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     find the chain rule terms for derivative components                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find the chain rule terms for derivative components                   */
+/// c                                                                           */
 /*                   de = de / rik                                              */
 /*                   dedx = de * xr                                             */
 /*                   dedy = de * yr                                             */
 /*                   dedz = de * zr                                             */
-/// c                                                                            */
-/// c     increment the total van der Waals energy and derivatives               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the total van der Waals energy and derivatives              */
+/// c                                                                           */
 /*                   ev = ev + e                                                */
 /*                   if (i .eq. iv) then                                        */
 /*                      dev(1,i) = dev(1,i) + dedx                              */
@@ -1177,9 +1177,9 @@ namespace HTLib2.Bioinfo
 /*                      dev(2,kv) = dev(2,kv) - dedy*redkv                      */
 /*                      dev(3,kv) = dev(3,kv) - dedz*redkv                      */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     increment the internal virial tensor components                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the internal virial tensor components                       */
+/// c                                                                           */
 /*                   vxx = xr * dedx                                            */
 /*                   vyx = yr * dedx                                            */
 /*                   vzx = zr * dedx                                            */
@@ -1198,9 +1198,9 @@ namespace HTLib2.Bioinfo
 /*                end if                                                        */
 /*             end if                                                           */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
@@ -1214,64 +1214,64 @@ namespace HTLib2.Bioinfo
 /*             vscale(i15(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (iv14)                                                      */
 /*       deallocate (vscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ################################################################       */
-/// c     ##                                                            ##       */
-/// c     ##  subroutine elj1d  --  Lennard-Jones derivs for smoothing  ##       */
-/// c     ##                                                            ##       */
-/// c     ################################################################       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "elj1d" calculates the Lennard-Jones 6-12 van der Waals energy         */
-/// c      and its first derivatives via a Gaussian approximation for            */
-/// c      potential energy smoothing                                            */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ################################################################      */
+/// c     ##                                                            ##      */
+/// c     ##  subroutine elj1d  --  Lennard-Jones derivs for smoothing  ##      */
+/// c     ##                                                            ##      */
+/// c     ################################################################      */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "elj1d" calculates the Lennard-Jones 6-12 van der Waals energy        */
+/// c      and its first derivatives via a Gaussian approximation for           */
+/// c      potential energy smoothing                                           */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine elj1d                                                       */
 /*       use math                                                               */
 /*       use vdwpot                                                             */
 /*       implicit none                                                          */
-/// c                                                                            */
-/// c                                                                            */
-/// c     set coefficients for a two-Gaussian fit to Lennard-Jones               */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     set coefficients for a two-Gaussian fit to Lennard-Jones              */
+/// c                                                                           */
 /*       ngauss = 2                                                             */
 /*       igauss(1,1) = 14487.1d0                                                */
 /*       igauss(2,1) = 9.05148d0 * twosix**2                                    */
 /*       igauss(1,2) = -5.55338d0                                               */
 /*       igauss(2,2) = 1.22536d0 * twosix**2                                    */
-/// c                                                                            */
-/// c     compute Gaussian approximation to Lennard-Jones potential              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute Gaussian approximation to Lennard-Jones potential             */
+/// c                                                                           */
 /*       call egauss1                                                           */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ##############################################################         */
-/// c     ##                                                          ##         */
-/// c     ##  subroutine elj1e  --  Lennard-Jones derivs for stophat  ##         */
-/// c     ##                                                          ##         */
-/// c     ##############################################################         */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "elj1e" calculates the van der Waals interaction energy and its        */
-/// c     first derivatives for use with stophat potential energy smoothing      */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ##############################################################        */
+/// c     ##                                                          ##        */
+/// c     ##  subroutine elj1e  --  Lennard-Jones derivs for stophat  ##        */
+/// c     ##                                                          ##        */
+/// c     ##############################################################        */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "elj1e" calculates the van der Waals interaction energy and its       */
+/// c     first derivatives for use with stophat potential energy smoothing     */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine elj1e                                                       */
 /*       use atomid                                                             */
 /*       use atoms                                                              */
@@ -1306,10 +1306,10 @@ namespace HTLib2.Bioinfo
 /*       real*8 width7                                                          */
 /*       real*8, allocatable :: vscale(:)                                       */
 /*       logical proceed,usei                                                   */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the van der Waals energy and first derivatives                */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the van der Waals energy and first derivatives               */
+/// c                                                                           */
 /*       ev = 0.0d0                                                             */
 /*       do i = 1, n                                                            */
 /*          dev(1,i) = 0.0d0                                                    */
@@ -1317,21 +1317,21 @@ namespace HTLib2.Bioinfo
 /*          dev(3,i) = 0.0d0                                                    */
 /*       end do                                                                 */
 /*       if (nvdw .eq. 0)  return                                               */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (iv14(n))                                                     */
 /*       allocate (vscale(n))                                                   */
-/// c                                                                            */
-/// c     set arrays needed to scale connected atom interactions                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set arrays needed to scale connected atom interactions                */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          vscale(i) = 1.0d0                                                   */
 /*          iv14(i) = 0                                                         */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set the extent of smoothing to be performed                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the extent of smoothing to be performed                           */
+/// c                                                                           */
 /*       width = deform * diffv                                                 */
 /*       width2 = width * width                                                 */
 /*       width3 = width2 * width                                                */
@@ -1339,9 +1339,9 @@ namespace HTLib2.Bioinfo
 /*       width5 = width2 * width3                                               */
 /*       width6 = width3 * width3                                               */
 /*       width7 = width3 * width4                                               */
-/// c                                                                            */
-/// c     apply any reduction factor to the atomic coordinates                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     apply any reduction factor to the atomic coordinates                  */
+/// c                                                                           */
 /*       do k = 1, nvdw                                                         */
 /*          i = ivdw(k)                                                         */
 /*          iv = ired(i)                                                        */
@@ -1350,9 +1350,9 @@ namespace HTLib2.Bioinfo
 /*          yred(i) = rdn*(y(i)-y(iv)) + y(iv)                                  */
 /*          zred(i) = rdn*(z(i)-z(iv)) + z(iv)                                  */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     find van der Waals energy and derivatives via double loop              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find van der Waals energy and derivatives via double loop             */
+/// c                                                                           */
 /*       do ii = 1, nvdw-1                                                      */
 /*          i = ivdw(ii)                                                        */
 /*          it = jvdw(i)                                                        */
@@ -1363,9 +1363,9 @@ namespace HTLib2.Bioinfo
 /*          yi = yred(i)                                                        */
 /*          zi = zred(i)                                                        */
 /*          usei = (use(i) .or. use(iv))                                        */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = v2scale                                       */
 /*          end do                                                              */
@@ -1379,9 +1379,9 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(i)                                                    */
 /*             vscale(i15(j,i)) = v5scale                                       */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = ii+1, nvdw                                                  */
 /*             k = ivdw(kk)                                                     */
 /*             kt = jvdw(k)                                                     */
@@ -1389,9 +1389,9 @@ namespace HTLib2.Bioinfo
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             if (proceed)  proceed = (usei .or. use(k) .or. use(kv))          */
-/// c                                                                            */
-/// c     compute the energy contribution for this interaction                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the energy contribution for this interaction                  */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xr = xi - xred(k)                                             */
 /*                yr = yi - yred(k)                                             */
@@ -1414,9 +1414,9 @@ namespace HTLib2.Bioinfo
 /*                rik8 = rik4 * rik4                                            */
 /*                denom = rik*(rik+2.0d0*width)                                 */
 /*                denom = denom**9                                              */
-/// c                                                                            */
-/// c     transform the potential function via smoothing                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     transform the potential function via smoothing                        */
+/// c                                                                           */
 /*                e = rik5 * (30.0d0*rik7 + 360.0d0*rik6*width                  */
 /*      &                + 1800.0d0*rik5*width2 + 4800.0d0*rik4*width3          */
 /*      &                + 7200.0d0*rik3*width4 + 5760.0d0*rik2*width5          */
@@ -1436,23 +1436,23 @@ namespace HTLib2.Bioinfo
 /*      &                 + 256.0d0*rik*width6 + 64.0d0*width7)                 */
 /*                de = 12.0d0*de*eps*p6                                         */
 /*      &                 / (5.0d0*denom*rik*(rik+2.0d0*width))                 */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                if (use_group) then                                           */
 /*                   e = e * fgrp                                               */
 /*                   de = de * fgrp                                             */
 /*                end if                                                        */
-/// c                                                                            */
-/// c     find the chain rule terms for derivative components                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find the chain rule terms for derivative components                   */
+/// c                                                                           */
 /*                de = de / rik                                                 */
 /*                dedx = de * xr                                                */
 /*                dedy = de * yr                                                */
 /*                dedz = de * zr                                                */
-/// c                                                                            */
-/// c     increment the total van der Waals energy and derivatives               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the total van der Waals energy and derivatives              */
+/// c                                                                           */
 /*                ev = ev + e                                                   */
 /*                if (i .eq. iv) then                                           */
 /*                   dev(1,i) = dev(1,i) + dedx                                 */
@@ -1482,9 +1482,9 @@ namespace HTLib2.Bioinfo
 /*                end if                                                        */
 /*             end if                                                           */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
@@ -1498,9 +1498,9 @@ namespace HTLib2.Bioinfo
 /*             vscale(i15(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (iv14)                                                      */
 /*       deallocate (vscale)                                                    */
 /*       return                                                                 */

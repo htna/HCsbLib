@@ -30,32 +30,32 @@ namespace HTLib2.Bioinfo
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###################################################                    */
-/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                    */
-/// c     ##              All Rights Reserved              ##                    */
-/// c     ###################################################                    */
-/// c                                                                            */
-/// c     ###############################################################        */
-/// c     ##                                                           ##        */
-/// c     ##  subroutine elj2  --  atom-by-atom Lennard-Jones Hessian  ##        */
-/// c     ##                                                           ##        */
-/// c     ###############################################################        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "elj2" calculates the Lennard-Jones 6-12 van der Waals second          */
-/// c     derivatives for a single atom at a time                                */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     ###############################################################       */
+/// c     ##                                                           ##       */
+/// c     ##  subroutine elj2  --  atom-by-atom Lennard-Jones Hessian  ##       */
+/// c     ##                                                           ##       */
+/// c     ###############################################################       */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "elj2" calculates the Lennard-Jones 6-12 van der Waals second         */
+/// c     derivatives for a single atom at a time                               */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine elj2 (i)                                                    */
 /*       use warp                                                               */
 /*       implicit none                                                          */
 /*       integer i                                                              */
-/// c                                                                            */
-/// c                                                                            */
-/// c     choose the method for summing over pairwise interactions               */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     choose the method for summing over pairwise interactions              */
+/// c                                                                           */
 /*       if (use_stophat) then                                                  */
 /*          call elj2c (i)                                                      */
 /*       else if (use_smooth) then                                              */
@@ -65,19 +65,19 @@ namespace HTLib2.Bioinfo
 /*       end if                                                                 */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###############################################################        */
-/// c     ##                                                           ##        */
-/// c     ##  subroutine elj2a  --  double loop Lennard-Jones Hessian  ##        */
-/// c     ##                                                           ##        */
-/// c     ###############################################################        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "elj2a" calculates the Lennard-Jones 6-12 van der Waals second         */
-/// c     derivatives using a double loop over relevant atom pairs               */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###############################################################       */
+/// c     ##                                                           ##       */
+/// c     ##  subroutine elj2a  --  double loop Lennard-Jones Hessian  ##       */
+/// c     ##                                                           ##       */
+/// c     ###############################################################       */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "elj2a" calculates the Lennard-Jones 6-12 van der Waals second        */
+/// c     derivatives using a double loop over relevant atom pairs              */
+/// c                                                                           */
+/// c                                                                           */
 /*                                                                              */  public static void elj2
 /*       subroutine elj2a (iatom)                                               */
 /*       use atomid                                                             */
@@ -124,27 +124,27 @@ namespace HTLib2.Bioinfo
 /*       real*8, allocatable :: vscale(:)                                       */      double vscale           ;
 /*       logical proceed                                                        */
 /*       character*6 mode                                                       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (iv14(n))                                                     */
 /*       allocate (vscale(n))                                                   */
-/// c                                                                            */
-/// c     set arrays needed to scale connected atom interactions                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set arrays needed to scale connected atom interactions                */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          vscale(i) = 1.0d0                                                   */
 /*          iv14(i) = 0                                                         */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set the coefficients for the switching function                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the coefficients for the switching function                       */
+/// c                                                                           */
 /*       mode = 'VDW'                                                           */
 /*       call switch (mode)                                                     */
-/// c                                                                            */
-/// c     check to see if the atom of interest is a vdw site                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     check to see if the atom of interest is a vdw site                    */
+/// c                                                                           */
 /*       nlist = 0                                                              */
 /*       do k = 1, nvdw                                                         */
 /*          if (ivdw(k) .eq. iatom) then                                        */
@@ -155,9 +155,9 @@ namespace HTLib2.Bioinfo
 /*       end do                                                                 */
 /*       return                                                                 */
 /*    10 continue                                                               */
-/// c                                                                            */
-/// c     apply any reduction factor to the atomic coordinates                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     apply any reduction factor to the atomic coordinates                  */
+/// c                                                                           */
 /*       do k = 1, nvdw                                                         */
 /*          i = ivdw(k)                                                         */
 /*          iv = ired(i)                                                        */
@@ -166,9 +166,9 @@ namespace HTLib2.Bioinfo
 /*          yred(i) = rdn*(y(i)-y(iv)) + y(iv)                                  */
 /*          zred(i) = rdn*(z(i)-z(iv)) + z(iv)                                  */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     determine the atoms involved via reduction factors                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     determine the atoms involved via reduction factors                    */
+/// c                                                                           */
 /*       nlist = 1                                                              */      // reduct(i) = 0.0d0                            initprm.f:189   : initialize values of some force field parameters
 /*       list(nlist) = iatom                                                    */      // rdn = reduct(k)                              kvdw.f:68       : process keywords containing van der Waals parameters
 /*       do k = 1, n12(iatom)                                                   */      // read (string,*,err=10,end=10)  rd,ep,rdn     kvdw.f:70       : process keywords containing van der Waals parameters
@@ -197,7 +197,7 @@ namespace HTLib2.Bioinfo
 /*          zi = zred(i)                                                        */      zi = coord_i[2];
 /* c                                                                            */      switch(intertype) {
 /*                                                                              */          case InterType.nbnd:
-/// c     set exclusion coefficients for connected atoms                         */
+/// c     set exclusion coefficients for connected atoms                        */
 /* c                                                                            */              vscale = 1.0;
 /*          do j = 1, n12(i)                                                    */              break;
 /*             vscale(i12(j,i)) = v2scale                                       */          case InterType.i12:
@@ -212,9 +212,9 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(i)                                                    */          default:
 /*             vscale(i15(j,i)) = v5scale                                       */              throw new Exception();
 /*          end do                                                              */      }
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = 1, nvdw                                                     */
 /*             k = ivdw(kk)                                                     */
 /*             kt = jvdw(k)                                                     */
@@ -222,18 +222,18 @@ namespace HTLib2.Bioinfo
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             if (proceed)  proceed = (k .ne. i)                               */
-/// c                                                                            */
-/// c     compute the Hessian elements for this interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the Hessian elements for this interaction                     */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xr = xi - xred(k)                                             */      xr = xi - coord_j[0];
 /*                yr = yi - yred(k)                                             */      yr = yi - coord_j[1];
 /*                zr = zi - zred(k)                                             */      zr = zi - coord_j[2];
 /*                call image (xr,yr,zr)                                         */
 /*                rik2 = xr*xr + yr*yr + zr*zr                                  */      rik2 = xr*xr + yr*yr + zr*zr;
-/// c                                                                            */
-/// c     check for an interaction distance less than the cutoff                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     check for an interaction distance less than the cutoff                */
+/// c                                                                           */
 /*                if (rik2 .le. off2) then                                      */      if (rik2 <= off2) {                             ;// rd = rad(i) + rad(k)        kvdw.f:352  : use combination rules to set pairwise vdw radii sums
 /*                   rv = radmin(kt,it)                                         */          rv =         rmin2_i +   rmin2_j            ;// radmin(i,k) = rd            kvdw.f:354  : use combination rules to set pairwise vdw radii sums
 /*                   eps = epsilon(kt,it)                                       */          eps = sqrt(epsilon_i) * sqrt(epsilon_j)     ;// seps(i) = sqrt(eps(i))      kvdw.f:321  : get the vdw radii and well depths for each atom type
@@ -247,9 +247,9 @@ namespace HTLib2.Bioinfo
 /*                   p12 = p6 * p6                                              */          p12 = p6 * p6                               ;// epsilon4(i,k) = ep          kvdw.f:441  : use combination rules to set pairwise 1-4 well depths
 /*                   de = eps * (p12-p6) * (-12.0d0/rik)                        */          de = eps * (p12-p6) * (-12.0/rik)           ;
 /*                   d2e = eps * (13.0d0*p12-7.0d0*p6) * (12.0d0/rik2)          */          d2e = eps * (13.0*p12-7.0*p6) * (12.0/rik2) ;
-/// c                                                                            */
-/// c     use energy switching if near the cutoff distance                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use energy switching if near the cutoff distance                      */
+/// c                                                                           */
 /*                   if (rik2 .gt. cut2) then                                   */          if (rik2 > cut2) {
 /*                      e = eps * (p12-2.0d0*p6)                                */             e = eps * (p12-2.0*p6)                     ;
 /*                      rik3 = rik2 * rik                                       */             rik3 = rik2 * rik                          ;
@@ -264,16 +264,16 @@ namespace HTLib2.Bioinfo
 /*                      d2e = e*d2taper + 2.0d0*de*dtaper + d2e*taper           */             d2e = e*d2taper + 2.0*de*dtaper + d2e*taper;
 /*                      de = e*dtaper + de*taper                                */             de = e*dtaper + de*taper                   ;
 /*                   end if                                                     */          }
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                   if (use_group) then                                        */
 /*                      de = de * fgrp                                          */
 /*                      d2e = d2e * fgrp                                        */
 /*                   end if                                                     */
-/// c                                                                            */
-/// c     get chain rule terms for van der Waals Hessian elements                */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get chain rule terms for van der Waals Hessian elements               */
+/// c                                                                           */
 /*                   de = de / rik                                              */          de = de / rik                ;
 /*                   d2e = (d2e-de) / rik2                                      */          d2e = (d2e-de) / rik2        ;
 /*                   d2edx = d2e * xr                                           */          d2edx = d2e * xr             ;
@@ -288,9 +288,9 @@ namespace HTLib2.Bioinfo
 /*                   term(3,1) = term(1,3)                                      */          term[3-1,1-1] = term[1-1,3-1];
 /*                   term(3,2) = term(2,3)                                      */          term[3-1,2-1] = term[2-1,3-1];
 /*                   term(3,3) = d2edz*zr + de                                  */          term[3-1,3-1] = d2edz*zr + de;
-/// c                                                                            */
-/// c     increment diagonal and off-diagonal Hessian elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment diagonal and off-diagonal Hessian elements                  */
+/// c                                                                           */
 /*                   if (i .eq. iatom) then                                     */          i_hess_j[0,0] -= term[0,0];
 /*                      if (i.eq.iv .and. k.eq.kv) then                         */          i_hess_j[0,1] -= term[0,1];
 /*                         do j = 1, 3                                          */          i_hess_j[0,2] -= term[0,2];
@@ -384,9 +384,9 @@ namespace HTLib2.Bioinfo
 /*                end if                                                        */      }
 /*             end if                                                           */
 /*          end do                                                              */  }
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
@@ -400,14 +400,14 @@ namespace HTLib2.Bioinfo
 /*             vscale(i15(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     for periodic boundary conditions with large cutoffs                    */
-/// c     neighbors must be found by the replicates method                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     for periodic boundary conditions with large cutoffs                   */
+/// c     neighbors must be found by the replicates method                      */
+/// c                                                                           */
 /*       if (.not. use_replica)  return                                         */
-/// c                                                                            */
-/// c     calculate interaction energy with other unit cells                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate interaction energy with other unit cells                    */
+/// c                                                                           */
 /*       do ii = 1, nlist                                                       */
 /*          i = list(ii)                                                        */
 /*          it = jvdw(i)                                                        */
@@ -422,9 +422,9 @@ namespace HTLib2.Bioinfo
 /*          xi = xred(i)                                                        */
 /*          yi = yred(i)                                                        */
 /*          zi = zred(i)                                                        */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = v2scale                                       */
 /*          end do                                                              */
@@ -438,18 +438,18 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(i)                                                    */
 /*             vscale(i15(j,i)) = v5scale                                       */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = 1, nvdw                                                     */
 /*             k = ivdw(kk)                                                     */
 /*             kt = jvdw(k)                                                     */
 /*             kv = ired(k)                                                     */
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
-/// c                                                                            */
-/// c     compute the Hessian elements for this interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the Hessian elements for this interaction                     */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                do jcell = 2, ncell                                           */
 /*                   xr = xi - xred(k)                                          */
@@ -457,9 +457,9 @@ namespace HTLib2.Bioinfo
 /*                   zr = zi - zred(k)                                          */
 /*                   call imager (xr,yr,zr,jcell)                               */
 /*                   rik2 = xr*xr + yr*yr + zr*zr                               */
-/// c                                                                            */
-/// c     check for an interaction distance less than the cutoff                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     check for an interaction distance less than the cutoff                */
+/// c                                                                           */
 /*                   if (rik2 .le. off2) then                                   */
 /*                      rv = radmin(kt,it)                                      */
 /*                      eps = epsilon(kt,it)                                    */
@@ -477,9 +477,9 @@ namespace HTLib2.Bioinfo
 /*                      p12 = p6 * p6                                           */
 /*                      de = eps * (p12-p6) * (-12.0d0/rik)                     */
 /*                      d2e = eps * (13.0d0*p12-7.0d0*p6) * (12.0d0/rik2)       */
-/// c                                                                            */
-/// c     use energy switching if near the cutoff distance                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use energy switching if near the cutoff distance                      */
+/// c                                                                           */
 /*                      if (rik2 .gt. cut2) then                                */
 /*                         e = eps * (p12-2.0d0*p6)                             */
 /*                         rik3 = rik2 * rik                                    */
@@ -494,16 +494,16 @@ namespace HTLib2.Bioinfo
 /*                         d2e = e*d2taper + 2.0d0*de*dtaper + d2e*taper        */
 /*                         de = e*dtaper + de*taper                             */
 /*                      end if                                                  */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                      if (use_group) then                                     */
 /*                         de = de * fgrp                                       */
 /*                         d2e = d2e * fgrp                                     */
 /*                      end if                                                  */
-/// c                                                                            */
-/// c     get chain rule terms for van der Waals Hessian elements                */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get chain rule terms for van der Waals Hessian elements               */
+/// c                                                                           */
 /*                      de = de / rik                                           */
 /*                      d2e = (d2e-de) / rik2                                   */
 /*                      d2edx = d2e * xr                                        */
@@ -518,9 +518,9 @@ namespace HTLib2.Bioinfo
 /*                      term(3,1) = term(1,3)                                   */
 /*                      term(3,2) = term(2,3)                                   */
 /*                      term(3,3) = d2edz*zr + de                               */
-/// c                                                                            */
-/// c     increment diagonal and off-diagonal Hessian elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment diagonal and off-diagonal Hessian elements                  */
+/// c                                                                           */
 /*                      if (i .eq. iatom) then                                  */
 /*                         if (i.eq.iv .and. k.eq.kv) then                      */
 /*                            do j = 1, 3                                       */
@@ -636,9 +636,9 @@ namespace HTLib2.Bioinfo
 /*                end do                                                        */
 /*             end if                                                           */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
@@ -652,60 +652,60 @@ namespace HTLib2.Bioinfo
 /*             vscale(i15(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (iv14)                                                      */
 /*       deallocate (vscale)                                                    */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     #################################################################      */
-/// c     ##                                                             ##      */
-/// c     ##  subroutine elj2b  --  Lennard-Jones Hessian for smoothing  ##      */
-/// c     ##                                                             ##      */
-/// c     #################################################################      */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "elj2b" calculates the Lennard-Jones 6-12 van der Waals second         */
-/// c     derivatives via a Gaussian approximation for use with potential        */
-/// c     energy smoothing                                                       */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     #################################################################     */
+/// c     ##                                                             ##     */
+/// c     ##  subroutine elj2b  --  Lennard-Jones Hessian for smoothing  ##     */
+/// c     ##                                                             ##     */
+/// c     #################################################################     */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "elj2b" calculates the Lennard-Jones 6-12 van der Waals second        */
+/// c     derivatives via a Gaussian approximation for use with potential       */
+/// c     energy smoothing                                                      */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine elj2b (i)                                                   */
 /*       use math                                                               */
 /*       use vdwpot                                                             */
 /*       implicit none                                                          */
 /*       integer i                                                              */
-/// c                                                                            */
-/// c                                                                            */
-/// c     set coefficients for a two-Gaussian fit to Lennard-Jones               */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     set coefficients for a two-Gaussian fit to Lennard-Jones              */
+/// c                                                                           */
 /*       ngauss = 2                                                             */
 /*       igauss(1,1) = 14487.1d0                                                */
 /*       igauss(2,1) = 9.05148d0 * twosix**2                                    */
 /*       igauss(1,2) = -5.55338d0                                               */
 /*       igauss(2,2) = 1.22536d0 * twosix**2                                    */
-/// c                                                                            */
-/// c     compute Gaussian approximation to Lennard-Jones potential              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute Gaussian approximation to Lennard-Jones potential             */
+/// c                                                                           */
 /*       call egauss2 (i)                                                       */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###############################################################        */
-/// c     ##                                                           ##        */
-/// c     ##  subroutine elj2c  --  Lennard-Jones Hessian for stophat  ##        */
-/// c     ##                                                           ##        */
-/// c     ###############################################################        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "elj2c" calculates the Lennard-Jones 6-12 van der Waals second         */
-/// c     derivatives for use with stophat potential energy smoothing            */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###############################################################       */
+/// c     ##                                                           ##       */
+/// c     ##  subroutine elj2c  --  Lennard-Jones Hessian for stophat  ##       */
+/// c     ##                                                           ##       */
+/// c     ###############################################################       */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "elj2c" calculates the Lennard-Jones 6-12 van der Waals second        */
+/// c     derivatives for use with stophat potential energy smoothing           */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine elj2c (iatom)                                               */
 /*       use atomid                                                             */
 /*       use atoms                                                              */
@@ -744,22 +744,22 @@ namespace HTLib2.Bioinfo
 /*       real*8 term(3,3)                                                       */
 /*       real*8, allocatable :: vscale(:)                                       */
 /*       logical proceed                                                        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     perform dynamic allocation of some local arrays                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     perform dynamic allocation of some local arrays                       */
+/// c                                                                           */
 /*       allocate (iv14(n))                                                     */
 /*       allocate (vscale(n))                                                   */
-/// c                                                                            */
-/// c     set arrays needed to scale connected atom interactions                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set arrays needed to scale connected atom interactions                */
+/// c                                                                           */
 /*       do i = 1, n                                                            */
 /*          vscale(i) = 1.0d0                                                   */
 /*          iv14(i) = 0                                                         */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     check to see if the atom of interest is a vdw site                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     check to see if the atom of interest is a vdw site                    */
+/// c                                                                           */
 /*       nlist = 0                                                              */
 /*       do k = 1, nvdw                                                         */
 /*          if (ivdw(k) .eq. iatom) then                                        */
@@ -770,9 +770,9 @@ namespace HTLib2.Bioinfo
 /*       end do                                                                 */
 /*       return                                                                 */
 /*    10 continue                                                               */
-/// c                                                                            */
-/// c     apply any reduction factor to the atomic coordinates                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     apply any reduction factor to the atomic coordinates                  */
+/// c                                                                           */
 /*       do k = 1, nvdw                                                         */
 /*          i = ivdw(k)                                                         */
 /*          iv = ired(i)                                                        */
@@ -781,9 +781,9 @@ namespace HTLib2.Bioinfo
 /*          yred(i) = rdn*(y(i)-y(iv)) + y(iv)                                  */
 /*          zred(i) = rdn*(z(i)-z(iv)) + z(iv)                                  */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     determine the atoms involved via reduction factors                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     determine the atoms involved via reduction factors                    */
+/// c                                                                           */
 /*       nlist = 1                                                              */
 /*       list(nlist) = iatom                                                    */
 /*       do k = 1, n12(iatom)                                                   */
@@ -793,9 +793,9 @@ namespace HTLib2.Bioinfo
 /*             list(nlist) = i                                                  */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     set the extent of smoothing to be performed                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the extent of smoothing to be performed                           */
+/// c                                                                           */
 /*       width = deform * diffv                                                 */
 /*       width2 = width * width                                                 */
 /*       width3 = width2 * width                                                */
@@ -804,9 +804,9 @@ namespace HTLib2.Bioinfo
 /*       width6 = width3 * width3                                               */
 /*       width7 = width3 * width4                                               */
 /*       width8 = width4 * width4                                               */
-/// c                                                                            */
-/// c     find van der Waals Hessian elements for involved atoms                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find van der Waals Hessian elements for involved atoms                */
+/// c                                                                           */
 /*       do ii = 1, nlist                                                       */
 /*          i = list(ii)                                                        */
 /*          it = jvdw(i)                                                        */
@@ -821,9 +821,9 @@ namespace HTLib2.Bioinfo
 /*          xi = xred(i)                                                        */
 /*          yi = yred(i)                                                        */
 /*          zi = zred(i)                                                        */
-/// c                                                                            */
-/// c     set exclusion coefficients for connected atoms                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set exclusion coefficients for connected atoms                        */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = v2scale                                       */
 /*          end do                                                              */
@@ -837,9 +837,9 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(i)                                                    */
 /*             vscale(i15(j,i)) = v5scale                                       */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = 1, nvdw                                                     */
 /*             k = ivdw(kk)                                                     */
 /*             kt = jvdw(k)                                                     */
@@ -847,9 +847,9 @@ namespace HTLib2.Bioinfo
 /*             proceed = .true.                                                 */
 /*             if (use_group)  call groups (proceed,fgrp,i,k,0,0,0,0)           */
 /*             if (proceed)  proceed = (k .ne. i)                               */
-/// c                                                                            */
-/// c     compute the Hessian elements for this interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the Hessian elements for this interaction                     */
+/// c                                                                           */
 /*             if (proceed) then                                                */
 /*                xr = xi - xred(k)                                             */
 /*                yr = yi - yred(k)                                             */
@@ -872,9 +872,9 @@ namespace HTLib2.Bioinfo
 /*                rik8 = rik4 * rik4                                            */
 /*                denom = rik * (rik+2.0d0*width)                               */
 /*                denom = denom**10                                             */
-/// c                                                                            */
-/// c     transform the potential function via smoothing                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     transform the potential function via smoothing                        */
+/// c                                                                           */
 /*                de = rik5 * (5.0d0*rik8 + 65.0d0*rik7*width                   */
 /*      &                 + 360.0d0*rik6*width2 + 1100.0d0*rik5*width3          */
 /*      &                 + 2000.0d0*rik4*width4 + 2160.0d0*rik3*width5         */
@@ -896,16 +896,16 @@ namespace HTLib2.Bioinfo
 /*      &                  + 1280.0d0*width8)                                   */
 /*                d2e = -12.0d0*p6*eps*d2e                                      */
 /*      &                  / (5.0d0*denom*rik*(rik+2.0d0*width))                */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*                if (use_group) then                                           */
 /*                   de = de * fgrp                                             */
 /*                   d2e = d2e * fgrp                                           */
 /*                end if                                                        */
-/// c                                                                            */
-/// c     get chain rule terms for van der Waals Hessian elements                */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get chain rule terms for van der Waals Hessian elements               */
+/// c                                                                           */
 /*                de = de / rik                                                 */
 /*                d2e = (d2e-de) / rik2                                         */
 /*                d2edx = d2e * xr                                              */
@@ -920,9 +920,9 @@ namespace HTLib2.Bioinfo
 /*                term(3,1) = term(1,3)                                         */
 /*                term(3,2) = term(2,3)                                         */
 /*                term(3,3) = d2edz*zr + de                                     */
-/// c                                                                            */
-/// c     increment diagonal and off-diagonal Hessian elements                   */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment diagonal and off-diagonal Hessian elements                  */
+/// c                                                                           */
 /*                if (i .eq. iatom) then                                        */
 /*                   if (i.eq.iv .and. k.eq.kv) then                            */
 /*                      do j = 1, 3                                             */
@@ -1015,9 +1015,9 @@ namespace HTLib2.Bioinfo
 /*                end if                                                        */
 /*             end if                                                           */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     reset exclusion coefficients for connected atoms                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     reset exclusion coefficients for connected atoms                      */
+/// c                                                                           */
 /*          do j = 1, n12(i)                                                    */
 /*             vscale(i12(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
@@ -1031,9 +1031,9 @@ namespace HTLib2.Bioinfo
 /*             vscale(i15(j,i)) = 1.0d0                                         */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform deallocation of some local arrays                              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform deallocation of some local arrays                             */
+/// c                                                                           */
 /*       deallocate (iv14)                                                      */
 /*       deallocate (vscale)                                                    */
 /*       return                                                                 */

@@ -21,30 +21,30 @@ namespace HTLib2.Bioinfo
                 watfour(coord_o, coord_h1, coord_h2, oterm, hterm, ref coord_m);
                 return coord_m;
             }
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###################################################                    */
-/// c     ##  COPYRIGHT (C)  2025  by  Jay William Ponder  ##                    */
-/// c     ##              All Rights Reserved              ##                    */
-/// c     ###################################################                    */
-/// c                                                                            */
-/// c     ################################################################       */
-/// c     ##                                                            ##       */
-/// c     ##  subroutine settle  --  SETTLE distance constraint method  ##       */
-/// c     ##                                                            ##       */
-/// c     ################################################################       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "settle" implements the SETTLE algorithm by correcting atomic          */
-/// c     positions to maintain rigid three-site water models                    */
-/// c                                                                            */
-/// c     literature reference:                                                  */
-/// c                                                                            */
-/// c     S. Miyamoto and P. A. Kollman, "SETTLE: An Analytical Version          */
-/// c     of the SHAKE and RATTLE Algorithm for Rigid Water Models",             */
-/// c     Journal of Computational Chemistry, 13, 952-962 (1992)                 */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  2025  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     ################################################################      */
+/// c     ##                                                            ##      */
+/// c     ##  subroutine settle  --  SETTLE distance constraint method  ##      */
+/// c     ##                                                            ##      */
+/// c     ################################################################      */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "settle" implements the SETTLE algorithm by correcting atomic         */
+/// c     positions to maintain rigid three-site water models                   */
+/// c                                                                           */
+/// c     literature reference:                                                 */
+/// c                                                                           */
+/// c     S. Miyamoto and P. A. Kollman, "SETTLE: An Analytical Version         */
+/// c     of the SHAKE and RATTLE Algorithm for Rigid Water Models",            */
+/// c     Journal of Computational Chemistry, 13, 952-962 (1992)                */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine settle (dt,xold,yold,zold)                                  */
 /*       use atomid                                                             */
 /*       use atoms                                                              */
@@ -91,21 +91,21 @@ namespace HTLib2.Bioinfo
 /*       real*8 xold(*)                                                         */
 /*       real*8 yold(*)                                                         */
 /*       real*8 zold(*)                                                         */
-/// c                                                                            */
-/// c                                                                            */
-/// c     check for prior allocation of atomic velocities                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     check for prior allocation of atomic velocities                       */
+/// c                                                                           */
 /*       if (.not. allocated(v))  allocate (v(0,0))                             */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(nwat,iwat,kwat,mass,                  */
 /* !$OMP& x,y,z,xold,yold,zold,dt)                                              */
 /* !$OMP& shared(v)                                                             */
 /* !$OMP DO reduction(+:v)                                                      */
-/// c                                                                            */
-/// c     get coordinates, masses and geometric parameters                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get coordinates, masses and geometric parameters                      */
+/// c                                                                           */
 /*       do i = 1, nwat                                                         */
 /*          ia = iwat(1,i)                                                      */
 /*          ib = iwat(2,i)                                                      */
@@ -120,9 +120,9 @@ namespace HTLib2.Bioinfo
 /*          rc2 = kwat(2,i)                                                     */
 /*          rc = 0.5d0 * rc2                                                    */
 /*          rhh2 = rc2 * rc2                                                    */
-/// c                                                                            */
-/// c     store current coordinates needed for velocity correction               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     store current coordinates needed for velocity correction              */
+/// c                                                                           */
 /*          xia0 = x(ia)                                                        */
 /*          yia0 = y(ia)                                                        */
 /*          zia0 = z(ia)                                                        */
@@ -132,9 +132,9 @@ namespace HTLib2.Bioinfo
 /*          xic0 = x(ic)                                                        */
 /*          yic0 = y(ic)                                                        */
 /*          zic0 = z(ic)                                                        */
-/// c                                                                            */
-/// c     find prior interatomic vectors and center of mass                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find prior interatomic vectors and center of mass                     */
+/// c                                                                           */
 /*          xb0 = xold(ib) - xold(ia)                                           */
 /*          yb0 = yold(ib) - yold(ia)                                           */
 /*          zb0 = zold(ib) - zold(ia)                                           */
@@ -153,9 +153,9 @@ namespace HTLib2.Bioinfo
 /*          xc1 = x(ic) - xcom                                                  */
 /*          yc1 = y(ic) - ycom                                                  */
 /*          zc1 = z(ic) - zcom                                                  */
-/// c                                                                            */
-/// c     compute axes and rotation matrix for alternative frame                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute axes and rotation matrix for alternative frame                */
+/// c                                                                           */
 /*          xaksz = yb0*zc0 - zb0*yc0                                           */
 /*          yaksz = zb0*xc0 - xb0*zc0                                           */
 /*          zaksz = xb0*yc0 - yb0*xc0                                           */
@@ -188,9 +188,9 @@ namespace HTLib2.Bioinfo
 /*          xc1d = rot11*xc1 + rot21*yc1 + rot31*zc1                            */
 /*          yc1d = rot12*xc1 + rot22*yc1 + rot32*zc1                            */
 /*          zc1d = rot13*xc1 + rot23*yc1 + rot33*zc1                            */
-/// c                                                                            */
-/// c     transform via rotation about Y' (phi) and X' axis (psi)                */
-/// c                                                                            */
+/// c                                                                           */
+/// c     transform via rotation about Y' (phi) and X' axis (psi)               */
+/// c                                                                           */
 /*          sinphi = za1d / ra                                                  */
 /*          cosphi = sqrt(1.0d0 - sinphi*sinphi)                                */
 /*          sinpsi = (zb1d-zc1d) / (rc2*cosphi)                                 */
@@ -202,9 +202,9 @@ namespace HTLib2.Bioinfo
 /*          xb2d2 = xb2d * xb2d                                                 */
 /*          xb2d = -0.5d0 * sqrt(rhh2 - (yb2d-yc2d)*(yb2d-yc2d)                 */
 /*      &                          - (zb1d-zc1d)*(zb1d-zc1d))                   */
-/// c                                                                            */
-/// c    transform via a rotation about the Z' axis (theta)                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c    transform via a rotation about the Z' axis (theta)                     */
+/// c                                                                           */
 /*          alpa = (xb2d*(xb0d-xc0d) + yb0d*yb2d + yc0d*yc2d)                   */
 /*          beta = (xb2d*(yc0d-yb0d) + xb0d*yb2d + xc0d*yc2d)                   */
 /*          gama = xb0d*yb1d - xb1d*yb0d + xc0d*yc1d - xc1d*yc0d                */
@@ -220,9 +220,9 @@ namespace HTLib2.Bioinfo
 /*          xc3d = -xb2d*costheta - yc2d*sintheta                               */
 /*          yc3d = -xb2d*sintheta + yc2d*costheta                               */
 /*          zc3d = zc1d                                                         */
-/// c                                                                            */
-/// c     translate and rotate back into original coordinate frame               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     translate and rotate back into original coordinate frame              */
+/// c                                                                           */
 /*          x(ia) = xcom + rot11*xa3d + rot12*ya3d + rot13*za3d                 */
 /*          y(ia) = ycom + rot21*xa3d + rot22*ya3d + rot23*za3d                 */
 /*          z(ia) = zcom + rot31*xa3d + rot32*ya3d + rot33*za3d                 */
@@ -232,9 +232,9 @@ namespace HTLib2.Bioinfo
 /*          x(ic) = xcom + rot11*xc3d + rot12*yc3d + rot13*zc3d                 */
 /*          y(ic) = ycom + rot21*xc3d + rot22*yc3d + rot23*zc3d                 */
 /*          z(ic) = zcom + rot31*xc3d + rot32*yc3d + rot33*zc3d                 */
-/// c                                                                            */
-/// c     use velocity correction derived from position movement                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use velocity correction derived from position movement                */
+/// c                                                                           */
 /*          if (dt .ne. 0.0d0) then                                             */
 /*             v(1,ia) = v(1,ia) + (x(ia)-xia0)/dt                              */
 /*             v(2,ia) = v(2,ia) + (y(ia)-yia0)/dt                              */
@@ -247,33 +247,33 @@ namespace HTLib2.Bioinfo
 /*             v(3,ic) = v(3,ic) + (z(ic)-zic0)/dt                              */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
-/// c                                                                            */
-/// c     set position and velocity for four-site water extra sites              */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set position and velocity for four-site water extra sites             */
+/// c                                                                           */
 /*       if (nwat4 .ne. 0) then                                                 */
 /*          call watfour (dt)                                                   */
 /*       end if                                                                 */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ################################################################       */
-/// c     ##                                                            ##       */
-/// c     ##  subroutine settle2  --  SETTLE atom velocity corrections  ##       */
-/// c     ##                                                            ##       */
-/// c     ################################################################       */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "settle2" implements the second portion of the SETTLE algorithm        */
-/// c     by correcting the full-step velocities in order to maintain            */
-/// c     rigid three-site water models                                          */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ################################################################      */
+/// c     ##                                                            ##      */
+/// c     ##  subroutine settle2  --  SETTLE atom velocity corrections  ##      */
+/// c     ##                                                            ##      */
+/// c     ################################################################      */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "settle2" implements the second portion of the SETTLE algorithm       */
+/// c     by correcting the full-step velocities in order to maintain           */
+/// c     rigid three-site water models                                         */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine settle2 (dt)                                                */
 /*       use atomid                                                             */
 /*       use atoms                                                              */
@@ -305,16 +305,16 @@ namespace HTLib2.Bioinfo
 /*       real*8 tax,tay,taz                                                     */
 /*       real*8 tbx,tby,tbz                                                     */
 /*       real*8 tcx,tcy,tcz                                                     */
-/// c                                                                            */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(n,nwat,iwat,mass,x,y,z,v,dt)          */
 /* !$OMP& shared(vir)                                                           */
 /* !$OMP DO reduction(+:vir)                                                    */
-/// c                                                                            */
-/// c     find atoms in the molecule and mass combinations                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find atoms in the molecule and mass combinations                      */
+/// c                                                                           */
 /*       do i = 1, nwat                                                         */
 /*          ia = iwat(1,i)                                                      */
 /*          ib = iwat(2,i)                                                      */
@@ -329,9 +329,9 @@ namespace HTLib2.Bioinfo
 /*          mhmhh = mh * mhh                                                    */
 /*          momhh = mo * mhh                                                    */
 /*          mohmoh = moh * moh                                                  */
-/// c                                                                            */
-/// c     determine the normalized interactomic vectors                          */
-/// c                                                                            */
+/// c                                                                           */
+/// c     determine the normalized interactomic vectors                         */
+/// c                                                                           */
 /*          xab = x(ib) - x(ia)                                                 */
 /*          yab = y(ib) - y(ia)                                                 */
 /*          zab = z(ib) - z(ia)                                                 */
@@ -353,15 +353,15 @@ namespace HTLib2.Bioinfo
 /*          xca = xca / norm                                                    */
 /*          yca = yca / norm                                                    */
 /*          zca = zca / norm                                                    */
-/// c                                                                            */
-/// c     compute angle cosines between interatomic vectors                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute angle cosines between interatomic vectors                     */
+/// c                                                                           */
 /*          cosa = -xab*xca - yab*yca - zab*zca                                 */
 /*          cosb = -xbc*xab - ybc*yab - zbc*zab                                 */
 /*          cosc = -xca*xbc - yca*ybc - zca*zbc                                 */
-/// c                                                                            */
-/// c     find velocity difference vectors between adjacent atoms                */
-/// c                                                                            */
+/// c                                                                           */
+/// c     find velocity difference vectors between adjacent atoms               */
+/// c                                                                           */
 /*          xvab = v(1,ib) - v(1,ia)                                            */
 /*          yvab = v(2,ib) - v(2,ia)                                            */
 /*          zvab = v(3,ib) - v(3,ia)                                            */
@@ -371,15 +371,15 @@ namespace HTLib2.Bioinfo
 /*          xvca = v(1,ia) - v(1,ic)                                            */
 /*          yvca = v(2,ia) - v(2,ic)                                            */
 /*          zvca = v(3,ia) - v(3,ic)                                            */
-/// c                                                                            */
-/// c     get dot product of interatomic and velocity vectors                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     get dot product of interatomic and velocity vectors                   */
+/// c                                                                           */
 /*          vabab = xvab*xab + yvab*yab + zvab*zab                              */
 /*          vbcbc = xvbc*xbc + yvbc*ybc + zvbc*zbc                              */
 /*          vcaca = xvca*xca + yvca*yca + zvca*zca                              */
-/// c                                                                            */
-/// c    intermediates for velocity constraint corrections                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c    intermediates for velocity constraint corrections                      */
+/// c                                                                           */
 /*          abmc = mh*cosa*cosb - moh*cosc                                      */
 /*          bcma = mo*cosb*cosc - mhh*cosa                                      */
 /*          camb = mh*cosc*cosa - moh*cosb                                      */
@@ -389,9 +389,9 @@ namespace HTLib2.Bioinfo
 /*          tca = vcaca*(mohoh-mo*cosb*cosb) + vabab*bcma + vbcbc*abmc          */
 /*          denom = 2.0d0*mohmoh + momhh*cosa*cosb*cosc                         */
 /*      &              - mhmhh*cosa*cosa - momoh*(cosb*cosb+cosc*cosc)          */
-/// c                                                                            */
-/// c     construct the velocity constraint correction components                */
-/// c                                                                            */
+/// c                                                                           */
+/// c     construct the velocity constraint correction components               */
+/// c                                                                           */
 /*          dvax = (xab*tab-xca*tca)*mh / denom                                 */
 /*          dvay = (yab*tab-yca*tca)*mh / denom                                 */
 /*          dvaz = (zab*tab-zca*tca)*mh / denom                                 */
@@ -401,9 +401,9 @@ namespace HTLib2.Bioinfo
 /*          dvcx = (xca*tca*mo-xbc*tbc) / denom                                 */
 /*          dvcy = (yca*tca*mo-ybc*tbc) / denom                                 */
 /*          dvcz = (zca*tca*mo-zbc*tbc) / denom                                 */
-/// c                                                                            */
-/// c     modify velocity components with constraint corrections                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     modify velocity components with constraint corrections                */
+/// c                                                                           */
 /*          v(1,ia) = v(1,ia) + dvax                                            */
 /*          v(2,ia) = v(2,ia) + dvay                                            */
 /*          v(3,ia) = v(3,ia) + dvaz                                            */
@@ -413,9 +413,9 @@ namespace HTLib2.Bioinfo
 /*          v(1,ic) = v(1,ic) + dvcx                                            */
 /*          v(2,ic) = v(2,ic) + dvcy                                            */
 /*          v(3,ic) = v(3,ic) + dvcz                                            */
-/// c                                                                            */
-/// c     increment the internal virial tensor components                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the internal virial tensor components                       */
+/// c                                                                           */
 /*          vterm = -2.0d0 / (dt*ekcal)                                         */
 /*          tax = vterm * x(ia) * mo                                            */
 /*          tay = vterm * y(ia) * mo                                            */
@@ -436,27 +436,27 @@ namespace HTLib2.Bioinfo
 /*          vir(2,3) = vir(2,3) + tay*dvaz + tby*dvbz + tcy*dvcz                */
 /*          vir(3,3) = vir(3,3) + taz*dvaz + tbz*dvbz + tcz*dvcz                */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     #################################################################      */
-/// c     ##                                                             ##      */
-/// c     ##  subroutine settleg  --  SETTLE gradient vector correction  ##      */
-/// c     ##                                                             ##      */
-/// c     #################################################################      */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "settleg" modifies the gradient to remove components along any         */
-/// c     holonomic distance contraints for rigid three-site water using         */
-/// c     a variant of the SETTLE algorithm                                      */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     #################################################################     */
+/// c     ##                                                             ##     */
+/// c     ##  subroutine settleg  --  SETTLE gradient vector correction  ##     */
+/// c     ##                                                             ##     */
+/// c     #################################################################     */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "settleg" modifies the gradient to remove components along any        */
+/// c     holonomic distance contraints for rigid three-site water using        */
+/// c     a variant of the SETTLE algorithm                                     */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine settleg (derivs)                                            */
 /*       use atoms                                                              */
 /*       use freeze                                                             */
@@ -473,15 +473,15 @@ namespace HTLib2.Bioinfo
 /*       real*8 c3o(3),c3h1(3),c3h2(3)                                          */
 /*       real*8 a(3,3),b(3),p(3)                                                */
 /*       real*8 derivs(3,*)                                                     */
-/// c                                                                            */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(nwat,iwat,x,y,z,derivs)               */
 /* !$OMP DO                                                                     */
-/// c                                                                            */
-/// c     determine the atom numbers and interactomic vectors                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     determine the atom numbers and interactomic vectors                   */
+/// c                                                                           */
 /*       do i = 1, nwat                                                         */
 /*          ia = iwat(1,i)                                                      */
 /*          ib = iwat(2,i)                                                      */
@@ -495,9 +495,9 @@ namespace HTLib2.Bioinfo
 /*          r3x = x(ic) - x(ib)                                                 */
 /*          r3y = y(ic) - y(ib)                                                 */
 /*          r3z = z(ic) - z(ib)                                                 */
-/// c                                                                            */
-/// c     construct the vectors for each of the constraints                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     construct the vectors for each of the constraints                     */
+/// c                                                                           */
 /*          c1o(1) = -2.0d0 * r1x                                               */
 /*          c1o(2) = -2.0d0 * r1y                                               */
 /*          c1o(3) = -2.0d0 * r1z                                               */
@@ -525,9 +525,9 @@ namespace HTLib2.Bioinfo
 /*          c3h2(1) = 2.0d0 * r3x                                               */
 /*          c3h2(2) = 2.0d0 * r3y                                               */
 /*          c3h2(3) = 2.0d0 * r3z                                               */
-/// c                                                                            */
-/// c     build the individual element of the constraint matrix                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     build the individual element of the constraint matrix                 */
+/// c                                                                           */
 /*          a(1,1) = c1o(1)*c1o(1) + c1o(2)*c1o(2)                              */
 /*      &               + c1o(3)*c1o(3) + c1h1(1)*c1h1(1)                       */
 /*      &               + c1h1(2)*c1h1(2) + c1h1(3)*c1h1(3)                     */
@@ -555,9 +555,9 @@ namespace HTLib2.Bioinfo
 /*          a(3,3) = c3h1(1)*c3h1(1) + c3h1(2)*c3h1(2)                          */
 /*      &               + c3h1(3)*c3h1(3) + c3h2(1)*c3h2(1)                     */
 /*      &               + c3h2(2)*c3h2(2) + c3h2(3)*c3h2(3)                     */
-/// c                                                                            */
-/// c     copy the current gradient values into local variables                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     copy the current gradient values into local variables                 */
+/// c                                                                           */
 /*          gxO = -derivs(1,ia)                                                 */
 /*          gyO = -derivs(2,ia)                                                 */
 /*          gzO = -derivs(3,ia)                                                 */
@@ -567,9 +567,9 @@ namespace HTLib2.Bioinfo
 /*          gx2 = -derivs(1,ic)                                                 */
 /*          gy2 = -derivs(2,ic)                                                 */
 /*          gz2 = -derivs(3,ic)                                                 */
-/// c                                                                            */
-/// c     evaluate the constraint-gradient dot product sums                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     evaluate the constraint-gradient dot product sums                     */
+/// c                                                                           */
 /*          b(1) = c1o(1)*gxO + c1o(2)*gyO + c1o(3)*gzO                         */
 /*      &             + c1h1(1)*gx1 + c1h1(2)*gy1 + c1h1(3)*gz1                 */
 /*      &             + c1h2(1)*gx2 + c1h2(2)*gy2 + c1h2(3)*gz2                 */
@@ -579,13 +579,13 @@ namespace HTLib2.Bioinfo
 /*          b(3) = c3o(1)*gxO + c3o(2)*gyO + c3o(3)*gzO                         */
 /*      &             + c3h1(1)*gx1 + c3h1(2)*gy1 + c3h1(3)*gz1                 */
 /*      &             + c3h2(1)*gx2 + c3h2(2)*gy2 + c3h2(3)*gz2                 */
-/// c                                                                            */
-/// c     use a 3x3 Gaussian elimination to solve A * p = b                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     use a 3x3 Gaussian elimination to solve A * p = b                     */
+/// c                                                                           */
 /*          call solve3 (a,b,p)                                                 */
-/// c                                                                            */
-/// c     gradient correction to remove projection on constraints                */
-/// c                                                                            */
+/// c                                                                           */
+/// c     gradient correction to remove projection on constraints               */
+/// c                                                                           */
 /*          derivs(1,ia) = derivs(1,ia) + p(1)*c1o(1)                           */
 /*      &                     + p(2)*c2o(1) + p(3)*c3o(1)                       */
 /*          derivs(2,ia) = derivs(2,ia) + p(1)*c1o(2)                           */
@@ -606,31 +606,31 @@ namespace HTLib2.Bioinfo
 /*      &                     + p(2)*c2h2(3) + p(3)*c3h2(3)                     */
 /*                                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ##################################################################     */
-/// c     ##                                                              ##     */
-/// c     ##  subroutine solve3  --  3x3 Gaussian elimination with pivot  ##     */
-/// c     ##                                                              ##     */
-/// c     ##################################################################     */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "solve3" uses 3x3 Gaussian elimination with pivoting to solve          */
-/// c     A * p = b as a utility to find gradient corrections for rigid          */
-/// c     three-site water models under the SETTLE algorithm                     */
-/// c                                                                            */
-/// c     note the inputs "a" and "b" are overwritten, and must be saved         */
-/// c     upon entering this routine if needed upon return; the solution         */
-/// c     is returned in "p"                                                     */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ##################################################################    */
+/// c     ##                                                              ##    */
+/// c     ##  subroutine solve3  --  3x3 Gaussian elimination with pivot  ##    */
+/// c     ##                                                              ##    */
+/// c     ##################################################################    */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "solve3" uses 3x3 Gaussian elimination with pivoting to solve         */
+/// c     A * p = b as a utility to find gradient corrections for rigid         */
+/// c     three-site water models under the SETTLE algorithm                    */
+/// c                                                                           */
+/// c     note the inputs "a" and "b" are overwritten, and must be saved        */
+/// c     upon entering this routine if needed upon return; the solution        */
+/// c     is returned in "p"                                                    */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine solve3 (a,b,p)                                              */
 /*       implicit none                                                          */
 /*       integer i,j,k                                                          */
@@ -640,10 +640,10 @@ namespace HTLib2.Bioinfo
 /*       real*8 a(3,3)                                                          */
 /*       real*8 eps,amax                                                        */
 /*       real*8 swap,factor                                                     */
-/// c                                                                            */
-/// c                                                                            */
-/// c     use Gaussian elimination with partial pivoting                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     use Gaussian elimination with partial pivoting                        */
+/// c                                                                           */
 /*       eps = 0.00000001d0                                                     */
 /*       do k = 1, 2                                                            */
 /*          pivot = k                                                           */
@@ -654,9 +654,9 @@ namespace HTLib2.Bioinfo
 /*                pivot = i                                                     */
 /*             end if                                                           */
 /*          end do                                                              */
-/// c                                                                            */
-/// c     swap rows k and pivot in the "a" matrix and "b" vector                 */
-/// c                                                                            */
+/// c                                                                           */
+/// c     swap rows k and pivot in the "a" matrix and "b" vector                */
+/// c                                                                           */
 /*          if (pivot .ne. k) then                                              */
 /*             do j = k, 3                                                      */
 /*                swap = a(k,j)                                                 */
@@ -667,18 +667,18 @@ namespace HTLib2.Bioinfo
 /*             b(k) = b(pivot)                                                  */
 /*             b(pivot) = swap                                                  */
 /*          end if                                                              */
-/// c                                                                            */
-/// c     if small pivot, then near singular and use zero solution               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     if small pivot, then near singular and use zero solution              */
+/// c                                                                           */
 /*          if (abs(a(k,k)) .lt. eps) then                                      */
 /*             p(1) = 0.0d0                                                     */
 /*             p(2) = 0.0d0                                                     */
 /*             p(3) = 0.0d0                                                     */
 /*             return                                                           */
 /*          end if                                                              */
-/// c                                                                            */
-/// c     eliminate the row or rows below                                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     eliminate the row or rows below                                       */
+/// c                                                                           */
 /*          do i = k+1, 3                                                       */
 /*             factor = a(i,k) / a(k,k)                                         */
 /*             a(i,k) = 0.0d0                                                   */
@@ -688,9 +688,9 @@ namespace HTLib2.Bioinfo
 /*             b(i) = b(i) - factor*b(k)                                        */
 /*          end do                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     perform the back substitution phase                                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     perform the back substitution phase                                   */
+/// c                                                                           */
 /*       if (abs(a(3,3)) .lt. eps) then                                         */
 /*          p(1) = 0.0d0                                                        */
 /*          p(2) = 0.0d0                                                        */
@@ -702,19 +702,19 @@ namespace HTLib2.Bioinfo
 /*       end if                                                                 */
 /*       return                                                                 */
 /*       end                                                                    */
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###############################################################        */
-/// c     ##                                                           ##        */
-/// c     ##  subroutine watfour  --  set 4-site water extra position  ##        */
-/// c     ##                                                           ##        */
-/// c     ###############################################################        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "watfour" sets the position and zeros the velocity of the              */
-/// c     extra site of rigid planar four-site water molecules                   */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###############################################################       */
+/// c     ##                                                           ##       */
+/// c     ##  subroutine watfour  --  set 4-site water extra position  ##       */
+/// c     ##                                                           ##       */
+/// c     ###############################################################       */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "watfour" sets the position and zeros the velocity of the             */
+/// c     extra site of rigid planar four-site water molecules                  */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine watfour (dt)                                                */  public static void watfour
 /*       use atoms                                                              */      ( double[] coord_o, double[] coord_h1, double[] coord_h2
 /*       use freeze                                                             */      , double oterm, double hterm, ref SVector3 coord_m
@@ -724,15 +724,15 @@ namespace HTLib2.Bioinfo
 /*       integer ia,ib,ic,id                                                    */
 /*       real*8 dt                                                              */
 /*       real*8 oterm,hterm                                                     */
-/// c                                                                            */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(nwat4,iwat4,kwat4,x,y,z,v,dt)         */
 /* !$OMP DO                                                                     */
-/// c                                                                            */
-/// c     set the position of four-site water extra centers                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the position of four-site water extra centers                     */
+/// c                                                                           */
 /*       do i = 1, nwat4                                                        */
 /*          ia = iwat4(1,i)                                                     */
 /*          ib = iwat4(2,i)                                                     */
@@ -749,26 +749,26 @@ namespace HTLib2.Bioinfo
 /*             v(3,id) = 0.0d0                                                  */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
 /*       return                                                                 */
 /*       end                                                                    */  }
-/// c                                                                            */
-/// c                                                                            */
-/// c     #################################################################      */
-/// c     ##                                                             ##      */
-/// c     ##  subroutine watfour2  --  distribute 4-site water gradient  ##      */
-/// c     ##                                                             ##      */
-/// c     #################################################################      */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "watfour2" transfers gradient components on the extra site of          */
-/// c     rigid planar four-site water molecules to the H-O-H atoms              */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     #################################################################     */
+/// c     ##                                                             ##     */
+/// c     ##  subroutine watfour2  --  distribute 4-site water gradient  ##     */
+/// c     ##                                                             ##     */
+/// c     #################################################################     */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "watfour2" transfers gradient components on the extra site of         */
+/// c     rigid planar four-site water molecules to the H-O-H atoms             */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine watfour2 (derivs)                                           */  public static void watfour2
 /*       use freeze                                                             */      ( double oterm, double hterm
 /*       implicit none                                                          */      , ref SVector3 derivs_o, ref SVector3 derivs_h1, ref SVector3 derivs_h2, ref SVector3 derivs_m
@@ -776,15 +776,15 @@ namespace HTLib2.Bioinfo
 /*       integer ia,ib,ic,id                                                    */  {
 /*       real*8 oterm,hterm                                                     */
 /*       real*8 derivs(3,*)                                                     */
-/// c                                                                            */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(nwat4,iwat4,kwat4,derivs)             */
 /* !$OMP DO                                                                     */
-/// c                                                                            */
-/// c     distribute the gradient on four-site water extra centers               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     distribute the gradient on four-site water extra centers              */
+/// c                                                                           */
 /*       do i = 1, nwat4                                                        */
 /*          ia = iwat4(1,i)                                                     */
 /*          ib = iwat4(2,i)                                                     */
@@ -800,9 +800,9 @@ namespace HTLib2.Bioinfo
 /*             derivs(j,id) = 0.0d0                                             */          derivs_m [j] = 0.0;
 /*          end do                                                              */      }
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
 /*       return                                                                 */

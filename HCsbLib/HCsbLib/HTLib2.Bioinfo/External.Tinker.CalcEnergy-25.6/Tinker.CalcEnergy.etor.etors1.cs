@@ -14,24 +14,24 @@ namespace HTLib2.Bioinfo
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
-/// c                                                                            */
-/// c                                                                            */
-/// c     ###################################################                    */
-/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                    */
-/// c     ##              All Rights Reserved              ##                    */
-/// c     ###################################################                    */
-/// c                                                                            */
-/// c     #############################################################          */
-/// c     ##                                                         ##          */
-/// c     ##  subroutine etors1  --  torsional energy & derivatives  ##          */
-/// c     ##                                                         ##          */
-/// c     #############################################################          */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "etors1" calculates the torsional potential energy and first           */
-/// c     derivatives with respect to Cartesian coordinates                      */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ###################################################                   */
+/// c     ##  COPYRIGHT (C)  1990  by  Jay William Ponder  ##                   */
+/// c     ##              All Rights Reserved              ##                   */
+/// c     ###################################################                   */
+/// c                                                                           */
+/// c     #############################################################         */
+/// c     ##                                                         ##         */
+/// c     ##  subroutine etors1  --  torsional energy & derivatives  ##         */
+/// c     ##                                                         ##         */
+/// c     #############################################################         */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "etors1" calculates the torsional potential energy and first          */
+/// c     derivatives with respect to Cartesian coordinates                     */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine etors1                                                      */  public static void etors1
 /*       use warp                                                               */
 /*       implicit none                                                          */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Torsion torsion
@@ -121,10 +121,10 @@ namespace HTLib2.Bioinfo
 /*       real*8 vxx,vyy,vzz                                                     */
 /*       real*8 vyx,vzx,vzy                                                     */
 /*       logical proceed                                                        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the torsional energy and first derivatives                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the torsional energy and first derivatives                   */
+/// c                                                                           */
 /*       et = 0.0d0                                                             */
 /*       do i = 1, n                                                            */
 /*          det(1,i) = 0.0d0                                                    */
@@ -132,35 +132,35 @@ namespace HTLib2.Bioinfo
 /*          det(3,i) = 0.0d0                                                    */
 /*       end do                                                                 */
 /*       if (ntors .eq. 0)  return                                              */
-/// c                                                                            */
-/// c     set tolerance for minimum distance and angle values                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set tolerance for minimum distance and angle values                   */
+/// c                                                                           */
 /*       eps = 0.0001d0                                                         */      eps = 0.0001;
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP PARALLEL default(private) shared(ntors,itors,tors1,tors2,tors3,        */
 /* !$OMP& tors4,tors5,tors6,use,x,y,z,torsunit,eps,use_group,use_polymer)       */
 /* !$OMP& shared(et,det,vir)                                                    */
 /* !$OMP DO reduction(+:et,det,vir)                                             */
-/// c                                                                            */
-/// c     calculate the torsional angle energy and first derivatives             */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the torsional angle energy and first derivatives            */
+/// c                                                                           */
 /*       do i = 1, ntors                                                        */
 /*          ia = itors(1,i)                                                     */
 /*          ib = itors(2,i)                                                     */
 /*          ic = itors(3,i)                                                     */
 /*          id = itors(4,i)                                                     */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          proceed = .true.                                                    */
 /*          if (use_group)  call groups (proceed,fgrp,ia,ib,ic,id,0,0)          */
 /*          if (proceed)  proceed = (use(ia) .or. use(ib) .or.                  */
 /*      &                              use(ic) .or. use(id))                    */
-/// c                                                                            */
-/// c     compute the value of the torsional angle                               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the value of the torsional angle                              */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xia = x(ia)                                                      */      xia = coord_a[0];
 /*             yia = y(ia)                                                      */      yia = coord_a[1];
@@ -203,9 +203,9 @@ namespace HTLib2.Bioinfo
 /*             rtru = sqrt(rt2 * ru2)                                           */      rtru = sqrt(rt2 * ru2);
 /*             cosine = (xt*xu + yt*yu + zt*zu) / rtru                          */          cosine = (xt*xu + yt*yu + zt*zu) / rtru;
 /*             sine = (xcb*xtu + ycb*ytu + zcb*ztu) / (rcb*rtru)                */          sine = (xcb*xtu + ycb*ytu + zcb*ztu) / (rcb*rtru);
-/// c                                                                            */
-/// c     set the torsional parameters for this angle                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the torsional parameters for this angle                           */
+/// c                                                                           */
 /*             v1 = tors1(1,i)                                                  */          v1 =      Kchi1        ;
 /*             c1 = tors1(3,i)                                                  */          c1 = cos(delta1/radian);
 /*             s1 = tors1(4,i)                                                  */          s1 = sin(delta1/radian);
@@ -224,9 +224,9 @@ namespace HTLib2.Bioinfo
 /*             v6 = tors6(1,i)                                                  */          v6 =      Kchi6        ;
 /*             c6 = tors6(3,i)                                                  */          c6 = cos(delta6/radian);
 /*             s6 = tors6(4,i)                                                  */          s6 = sin(delta6/radian);
-/// c                                                                            */
-/// c     compute the multiple angle trigonometry and the phase terms            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the multiple angle trigonometry and the phase terms           */
+/// c                                                                           */
 /*             cosine2 = cosine*cosine - sine*sine                              */          cosine2 = cosine*cosine - sine*sine    ;
 /*             sine2 = 2.0d0 * cosine * sine                                    */          sine2 = 2.0   * cosine * sine          ;
 /*             cosine3 = cosine*cosine2 - sine*sine2                            */          cosine3 = cosine*cosine2 - sine*sine2  ;
@@ -249,23 +249,23 @@ namespace HTLib2.Bioinfo
 /*             dphi4 = 4.0d0 * (cosine4*s4 - sine4*c4)                          */          dphi4 = 4.0   * (cosine4*s4 - sine4*c4);
 /*             dphi5 = 5.0d0 * (cosine5*s5 - sine5*c5)                          */          dphi5 = 5.0   * (cosine5*s5 - sine5*c5);
 /*             dphi6 = 6.0d0 * (cosine6*s6 - sine6*c6)                          */          dphi6 = 6.0   * (cosine6*s6 - sine6*c6);
-/// c                                                                            */
-/// c     calculate torsional energy and master chain rule term                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate torsional energy and master chain rule term                 */
+/// c                                                                           */
 /*             e = torsunit * (v1*phi1 + v2*phi2 + v3*phi3                      */          e = torsunit * (v1*phi1 + v2*phi2 + v3*phi3
 /*      &                         + v4*phi4 + v5*phi5 + v6*phi6)                */                             + v4*phi4 + v5*phi5 + v6*phi6);
 /*             dedphi = torsunit * (v1*dphi1 + v2*dphi2 + v3*dphi3              */          dedphi = torsunit * (v1*dphi1 + v2*dphi2 + v3*dphi3
 /*      &                              + v4*dphi4 + v5*dphi5 + v6*dphi6)        */                                  + v4*dphi4 + v5*dphi5 + v6*dphi6);
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*             if (use_group) then                                              */
 /*                e = e * fgrp                                                  */
 /*                dedphi = dedphi * fgrp                                        */
 /*             end if                                                           */
-/// c                                                                            */
-/// c     chain rule terms for first derivative components                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     chain rule terms for first derivative components                      */
+/// c                                                                           */
 /*             xca = xic - xia                                                  */          xca = xic - xia;
 /*             yca = yic - yia                                                  */          yca = yic - yia;
 /*             zca = zic - zia                                                  */          zca = zic - zia;
@@ -282,9 +282,9 @@ namespace HTLib2.Bioinfo
 /*             dedxu = -dedphi * (yu*zcb - ycb*zu) / (ru2*rcb)                  */          dedxu = -dedphi * (yu*zcb - ycb*zu) / (ru2*rcb);
 /*             dedyu = -dedphi * (zu*xcb - zcb*xu) / (ru2*rcb)                  */          dedyu = -dedphi * (zu*xcb - zcb*xu) / (ru2*rcb);
 /*             dedzu = -dedphi * (xu*ycb - xcb*yu) / (ru2*rcb)                  */          dedzu = -dedphi * (xu*ycb - xcb*yu) / (ru2*rcb);
-/// c                                                                            */
-/// c     compute first derivative components for this angle                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute first derivative components for this angle                    */
+/// c                                                                           */
 /*             dedxia = zcb*dedyt - ycb*dedzt                                   */          dedxia = zcb*dedyt - ycb*dedzt                        ;
 /*             dedyia = xcb*dedzt - zcb*dedxt                                   */          dedyia = xcb*dedzt - zcb*dedxt                        ;
 /*             dedzia = ycb*dedxt - xcb*dedyt                                   */          dedzia = ycb*dedxt - xcb*dedyt                        ;
@@ -297,9 +297,9 @@ namespace HTLib2.Bioinfo
 /*             dedxid = zcb*dedyu - ycb*dedzu                                   */          dedxid = zcb*dedyu - ycb*dedzu                        ;
 /*             dedyid = xcb*dedzu - zcb*dedxu                                   */          dedyid = xcb*dedzu - zcb*dedxu                        ;
 /*             dedzid = ycb*dedxu - xcb*dedyu                                   */          dedzid = ycb*dedxu - xcb*dedyu                        ;
-/// c                                                                            */
-/// c     increment the total torsional angle energy and gradient                */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the total torsional angle energy and gradient               */
+/// c                                                                           */
 /*             et = et + e                                                      */          enrg = enrg + e                   ;
 /*             det(1,ia) = det(1,ia) + dedxia                                   */          forc_a[1-1] = forc_a[1-1] + dedxia;
 /*             det(2,ia) = det(2,ia) + dedyia                                   */          forc_a[2-1] = forc_a[2-1] + dedyia;
@@ -313,9 +313,9 @@ namespace HTLib2.Bioinfo
 /*             det(1,id) = det(1,id) + dedxid                                   */          forc_d[1-1] = forc_d[1-1] + dedxid;
 /*             det(2,id) = det(2,id) + dedyid                                   */          forc_d[2-1] = forc_d[2-1] + dedyid;
 /*             det(3,id) = det(3,id) + dedzid                                   */          forc_d[3-1] = forc_d[3-1] + dedzid;
-/// c                                                                            */
-/// c     increment the internal virial tensor components                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the internal virial tensor components                       */
+/// c                                                                           */
 /*             vxx = xcb*(dedxic+dedxid) - xba*dedxia + xdc*dedxid              */
 /*             vyx = ycb*(dedxic+dedxid) - yba*dedxia + ydc*dedxid              */
 /*             vzx = zcb*(dedxic+dedxid) - zba*dedxia + zdc*dedxid              */
@@ -333,27 +333,27 @@ namespace HTLib2.Bioinfo
 /*             vir(3,3) = vir(3,3) + vzz                                        */
 /*          end if                                                              */
 /*       end do                                                                 */
-/// c                                                                            */
-/// c     OpenMP directives for the major loop structure                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     OpenMP directives for the major loop structure                        */
+/// c                                                                           */
 /* !$OMP END DO                                                                 */
 /* !$OMP END PARALLEL                                                           */
 /*       return                                                                 */
 /*       end                                                                    */  }
-/// c                                                                            */
-/// c                                                                            */
-/// c     ##################################################################     */
-/// c     ##                                                              ##     */
-/// c     ##  subroutine etors1b  --  smoothed torsional energy & derivs  ##     */
-/// c     ##                                                              ##     */
-/// c     ##################################################################     */
-/// c                                                                            */
-/// c                                                                            */
-/// c     "etors1b" calculates the torsional potential energy and first          */
-/// c     derivatives with respect to Cartesian coordinates for use with         */
-/// c     potential energy smoothing methods                                     */
-/// c                                                                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     ##################################################################    */
+/// c     ##                                                              ##    */
+/// c     ##  subroutine etors1b  --  smoothed torsional energy & derivs  ##    */
+/// c     ##                                                              ##    */
+/// c     ##################################################################    */
+/// c                                                                           */
+/// c                                                                           */
+/// c     "etors1b" calculates the torsional potential energy and first         */
+/// c     derivatives with respect to Cartesian coordinates for use with        */
+/// c     potential energy smoothing methods                                    */
+/// c                                                                           */
+/// c                                                                           */
 /*       subroutine etors1b                                                     */
 /*       use atoms                                                              */
 /*       use deriv                                                              */
@@ -404,10 +404,10 @@ namespace HTLib2.Bioinfo
 /*       real*8 vxx,vyy,vzz                                                     */
 /*       real*8 vyx,vzx,vzy                                                     */
 /*       logical proceed                                                        */
-/// c                                                                            */
-/// c                                                                            */
-/// c     zero out the torsional energy and first derivatives                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c                                                                           */
+/// c     zero out the torsional energy and first derivatives                   */
+/// c                                                                           */
 /*       et = 0.0d0                                                             */
 /*       do i = 1, n                                                            */
 /*          det(1,i) = 0.0d0                                                    */
@@ -415,13 +415,13 @@ namespace HTLib2.Bioinfo
 /*          det(3,i) = 0.0d0                                                    */
 /*       end do                                                                 */
 /*       if (ntors .eq. 0)  return                                              */
-/// c                                                                            */
-/// c     set tolerance for minimum distance and angle values                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set tolerance for minimum distance and angle values                   */
+/// c                                                                           */
 /*       eps = 0.0001d0                                                         */
-/// c                                                                            */
-/// c     set the extent of smoothing to be performed                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the extent of smoothing to be performed                           */
+/// c                                                                           */
 /*       width = difft * deform                                                 */
 /*       if (width .le. 0.0d0) then                                             */
 /*          damp1 = 1.0d0                                                       */
@@ -458,24 +458,24 @@ namespace HTLib2.Bioinfo
 /*          wterm = 6.0d0 * width                                               */
 /*          if (wterm .lt. pi)  damp6 = sin(wterm) / wterm                      */
 /*       end if                                                                 */
-/// c                                                                            */
-/// c     calculate the torsional angle energy and first derivatives             */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate the torsional angle energy and first derivatives            */
+/// c                                                                           */
 /*       do i = 1, ntors                                                        */
 /*          ia = itors(1,i)                                                     */
 /*          ib = itors(2,i)                                                     */
 /*          ic = itors(3,i)                                                     */
 /*          id = itors(4,i)                                                     */
-/// c                                                                            */
-/// c     decide whether to compute the current interaction                      */
-/// c                                                                            */
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          proceed = .true.                                                    */
 /*          if (use_group)  call groups (proceed,fgrp,ia,ib,ic,id,0,0)          */
 /*          if (proceed)  proceed = (use(ia) .or. use(ib) .or.                  */
 /*      &                              use(ic) .or. use(id))                    */
-/// c                                                                            */
-/// c     compute the value of the torsional angle                               */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the value of the torsional angle                              */
+/// c                                                                           */
 /*          if (proceed) then                                                   */
 /*             xia = x(ia)                                                      */
 /*             yia = y(ia)                                                      */
@@ -513,9 +513,9 @@ namespace HTLib2.Bioinfo
 /*             rtru = sqrt(rt2 * ru2)                                           */
 /*             cosine = (xt*xu + yt*yu + zt*zu) / rtru                          */
 /*             sine = (xcb*xtu + ycb*ytu + zcb*ztu) / (rcb*rtru)                */
-/// c                                                                            */
-/// c     set the torsional parameters for this angle                            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     set the torsional parameters for this angle                           */
+/// c                                                                           */
 /*             v1 = tors1(1,i)                                                  */
 /*             c1 = tors1(3,i)                                                  */
 /*             s1 = tors1(4,i)                                                  */
@@ -534,9 +534,9 @@ namespace HTLib2.Bioinfo
 /*             v6 = tors6(1,i)                                                  */
 /*             c6 = tors6(3,i)                                                  */
 /*             s6 = tors6(4,i)                                                  */
-/// c                                                                            */
-/// c     compute the multiple angle trigonometry and the phase terms            */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute the multiple angle trigonometry and the phase terms           */
+/// c                                                                           */
 /*             cosine2 = cosine*cosine - sine*sine                              */
 /*             sine2 = 2.0d0 * cosine * sine                                    */
 /*             cosine3 = cosine*cosine2 - sine*sine2                            */
@@ -559,9 +559,9 @@ namespace HTLib2.Bioinfo
 /*             dphi4 = 4.0d0 * (cosine4*s4 - sine4*c4)                          */
 /*             dphi5 = 5.0d0 * (cosine5*s5 - sine5*c5)                          */
 /*             dphi6 = 6.0d0 * (cosine6*s6 - sine6*c6)                          */
-/// c                                                                            */
-/// c     transform the potential function via smoothing                         */
-/// c                                                                            */
+/// c                                                                           */
+/// c     transform the potential function via smoothing                        */
+/// c                                                                           */
 /*             if (use_gda) then                                                */
 /*                width = wterm * (m2(ia)+m2(ib)+m2(ic)+m2(id))                 */
 /*                damp1 = exp(-width)                                           */
@@ -583,23 +583,23 @@ namespace HTLib2.Bioinfo
 /*             dphi4 = dphi4 * damp4                                            */
 /*             dphi5 = dphi5 * damp5                                            */
 /*             dphi6 = dphi6 * damp6                                            */
-/// c                                                                            */
-/// c     calculate torsional energy and master chain rule term                  */
-/// c                                                                            */
+/// c                                                                           */
+/// c     calculate torsional energy and master chain rule term                 */
+/// c                                                                           */
 /*             e = torsunit * (v1*phi1 + v2*phi2 + v3*phi3                      */
 /*      &                         + v4*phi4 + v5*phi5 + v6*phi6)                */
 /*             dedphi = torsunit * (v1*dphi1 + v2*dphi2 + v3*dphi3              */
 /*      &                              + v4*dphi4 + v5*dphi5 + v6*dphi6)        */
-/// c                                                                            */
-/// c     scale the interaction based on its group membership                    */
-/// c                                                                            */
+/// c                                                                           */
+/// c     scale the interaction based on its group membership                   */
+/// c                                                                           */
 /*             if (use_group) then                                              */
 /*                e = e * fgrp                                                  */
 /*                dedphi = dedphi * fgrp                                        */
 /*             end if                                                           */
-/// c                                                                            */
-/// c     chain rule terms for first derivative components                       */
-/// c                                                                            */
+/// c                                                                           */
+/// c     chain rule terms for first derivative components                      */
+/// c                                                                           */
 /*             xca = xic - xia                                                  */
 /*             yca = yic - yia                                                  */
 /*             zca = zic - zia                                                  */
@@ -612,9 +612,9 @@ namespace HTLib2.Bioinfo
 /*             dedxu = -dedphi * (yu*zcb - ycb*zu) / (ru2*rcb)                  */
 /*             dedyu = -dedphi * (zu*xcb - zcb*xu) / (ru2*rcb)                  */
 /*             dedzu = -dedphi * (xu*ycb - xcb*yu) / (ru2*rcb)                  */
-/// c                                                                            */
-/// c     compute first derivative components for this angle                     */
-/// c                                                                            */
+/// c                                                                           */
+/// c     compute first derivative components for this angle                    */
+/// c                                                                           */
 /*             dedxia = zcb*dedyt - ycb*dedzt                                   */
 /*             dedyia = xcb*dedzt - zcb*dedxt                                   */
 /*             dedzia = ycb*dedxt - xcb*dedyt                                   */
@@ -627,9 +627,9 @@ namespace HTLib2.Bioinfo
 /*             dedxid = zcb*dedyu - ycb*dedzu                                   */
 /*             dedyid = xcb*dedzu - zcb*dedxu                                   */
 /*             dedzid = ycb*dedxu - xcb*dedyu                                   */
-/// c                                                                            */
-/// c     increment the total torsional angle energy and gradient                */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the total torsional angle energy and gradient               */
+/// c                                                                           */
 /*             et = et + e                                                      */
 /*             det(1,ia) = det(1,ia) + dedxia                                   */
 /*             det(2,ia) = det(2,ia) + dedyia                                   */
@@ -643,9 +643,9 @@ namespace HTLib2.Bioinfo
 /*             det(1,id) = det(1,id) + dedxid                                   */
 /*             det(2,id) = det(2,id) + dedyid                                   */
 /*             det(3,id) = det(3,id) + dedzid                                   */
-/// c                                                                            */
-/// c     increment the internal virial tensor components                        */
-/// c                                                                            */
+/// c                                                                           */
+/// c     increment the internal virial tensor components                       */
+/// c                                                                           */
 /*             vxx = xcb*(dedxic+dedxid) - xba*dedxia + xdc*dedxid              */
 /*             vyx = ycb*(dedxic+dedxid) - yba*dedxia + ydc*dedxid              */
 /*             vzx = zcb*(dedxic+dedxid) - zba*dedxia + zdc*dedxid              */
