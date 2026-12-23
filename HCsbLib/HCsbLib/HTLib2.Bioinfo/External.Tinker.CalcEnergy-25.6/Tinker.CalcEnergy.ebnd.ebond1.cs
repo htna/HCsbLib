@@ -12,14 +12,14 @@ namespace HTLib2.Bioinfo
             public partial class ebnd
             {
                 public static void ebond1
-                    ( double[] coordi, double[] coordj, Tinker.Prm.Bond bond
-                    , ref SVector3 forci, ref SVector3 forcj, ref double enrg)
+                    ( double[] coord_i, double[] coord_j, Tinker.Prm.Bond bond
+                    , ref SVector3 grad_i, ref SVector3 grad_j, ref double enrg)
                 {
-                    ebond1(coordi, coordj, bond.Kb, bond.b0, ref forci, ref forcj, ref enrg);
+                    ebond1(coord_i, coord_j, bond.Kb, bond.b0, ref grad_i, ref grad_j, ref enrg);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
-                // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
+                // The grad arguments accumulate the energy gradient (+dE/dx), as in Tinker.
 /// c                                                                           */
 /// c                                                                           */
 /// c     ###################################################                   */
@@ -39,16 +39,16 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine ebond1                                                      */  public static void ebond1
-/*       use atoms                                                              */      ( double[] coordi, double[] coordj
+/*       use atoms                                                              */      ( double[] coord_i, double[] coord_j
 /*       use bndpot                                                             */      , double bond_Kb, double bond_b0
-/*       use bndstr                                                             */      , ref SVector3 forci, ref SVector3 forcj, ref double enrg)
+/*       use bndstr                                                             */      , ref SVector3 grad_i, ref SVector3 grad_j, ref double enrg)
 /*       use bound                                                              */  {
-/*       use deriv                                                              */      double x_ia = coordi[0];
-/*       use energi                                                             */      double y_ia = coordi[1];
-/*       use group                                                              */      double z_ia = coordi[2];
-/*       use usage                                                              */      double x_ib = coordj[0];
-/*       use virial                                                             */      double y_ib = coordj[1];
-/*       implicit none                                                          */      double z_ib = coordj[2];
+/*       use deriv                                                              */      double x_ia = coord_i[0];
+/*       use energi                                                             */      double y_ia = coord_i[1];
+/*       use group                                                              */      double z_ia = coord_i[2];
+/*       use usage                                                              */      double x_ib = coord_j[0];
+/*       use virial                                                             */      double y_ib = coord_j[1];
+/*       implicit none                                                          */      double z_ib = coord_j[2];
 /*       integer i,ia,ib                                                        */
 /*       real*8 e,ideal,force                                                   */      double e,ideal,force;
 /*       real*8 expterm,bde,fgrp                                                */
@@ -142,12 +142,12 @@ namespace HTLib2.Bioinfo
 /// c     increment the total bond energy and first derivatives                 */
 /// c                                                                           */
 /*             eb = eb + e                                                      */      enrg = enrg + e;
-/*             deb(1,ia) = deb(1,ia) + dedx                                     */      forci[1-1] = forci[1-1] + dedx;
-/*             deb(2,ia) = deb(2,ia) + dedy                                     */      forci[2-1] = forci[2-1] + dedy;
-/*             deb(3,ia) = deb(3,ia) + dedz                                     */      forci[3-1] = forci[3-1] + dedz;
-/*             deb(1,ib) = deb(1,ib) - dedx                                     */      forcj[1-1] = forcj[1-1] - dedx;
-/*             deb(2,ib) = deb(2,ib) - dedy                                     */      forcj[2-1] = forcj[2-1] - dedy;
-/*             deb(3,ib) = deb(3,ib) - dedz                                     */      forcj[3-1] = forcj[3-1] - dedz;
+/*             deb(1,ia) = deb(1,ia) + dedx                                     */      grad_i[1-1] = grad_i[1-1] + dedx;
+/*             deb(2,ia) = deb(2,ia) + dedy                                     */      grad_i[2-1] = grad_i[2-1] + dedy;
+/*             deb(3,ia) = deb(3,ia) + dedz                                     */      grad_i[3-1] = grad_i[3-1] + dedz;
+/*             deb(1,ib) = deb(1,ib) - dedx                                     */      grad_j[1-1] = grad_j[1-1] - dedx;
+/*             deb(2,ib) = deb(2,ib) - dedy                                     */      grad_j[2-1] = grad_j[2-1] - dedy;
+/*             deb(3,ib) = deb(3,ib) - dedz                                     */      grad_j[3-1] = grad_j[3-1] - dedz;
 /// c                                                                           */
 /// c     increment the internal virial tensor components                       */
 /// c                                                                           */

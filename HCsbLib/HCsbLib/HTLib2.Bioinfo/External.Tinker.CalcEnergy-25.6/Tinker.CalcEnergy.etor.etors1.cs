@@ -13,7 +13,7 @@ namespace HTLib2.Bioinfo
             {
                 public static void etors1
                     ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Torsion torsion
-                    , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
+                    , ref SVector3 grad_a, ref SVector3 grad_b, ref SVector3 grad_c, ref SVector3 grad_d, ref double enrg
                     )
                 {
                     double[] Kch = new double[6];
@@ -23,7 +23,7 @@ namespace HTLib2.Bioinfo
                     UpdateKchiDelta( torsion.Kchi2, torsion.delta2, torsion.n2 );
                     etors1( coord_a, coord_b, coord_c, coord_d
                           , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
-                          , ref forc_a, ref forc_b, ref forc_c, ref forc_d, ref enrg);
+                          , ref grad_a, ref grad_b, ref grad_c, ref grad_d, ref enrg);
                     void UpdateKchiDelta( double? K, double? d, double? n ) {
                         if(n == null) return;
                         Kch[(int)(n.Value)-1] = K.Value;
@@ -34,18 +34,18 @@ namespace HTLib2.Bioinfo
                 public static void etors1
                     ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
                     , double Kchi, double delta, int n
-                    , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
+                    , ref SVector3 grad_a, ref SVector3 grad_b, ref SVector3 grad_c, ref SVector3 grad_d, ref double enrg
                     )
                 {
                     double[] Kch = new double[6]; Kch[n-1] = Kchi;
                     double[] del = new double[6]; del[n-1] = delta;
                     etors1( coord_a, coord_b, coord_c, coord_d
                           , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
-                          , ref forc_a, ref forc_b, ref forc_c, ref forc_d, ref enrg);
+                          , ref grad_a, ref grad_b, ref grad_c, ref grad_d, ref enrg);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
-                // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
+                // The grad arguments accumulate the energy gradient (+dE/dx), as in Tinker.
 /// c                                                                           */
 /// c                                                                           */
 /// c     ###################################################                   */
@@ -101,7 +101,7 @@ namespace HTLib2.Bioinfo
 /*       use group                                                              */      , double Kchi4, double delta4 // for (n == 1)
 /*       use torpot                                                             */      , double Kchi5, double delta5 // for (n == 1)
 /*       use tors                                                               */      , double Kchi6, double delta6 // for (n == 1)
-/*       use usage                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
+/*       use usage                                                              */      , ref SVector3 grad_a, ref SVector3 grad_b, ref SVector3 grad_c, ref SVector3 grad_d, ref double enrg
 /*       use virial                                                             */      )
 /*       implicit none                                                          */  {
 /*       integer i,ia,ib,ic,id                                                  */
@@ -320,18 +320,18 @@ namespace HTLib2.Bioinfo
 /// c     increment the total torsional angle energy and gradient               */
 /// c                                                                           */
 /*             et = et + e                                                      */          enrg = enrg + e                   ;
-/*             det(1,ia) = det(1,ia) + dedxia                                   */          forc_a[1-1] = forc_a[1-1] + dedxia;
-/*             det(2,ia) = det(2,ia) + dedyia                                   */          forc_a[2-1] = forc_a[2-1] + dedyia;
-/*             det(3,ia) = det(3,ia) + dedzia                                   */          forc_a[3-1] = forc_a[3-1] + dedzia;
-/*             det(1,ib) = det(1,ib) + dedxib                                   */          forc_b[1-1] = forc_b[1-1] + dedxib;
-/*             det(2,ib) = det(2,ib) + dedyib                                   */          forc_b[2-1] = forc_b[2-1] + dedyib;
-/*             det(3,ib) = det(3,ib) + dedzib                                   */          forc_b[3-1] = forc_b[3-1] + dedzib;
-/*             det(1,ic) = det(1,ic) + dedxic                                   */          forc_c[1-1] = forc_c[1-1] + dedxic;
-/*             det(2,ic) = det(2,ic) + dedyic                                   */          forc_c[2-1] = forc_c[2-1] + dedyic;
-/*             det(3,ic) = det(3,ic) + dedzic                                   */          forc_c[3-1] = forc_c[3-1] + dedzic;
-/*             det(1,id) = det(1,id) + dedxid                                   */          forc_d[1-1] = forc_d[1-1] + dedxid;
-/*             det(2,id) = det(2,id) + dedyid                                   */          forc_d[2-1] = forc_d[2-1] + dedyid;
-/*             det(3,id) = det(3,id) + dedzid                                   */          forc_d[3-1] = forc_d[3-1] + dedzid;
+/*             det(1,ia) = det(1,ia) + dedxia                                   */          grad_a[1-1] = grad_a[1-1] + dedxia;
+/*             det(2,ia) = det(2,ia) + dedyia                                   */          grad_a[2-1] = grad_a[2-1] + dedyia;
+/*             det(3,ia) = det(3,ia) + dedzia                                   */          grad_a[3-1] = grad_a[3-1] + dedzia;
+/*             det(1,ib) = det(1,ib) + dedxib                                   */          grad_b[1-1] = grad_b[1-1] + dedxib;
+/*             det(2,ib) = det(2,ib) + dedyib                                   */          grad_b[2-1] = grad_b[2-1] + dedyib;
+/*             det(3,ib) = det(3,ib) + dedzib                                   */          grad_b[3-1] = grad_b[3-1] + dedzib;
+/*             det(1,ic) = det(1,ic) + dedxic                                   */          grad_c[1-1] = grad_c[1-1] + dedxic;
+/*             det(2,ic) = det(2,ic) + dedyic                                   */          grad_c[2-1] = grad_c[2-1] + dedyic;
+/*             det(3,ic) = det(3,ic) + dedzic                                   */          grad_c[3-1] = grad_c[3-1] + dedzic;
+/*             det(1,id) = det(1,id) + dedxid                                   */          grad_d[1-1] = grad_d[1-1] + dedxid;
+/*             det(2,id) = det(2,id) + dedyid                                   */          grad_d[2-1] = grad_d[2-1] + dedyid;
+/*             det(3,id) = det(3,id) + dedzid                                   */          grad_d[3-1] = grad_d[3-1] + dedzid;
 /// c                                                                           */
 /// c     increment the internal virial tensor components                       */
 /// c                                                                           */

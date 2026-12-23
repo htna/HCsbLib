@@ -34,7 +34,7 @@ namespace HTLib2.Bioinfo
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
-                // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
+                // The grad arguments accumulate the energy gradient (+dE/dx), as in Tinker.
 /// c                                                                           */
 /// c                                                                           */
 /// c     ###################################################                   */
@@ -107,7 +107,7 @@ namespace HTLib2.Bioinfo
 /*       use atomid                                                             */      ( double[]  coord_i, double rmin2_i, double epsilon_i, double rmin2_14_i, double eps_14_i
 /*       use atoms                                                              */      , double[]  coord_j, double rmin2_j, double epsilon_j, double rmin2_14_j, double eps_14_j
 /*       use bound                                                              */      , InterType intertype
-/*       use cell                                                               */      , ref SVector3 forc_i, ref SVector3 forc_j, ref double enrg
+/*       use cell                                                               */      , ref SVector3 grad_i, ref SVector3 grad_j, ref double enrg
 /*       use couple                                                             */      )
 /*       use deriv                                                              */  {
 /*       use energi                                                             */      double xred_k = coord_j[0];
@@ -303,9 +303,9 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /*                   ev = ev + e                                                */          enrg = enrg + e;
 /*                   if (i .eq. iv) then                                        */
-/*                      dev(1,i) = dev(1,i) + dedx                              */          forc_i[1-1] = forc_i[1-1] + dedx;
-/*                      dev(2,i) = dev(2,i) + dedy                              */          forc_i[2-1] = forc_i[2-1] + dedy;
-/*                      dev(3,i) = dev(3,i) + dedz                              */          forc_i[3-1] = forc_i[3-1] + dedz;
+/*                      dev(1,i) = dev(1,i) + dedx                              */          grad_i[1-1] = grad_i[1-1] + dedx;
+/*                      dev(2,i) = dev(2,i) + dedy                              */          grad_i[2-1] = grad_i[2-1] + dedy;
+/*                      dev(3,i) = dev(3,i) + dedz                              */          grad_i[3-1] = grad_i[3-1] + dedz;
 /*                   else                                                       */
 /*                      dev(1,i) = dev(1,i) + dedx*redi                         */
 /*                      dev(2,i) = dev(2,i) + dedy*redi                         */
@@ -315,9 +315,9 @@ namespace HTLib2.Bioinfo
 /*                      dev(3,iv) = dev(3,iv) + dedz*rediv                      */
 /*                   end if                                                     */
 /*                   if (k .eq. kv) then                                        */
-/*                      dev(1,k) = dev(1,k) - dedx                              */          forc_j[1-1] = forc_j[1-1] - dedx;
-/*                      dev(2,k) = dev(2,k) - dedy                              */          forc_j[2-1] = forc_j[2-1] - dedy;
-/*                      dev(3,k) = dev(3,k) - dedz                              */          forc_j[3-1] = forc_j[3-1] - dedz;
+/*                      dev(1,k) = dev(1,k) - dedx                              */          grad_j[1-1] = grad_j[1-1] - dedx;
+/*                      dev(2,k) = dev(2,k) - dedy                              */          grad_j[2-1] = grad_j[2-1] - dedy;
+/*                      dev(3,k) = dev(3,k) - dedz                              */          grad_j[3-1] = grad_j[3-1] - dedz;
 /*                   else                                                       */
 /*                      redk = kred(k)                                          */
 /*                      redkv = 1.0d0 - redk                                    */

@@ -12,9 +12,9 @@ namespace HTLib2.Bioinfo
             public partial class ebnd
             {
                 public static double ebond
-                    ( double[] coordi, double[] coordj, Tinker.Prm.Bond bond )
+                    ( double[] coord_i, double[] coord_j, Tinker.Prm.Bond bond )
                 {
-                    return ebond(coordi, coordj, bond.Kb, bond.b0);
+                    return ebond(coord_i, coord_j, bond.Kb, bond.b0);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
@@ -36,16 +36,16 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine ebond                                                       */  public static double ebond
-/*       use atoms                                                              */      ( double[] coordi, double[] coordj
+/*       use atoms                                                              */      ( double[] coord_i, double[] coord_j
 /*       use bndpot                                                             */      , double bond_Kb, double bond_b0
 /*       use bndstr                                                             */      )
 /*       use bound                                                              */  {
-/*                                                                              */      double x_ia = coordi[0];
-/*                                                                              */      double y_ia = coordi[1];
-/*       use energi                                                             */      double z_ia = coordi[2];
-/*       use group                                                              */      double x_ib = coordj[0];
-/*       use usage                                                              */      double y_ib = coordj[1];
-/*       implicit none                                                          */      double z_ib = coordj[2];
+/*                                                                              */      double x_ia = coord_i[0];
+/*                                                                              */      double y_ia = coord_i[1];
+/*       use energi                                                             */      double z_ia = coord_i[2];
+/*       use group                                                              */      double x_ib = coord_j[0];
+/*       use usage                                                              */      double y_ib = coord_j[1];
+/*       implicit none                                                          */      double z_ib = coord_j[2];
 /*       integer i,ia,ib                                                        */
 /*       real*8 e,ideal,force                                                   */      double e,ideal,force;
 /*       real*8 expterm,bde                                                     */

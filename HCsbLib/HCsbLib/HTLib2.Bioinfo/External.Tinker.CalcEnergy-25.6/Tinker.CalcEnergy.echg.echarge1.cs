@@ -55,20 +55,20 @@ namespace HTLib2.Bioinfo
                     ( double[] coord_i, double[] coord_j
                     , double    pchg_i, double    pchg_j
                     , InterType intertype
-                    , ref SVector3 forc_i, ref SVector3 forc_j, ref double enrg
+                    , ref SVector3 grad_i, ref SVector3 grad_j, ref double enrg
                     )
                 {
                     echarge1
                     ( coord_i, coord_j
                     , pchg_i, pchg_j
                     , intertype
-                    , ref forc_i, ref forc_j, ref enrg
+                    , ref grad_i, ref grad_j, ref enrg
                     , electric
                     );
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
-                // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
+                // The grad arguments accumulate the energy gradient (+dE/dx), as in Tinker.
                 // This is the direct pair branch with charge centers equal to the supplied sites.
 /// c                                                                           */
 /// c                                                                           */
@@ -145,19 +145,19 @@ namespace HTLib2.Bioinfo
 /*       use atoms                                                              */      ( double[] coord_i, double[] coord_j
 /*       use bound                                                              */      , double    pchg_i, double    pchg_j
 /*       use cell                                                               */      , InterType intertype
-/*       use charge                                                             */      , ref SVector3 forc_i, ref SVector3 forc_j, ref double enrg
+/*       use charge                                                             */      , ref SVector3 grad_i, ref SVector3 grad_j, ref double enrg
 /*       use chgpot                                                             */      , double electric )
 /*       use couple                                                             */  {
 /*       use deriv                                                              */      double x_i = coord_i[0];
 /*       use energi                                                             */      double y_i = coord_i[1];
 /*       use group                                                              */      double z_i = coord_i[2];
-/*       use shunt                                                              */      ref SVector3 dec_i  = ref forc_i;
-/*       use usage                                                              */      ref SVector3 dec_ic = ref forc_i;
+/*       use shunt                                                              */      ref SVector3 dec_i  = ref grad_i;
+/*       use usage                                                              */      ref SVector3 dec_ic = ref grad_i;
 /*       use virial                                                             */      double x_k = coord_j[0]; double x_kc = coord_j[0];
 /*       implicit none                                                          */      double y_k = coord_j[1]; double y_kc = coord_j[1];
 /*                                                                              */      double z_k = coord_j[2]; double z_kc = coord_j[2];
-/*       integer i,j,k                                                          */      ref SVector3 dec_k  = ref forc_j;
-/*       integer ii,in,ic                                                       */      ref SVector3 dec_kc = ref forc_j;
+/*       integer i,j,k                                                          */      ref SVector3 dec_k  = ref grad_j;
+/*       integer ii,in,ic                                                       */      ref SVector3 dec_kc = ref grad_j;
 /*       integer kk,kn,kc                                                       */
 /*       real*8 e,fgrp,de,dc                                                    */      double e,de,dc          ;
 /*       real*8 f,fi,fik                                                        */      double f,fi,fik         ;

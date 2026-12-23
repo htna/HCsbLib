@@ -779,7 +779,7 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /*       subroutine watfour2 (derivs)                                           */  public static void watfour2
 /*       use freeze                                                             */      ( double oterm, double hterm
-/*       implicit none                                                          */      , ref SVector3 derivs_o, ref SVector3 derivs_h1, ref SVector3 derivs_h2, ref SVector3 derivs_m
+/*       implicit none                                                          */      , ref SVector3 grad_o, ref SVector3 grad_h1, ref SVector3 grad_h2, ref SVector3 grad_m
 /*       integer i,j                                                            */      )
 /*       integer ia,ib,ic,id                                                    */  {
 /*       real*8 oterm,hterm                                                     */
@@ -802,10 +802,10 @@ namespace HTLib2.Bioinfo
 /*          hterm = kwat4(2,i)                                                  */
 /*          do j = 1, 3                                                         */      for(int j=0; j<3; j++)
 /*                                                                              */      {
-/*             derivs(j,ia) = derivs(j,ia) + oterm*derivs(j,id)                 */          derivs_o [j] = derivs_o [j] + oterm*derivs_m[j];
-/*             derivs(j,ib) = derivs(j,ib) + hterm*derivs(j,id)                 */          derivs_h1[j] = derivs_h1[j] + hterm*derivs_m[j];
-/*             derivs(j,ic) = derivs(j,ic) + hterm*derivs(j,id)                 */          derivs_h2[j] = derivs_h2[j] + hterm*derivs_m[j];
-/*             derivs(j,id) = 0.0d0                                             */          derivs_m [j] = 0.0;
+/*             derivs(j,ia) = derivs(j,ia) + oterm*derivs(j,id)                 */          grad_o [j] = grad_o [j] + oterm*grad_m[j];
+/*             derivs(j,ib) = derivs(j,ib) + hterm*derivs(j,id)                 */          grad_h1[j] = grad_h1[j] + hterm*grad_m[j];
+/*             derivs(j,ic) = derivs(j,ic) + hterm*derivs(j,id)                 */          grad_h2[j] = grad_h2[j] + hterm*grad_m[j];
+/*             derivs(j,id) = 0.0d0                                             */          grad_m [j] = 0.0;
 /*          end do                                                              */      }
 /*       end do                                                                 */
 /// c                                                                           */

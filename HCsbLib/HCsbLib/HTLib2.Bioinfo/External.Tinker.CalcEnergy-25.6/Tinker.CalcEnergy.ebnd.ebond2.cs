@@ -12,10 +12,10 @@ namespace HTLib2.Bioinfo
             public partial class ebnd
             {
                 public static void ebond2
-                    ( double[] coordi, double[] coordj, Tinker.Prm.Bond bond
+                    ( double[] coord_i, double[] coord_j, Tinker.Prm.Bond bond
                     , ref SMatrix3x3 i_hess_j )
                 {
-                    ebond2(coordi, coordj, bond.Kb, bond.b0, ref i_hess_j );
+                    ebond2(coord_i, coord_j, bond.Kb, bond.b0, ref i_hess_j );
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
@@ -38,17 +38,17 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c                                                                           */
 /*       subroutine ebond2 (i)                                                  */  public static void ebond2
-/*       use atmlst                                                             */      ( double[] coordi, double[] coordj
+/*       use atmlst                                                             */      ( double[] coord_i, double[] coord_j
 /*       use atoms                                                              */      , double bond_Kb, double bond_b0
 /*       use bndpot                                                             */      , ref SMatrix3x3 i_hess_j
 /*       use bndstr                                                             */      )
 /*       use bound                                                              */  {
-/*                                                                              */      double x_ia = coordi[0];
-/*                                                                              */      double y_ia = coordi[1];
-/*       use couple                                                             */      double z_ia = coordi[2];
-/*       use group                                                              */      double x_ib = coordj[0];
-/*       use hessn                                                              */      double y_ib = coordj[1];
-/*       implicit none                                                          */      double z_ib = coordj[2];
+/*                                                                              */      double x_ia = coord_i[0];
+/*                                                                              */      double y_ia = coord_i[1];
+/*       use couple                                                             */      double z_ia = coord_i[2];
+/*       use group                                                              */      double x_ib = coord_j[0];
+/*       use hessn                                                              */      double y_ib = coord_j[1];
+/*       implicit none                                                          */      double z_ib = coord_j[2];
 /*       integer i,j,k,ia,ib                                                    */
 /*       real*8 ideal,force,fgrp                                                */      double ideal,force;
 /*       real*8 xab,yab,zab                                                     */      double xab,yab,zab;

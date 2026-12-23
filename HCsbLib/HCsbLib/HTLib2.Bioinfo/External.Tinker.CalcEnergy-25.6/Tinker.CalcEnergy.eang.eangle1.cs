@@ -13,15 +13,15 @@ namespace HTLib2.Bioinfo
             {
                 public static void eangle1
                     ( double[] coord_a, double[] coord_b, double[] coord_c, Tinker.Prm.Angle angle
-                    , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref double enrg
+                    , ref SVector3 grad_a, ref SVector3 grad_b, ref SVector3 grad_c, ref double enrg
                     )
                 {
                     eangle1(coord_a, coord_b, coord_c, angle.Ktheta, angle.Theta0
-                           , ref forc_a, ref forc_b, ref forc_c, ref enrg);
+                           , ref grad_a, ref grad_b, ref grad_c, ref enrg);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
-                // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
+                // The grad arguments accumulate the energy gradient (+dE/dx), as in Tinker.
 /// c                                                                           */
 /// c                                                                           */
 /// c     ###################################################                   */
@@ -45,7 +45,7 @@ namespace HTLib2.Bioinfo
 /*       subroutine eangle1                                                     */  public static void eangle1
 /*       use angbnd                                                             */      ( double[] coord_a, double[] coord_b, double[] coord_c
 /*       use angpot                                                             */      , double angle_Ktheta, double angle_Theta0
-/*       use atoms                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref double enrg
+/*       use atoms                                                              */      , ref SVector3 grad_a, ref SVector3 grad_b, ref SVector3 grad_c, ref double enrg
 /*       use bound                                                              */      )
 /*       use deriv                                                              */  {
 /*       use energi                                                             */
@@ -225,15 +225,15 @@ namespace HTLib2.Bioinfo
 /// c     increment the total bond angle energy and derivatives                 */
 /// c                                                                           */
 /*                ea = ea + e                                                   */          enrg = enrg + e                   ;
-/*                dea(1,ia) = dea(1,ia) + dedxia                                */          forc_a[1-1] = forc_a[1-1] + dedxia;
-/*                dea(2,ia) = dea(2,ia) + dedyia                                */          forc_a[2-1] = forc_a[2-1] + dedyia;
-/*                dea(3,ia) = dea(3,ia) + dedzia                                */          forc_a[3-1] = forc_a[3-1] + dedzia;
-/*                dea(1,ib) = dea(1,ib) + dedxib                                */          forc_b[1-1] = forc_b[1-1] + dedxib;
-/*                dea(2,ib) = dea(2,ib) + dedyib                                */          forc_b[2-1] = forc_b[2-1] + dedyib;
-/*                dea(3,ib) = dea(3,ib) + dedzib                                */          forc_b[3-1] = forc_b[3-1] + dedzib;
-/*                dea(1,ic) = dea(1,ic) + dedxic                                */          forc_c[1-1] = forc_c[1-1] + dedxic;
-/*                dea(2,ic) = dea(2,ic) + dedyic                                */          forc_c[2-1] = forc_c[2-1] + dedyic;
-/*                dea(3,ic) = dea(3,ic) + dedzic                                */          forc_c[3-1] = forc_c[3-1] + dedzic;
+/*                dea(1,ia) = dea(1,ia) + dedxia                                */          grad_a[1-1] = grad_a[1-1] + dedxia;
+/*                dea(2,ia) = dea(2,ia) + dedyia                                */          grad_a[2-1] = grad_a[2-1] + dedyia;
+/*                dea(3,ia) = dea(3,ia) + dedzia                                */          grad_a[3-1] = grad_a[3-1] + dedzia;
+/*                dea(1,ib) = dea(1,ib) + dedxib                                */          grad_b[1-1] = grad_b[1-1] + dedxib;
+/*                dea(2,ib) = dea(2,ib) + dedyib                                */          grad_b[2-1] = grad_b[2-1] + dedyib;
+/*                dea(3,ib) = dea(3,ib) + dedzib                                */          grad_b[3-1] = grad_b[3-1] + dedzib;
+/*                dea(1,ic) = dea(1,ic) + dedxic                                */          grad_c[1-1] = grad_c[1-1] + dedxic;
+/*                dea(2,ic) = dea(2,ic) + dedyic                                */          grad_c[2-1] = grad_c[2-1] + dedyic;
+/*                dea(3,ic) = dea(3,ic) + dedzic                                */          grad_c[3-1] = grad_c[3-1] + dedzic;
 /// c                                                                           */
 /// c     increment the internal virial tensor components                       */
 /// c                                                                           */

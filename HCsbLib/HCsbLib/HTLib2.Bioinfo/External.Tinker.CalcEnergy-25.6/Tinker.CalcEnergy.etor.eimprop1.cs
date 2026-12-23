@@ -15,7 +15,7 @@ namespace HTLib2.Bioinfo
                 public static void eimprop1_symm
                     ( (int cls, double[] coord) a, (int cls, double[] coord) b, (int cls, double[] coord) c, (int cls, double[] coord) d
                     , double Kpsi, double psi0
-                    , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
+                    , ref SVector3 grad_a, ref SVector3 grad_b, ref SVector3 grad_c, ref SVector3 grad_d, ref double enrg
                     )
                 {
                     double[][] coords = new double  [4][] { a.coord, b.coord, c.coord, d.coord };
@@ -37,23 +37,23 @@ namespace HTLib2.Bioinfo
                         int ib = 1;
                         int ic = 2;
                         int id = 3;
-                        forc_a.UpdateByAdd(forces[ia]);
-                        forc_b.UpdateByAdd(forces[ib]);
-                        forc_c.UpdateByAdd(forces[ic]);
-                        forc_d.UpdateByAdd(forces[id]);
+                        grad_a.UpdateByAdd(forces[ia]);
+                        grad_b.UpdateByAdd(forces[ib]);
+                        grad_c.UpdateByAdd(forces[ic]);
+                        grad_d.UpdateByAdd(forces[id]);
                     }
                 }
                 public static void eimprop1
                     ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper
-                    , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
+                    , ref SVector3 grad_a, ref SVector3 grad_b, ref SVector3 grad_c, ref SVector3 grad_d, ref double enrg
                     )
                 {
                     eimprop1( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0
-                            , ref forc_a, ref forc_b, ref forc_c, ref forc_d, ref enrg);
+                            , ref grad_a, ref grad_b, ref grad_c, ref grad_d, ref enrg);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
-                // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
+                // The grad arguments accumulate the energy gradient (+dE/dx), as in Tinker.
                 // idihunit uses the 25.6 convention (default 1/(radian*radian)); dt is in degrees.
 /// c                                                                           */
 /// c                                                                           */
@@ -76,7 +76,7 @@ namespace HTLib2.Bioinfo
 /*       subroutine eimprop1                                                    */  public static void eimprop1
 /*       use atoms                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
 /*       use bound                                                              */      , double Kpsi, double psi0
-/*       use deriv                                                              */      , ref SVector3 forc_a, ref SVector3 forc_b, ref SVector3 forc_c, ref SVector3 forc_d, ref double enrg
+/*       use deriv                                                              */      , ref SVector3 grad_a, ref SVector3 grad_b, ref SVector3 grad_c, ref SVector3 grad_d, ref double enrg
 /*       use energi                                                             */      )
 /*       use group                                                              */  {
 /*       use improp                                                             */  
@@ -264,18 +264,18 @@ namespace HTLib2.Bioinfo
 /// c     calculate improper dihedral energy and derivatives                    */
 /// c                                                                           */
 /*             eid = eid + e                                                    */          enrg = enrg + e                   ;
-/*             deid(1,ia) = deid(1,ia) + dedxia                                 */          forc_a[1-1] = forc_a[1-1] + dedxia;
-/*             deid(2,ia) = deid(2,ia) + dedyia                                 */          forc_a[2-1] = forc_a[2-1] + dedyia;
-/*             deid(3,ia) = deid(3,ia) + dedzia                                 */          forc_a[3-1] = forc_a[3-1] + dedzia;
-/*             deid(1,ib) = deid(1,ib) + dedxib                                 */          forc_b[1-1] = forc_b[1-1] + dedxib;
-/*             deid(2,ib) = deid(2,ib) + dedyib                                 */          forc_b[2-1] = forc_b[2-1] + dedyib;
-/*             deid(3,ib) = deid(3,ib) + dedzib                                 */          forc_b[3-1] = forc_b[3-1] + dedzib;
-/*             deid(1,ic) = deid(1,ic) + dedxic                                 */          forc_c[1-1] = forc_c[1-1] + dedxic;
-/*             deid(2,ic) = deid(2,ic) + dedyic                                 */          forc_c[2-1] = forc_c[2-1] + dedyic;
-/*             deid(3,ic) = deid(3,ic) + dedzic                                 */          forc_c[3-1] = forc_c[3-1] + dedzic;
-/*             deid(1,id) = deid(1,id) + dedxid                                 */          forc_d[1-1] = forc_d[1-1] + dedxid;
-/*             deid(2,id) = deid(2,id) + dedyid                                 */          forc_d[2-1] = forc_d[2-1] + dedyid;
-/*             deid(3,id) = deid(3,id) + dedzid                                 */          forc_d[3-1] = forc_d[3-1] + dedzid;
+/*             deid(1,ia) = deid(1,ia) + dedxia                                 */          grad_a[1-1] = grad_a[1-1] + dedxia;
+/*             deid(2,ia) = deid(2,ia) + dedyia                                 */          grad_a[2-1] = grad_a[2-1] + dedyia;
+/*             deid(3,ia) = deid(3,ia) + dedzia                                 */          grad_a[3-1] = grad_a[3-1] + dedzia;
+/*             deid(1,ib) = deid(1,ib) + dedxib                                 */          grad_b[1-1] = grad_b[1-1] + dedxib;
+/*             deid(2,ib) = deid(2,ib) + dedyib                                 */          grad_b[2-1] = grad_b[2-1] + dedyib;
+/*             deid(3,ib) = deid(3,ib) + dedzib                                 */          grad_b[3-1] = grad_b[3-1] + dedzib;
+/*             deid(1,ic) = deid(1,ic) + dedxic                                 */          grad_c[1-1] = grad_c[1-1] + dedxic;
+/*             deid(2,ic) = deid(2,ic) + dedyic                                 */          grad_c[2-1] = grad_c[2-1] + dedyic;
+/*             deid(3,ic) = deid(3,ic) + dedzic                                 */          grad_c[3-1] = grad_c[3-1] + dedzic;
+/*             deid(1,id) = deid(1,id) + dedxid                                 */          grad_d[1-1] = grad_d[1-1] + dedxid;
+/*             deid(2,id) = deid(2,id) + dedyid                                 */          grad_d[2-1] = grad_d[2-1] + dedyid;
+/*             deid(3,id) = deid(3,id) + dedzid                                 */          grad_d[3-1] = grad_d[3-1] + dedzid;
 /// c                                                                           */
 /// c     increment the internal virial tensor components                       */
 /// c                                                                           */

@@ -16,10 +16,10 @@ namespace HTLib2.Bioinfo
                 public static void eimprop2_symm
                     ( (int cls, double[] coord) a, (int cls, double[] coord) b, (int cls, double[] coord) c, (int cls, double[] coord) d
                     , double Kpsi, double psi0
-                    , ref SMatrix3x3 ia_hess_ia, ref SMatrix3x3 ia_hess_ib, ref SMatrix3x3 ia_hess_ic, ref SMatrix3x3 ia_hess_id
-                    , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic, ref SMatrix3x3 ib_hess_id
-                    , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic, ref SMatrix3x3 ic_hess_id
-                    , ref SMatrix3x3 id_hess_ia, ref SMatrix3x3 id_hess_ib, ref SMatrix3x3 id_hess_ic, ref SMatrix3x3 id_hess_id
+                    , ref SMatrix3x3 a_hess_a, ref SMatrix3x3 a_hess_b, ref SMatrix3x3 a_hess_c, ref SMatrix3x3 a_hess_d
+                    , ref SMatrix3x3 b_hess_a, ref SMatrix3x3 b_hess_b, ref SMatrix3x3 b_hess_c, ref SMatrix3x3 b_hess_d
+                    , ref SMatrix3x3 c_hess_a, ref SMatrix3x3 c_hess_b, ref SMatrix3x3 c_hess_c, ref SMatrix3x3 c_hess_d
+                    , ref SMatrix3x3 d_hess_a, ref SMatrix3x3 d_hess_b, ref SMatrix3x3 d_hess_c, ref SMatrix3x3 d_hess_d
                     )
                 {
                     double  [][]  coords = new double    [4][] { a.coord, b.coord, c.coord, d.coord };
@@ -44,22 +44,22 @@ namespace HTLib2.Bioinfo
                         int ib = 1;
                         int ic = 2;
                         int id = 3;
-                        ia_hess_ia.UpdateByAdd(hesses[ia,ia]); ia_hess_ib.UpdateByAdd(hesses[ia,ib]); ia_hess_ic.UpdateByAdd(hesses[ia,ic]); ia_hess_id.UpdateByAdd(hesses[ia,id]);
-                        ib_hess_ia.UpdateByAdd(hesses[ib,ia]); ib_hess_ib.UpdateByAdd(hesses[ib,ib]); ib_hess_ic.UpdateByAdd(hesses[ib,ic]); ib_hess_id.UpdateByAdd(hesses[ib,id]);
-                        ic_hess_ia.UpdateByAdd(hesses[ic,ia]); ic_hess_ib.UpdateByAdd(hesses[ic,ib]); ic_hess_ic.UpdateByAdd(hesses[ic,ic]); ic_hess_id.UpdateByAdd(hesses[ic,id]);
-                        id_hess_ia.UpdateByAdd(hesses[id,ia]); id_hess_ib.UpdateByAdd(hesses[id,ib]); id_hess_ic.UpdateByAdd(hesses[id,ic]); id_hess_id.UpdateByAdd(hesses[id,id]);
+                        a_hess_a.UpdateByAdd(hesses[ia,ia]); a_hess_b.UpdateByAdd(hesses[ia,ib]); a_hess_c.UpdateByAdd(hesses[ia,ic]); a_hess_d.UpdateByAdd(hesses[ia,id]);
+                        b_hess_a.UpdateByAdd(hesses[ib,ia]); b_hess_b.UpdateByAdd(hesses[ib,ib]); b_hess_c.UpdateByAdd(hesses[ib,ic]); b_hess_d.UpdateByAdd(hesses[ib,id]);
+                        c_hess_a.UpdateByAdd(hesses[ic,ia]); c_hess_b.UpdateByAdd(hesses[ic,ib]); c_hess_c.UpdateByAdd(hesses[ic,ic]); c_hess_d.UpdateByAdd(hesses[ic,id]);
+                        d_hess_a.UpdateByAdd(hesses[id,ia]); d_hess_b.UpdateByAdd(hesses[id,ib]); d_hess_c.UpdateByAdd(hesses[id,ic]); d_hess_d.UpdateByAdd(hesses[id,id]);
                     }
                 }
                 public static void eimprop2
                     ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper
-                    , ref SMatrix3x3 aa, ref SMatrix3x3 ab, ref SMatrix3x3 ac, ref SMatrix3x3 ad
-                    , ref SMatrix3x3 ba, ref SMatrix3x3 bb, ref SMatrix3x3 bc, ref SMatrix3x3 bd
-                    , ref SMatrix3x3 ca, ref SMatrix3x3 cb, ref SMatrix3x3 cc, ref SMatrix3x3 cd
-                    , ref SMatrix3x3 da, ref SMatrix3x3 db, ref SMatrix3x3 dc, ref SMatrix3x3 dd
+                    , ref SMatrix3x3 a_hess_a, ref SMatrix3x3 a_hess_b, ref SMatrix3x3 a_hess_c, ref SMatrix3x3 a_hess_d
+                    , ref SMatrix3x3 b_hess_a, ref SMatrix3x3 b_hess_b, ref SMatrix3x3 b_hess_c, ref SMatrix3x3 b_hess_d
+                    , ref SMatrix3x3 c_hess_a, ref SMatrix3x3 c_hess_b, ref SMatrix3x3 c_hess_c, ref SMatrix3x3 c_hess_d
+                    , ref SMatrix3x3 d_hess_a, ref SMatrix3x3 d_hess_b, ref SMatrix3x3 d_hess_c, ref SMatrix3x3 d_hess_d
                     )
                 {
                     eimprop2( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0
-                            , ref aa, ref ab, ref ac, ref ad, ref ba, ref bb, ref bc, ref bd, ref ca, ref cb, ref cc, ref cd, ref da, ref db, ref dc, ref dd);
+                            , ref a_hess_a, ref a_hess_b, ref a_hess_c, ref a_hess_d, ref b_hess_a, ref b_hess_b, ref b_hess_c, ref b_hess_d, ref c_hess_a, ref c_hess_b, ref c_hess_c, ref c_hess_d, ref d_hess_a, ref d_hess_b, ref d_hess_c, ref d_hess_d);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
@@ -85,10 +85,10 @@ namespace HTLib2.Bioinfo
 /*       subroutine eimprop2 (i)                                                */  public static void eimprop2
 /*       use atoms                                                              */      ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
 /*       use bound                                                              */      , double Kpsi, double psi0
-/*       use group                                                              */      , ref SMatrix3x3 ia_hess_ia, ref SMatrix3x3 ia_hess_ib, ref SMatrix3x3 ia_hess_ic, ref SMatrix3x3 ia_hess_id
-/*       use hessn                                                              */      , ref SMatrix3x3 ib_hess_ia, ref SMatrix3x3 ib_hess_ib, ref SMatrix3x3 ib_hess_ic, ref SMatrix3x3 ib_hess_id
-/*       use improp                                                             */      , ref SMatrix3x3 ic_hess_ia, ref SMatrix3x3 ic_hess_ib, ref SMatrix3x3 ic_hess_ic, ref SMatrix3x3 ic_hess_id
-/*       use math                                                               */      , ref SMatrix3x3 id_hess_ia, ref SMatrix3x3 id_hess_ib, ref SMatrix3x3 id_hess_ic, ref SMatrix3x3 id_hess_id
+/*       use group                                                              */      , ref SMatrix3x3 a_hess_a, ref SMatrix3x3 a_hess_b, ref SMatrix3x3 a_hess_c, ref SMatrix3x3 a_hess_d
+/*       use hessn                                                              */      , ref SMatrix3x3 b_hess_a, ref SMatrix3x3 b_hess_b, ref SMatrix3x3 b_hess_c, ref SMatrix3x3 b_hess_d
+/*       use improp                                                             */      , ref SMatrix3x3 c_hess_a, ref SMatrix3x3 c_hess_b, ref SMatrix3x3 c_hess_c, ref SMatrix3x3 c_hess_d
+/*       use math                                                               */      , ref SMatrix3x3 d_hess_a, ref SMatrix3x3 d_hess_b, ref SMatrix3x3 d_hess_c, ref SMatrix3x3 d_hess_d
 /*       use torpot                                                             */      )
 /*       implicit none                                                          */  {
 /*       integer i,kiprop                                                       */
@@ -441,296 +441,296 @@ namespace HTLib2.Bioinfo
 /// c     increment diagonal and off-diagonal Hessian elements                  */
 /// c                                                                           */
 /*             if (i .eq. ia) then                                              */          //if (i .eq. ia) then
-/*                hessx(1,ia) = hessx(1,ia) + dedphi*dxiaxia                    */              ia_hess_ia[0,1-1] = ia_hess_ia[0,1-1] + dedphi*dxiaxia
+/*                hessx(1,ia) = hessx(1,ia) + dedphi*dxiaxia                    */              a_hess_a[0,1-1] = a_hess_a[0,1-1] + dedphi*dxiaxia
 /*      &                          + d2edphi2*dphidxia*dphidxia                 */                                                                     + d2edphi2*dphidxia*dphidxia ;
-/*                hessy(1,ia) = hessy(1,ia) + dedphi*dxiayia                    */              ia_hess_ia[1,1-1] = ia_hess_ia[1,1-1] + dedphi*dxiayia
+/*                hessy(1,ia) = hessy(1,ia) + dedphi*dxiayia                    */              a_hess_a[1,1-1] = a_hess_a[1,1-1] + dedphi*dxiayia
 /*      &                          + d2edphi2*dphidxia*dphidyia                 */                                                                     + d2edphi2*dphidxia*dphidyia ;
-/*                hessz(1,ia) = hessz(1,ia) + dedphi*dxiazia                    */              ia_hess_ia[2,1-1] = ia_hess_ia[2,1-1] + dedphi*dxiazia
+/*                hessz(1,ia) = hessz(1,ia) + dedphi*dxiazia                    */              a_hess_a[2,1-1] = a_hess_a[2,1-1] + dedphi*dxiazia
 /*      &                          + d2edphi2*dphidxia*dphidzia                 */                                                                     + d2edphi2*dphidxia*dphidzia ;
-/*                hessx(2,ia) = hessx(2,ia) + dedphi*dxiayia                    */              ia_hess_ia[0,2-1] = ia_hess_ia[0,2-1] + dedphi*dxiayia
+/*                hessx(2,ia) = hessx(2,ia) + dedphi*dxiayia                    */              a_hess_a[0,2-1] = a_hess_a[0,2-1] + dedphi*dxiayia
 /*      &                          + d2edphi2*dphidxia*dphidyia                 */                                                                     + d2edphi2*dphidxia*dphidyia ;
-/*                hessy(2,ia) = hessy(2,ia) + dedphi*dyiayia                    */              ia_hess_ia[1,2-1] = ia_hess_ia[1,2-1] + dedphi*dyiayia
+/*                hessy(2,ia) = hessy(2,ia) + dedphi*dyiayia                    */              a_hess_a[1,2-1] = a_hess_a[1,2-1] + dedphi*dyiayia
 /*      &                          + d2edphi2*dphidyia*dphidyia                 */                                                                     + d2edphi2*dphidyia*dphidyia ;
-/*                hessz(2,ia) = hessz(2,ia) + dedphi*dyiazia                    */              ia_hess_ia[2,2-1] = ia_hess_ia[2,2-1] + dedphi*dyiazia
+/*                hessz(2,ia) = hessz(2,ia) + dedphi*dyiazia                    */              a_hess_a[2,2-1] = a_hess_a[2,2-1] + dedphi*dyiazia
 /*      &                          + d2edphi2*dphidyia*dphidzia                 */                                                                     + d2edphi2*dphidyia*dphidzia ;
-/*                hessx(3,ia) = hessx(3,ia) + dedphi*dxiazia                    */              ia_hess_ia[0,3-1] = ia_hess_ia[0,3-1] + dedphi*dxiazia
+/*                hessx(3,ia) = hessx(3,ia) + dedphi*dxiazia                    */              a_hess_a[0,3-1] = a_hess_a[0,3-1] + dedphi*dxiazia
 /*      &                          + d2edphi2*dphidxia*dphidzia                 */                                                                     + d2edphi2*dphidxia*dphidzia ;
-/*                hessy(3,ia) = hessy(3,ia) + dedphi*dyiazia                    */              ia_hess_ia[1,3-1] = ia_hess_ia[1,3-1] + dedphi*dyiazia
+/*                hessy(3,ia) = hessy(3,ia) + dedphi*dyiazia                    */              a_hess_a[1,3-1] = a_hess_a[1,3-1] + dedphi*dyiazia
 /*      &                          + d2edphi2*dphidyia*dphidzia                 */                                                                     + d2edphi2*dphidyia*dphidzia ;
-/*                hessz(3,ia) = hessz(3,ia) + dedphi*dziazia                    */              ia_hess_ia[2,3-1] = ia_hess_ia[2,3-1] + dedphi*dziazia
+/*                hessz(3,ia) = hessz(3,ia) + dedphi*dziazia                    */              a_hess_a[2,3-1] = a_hess_a[2,3-1] + dedphi*dziazia
 /*      &                          + d2edphi2*dphidzia*dphidzia                 */                                                                     + d2edphi2*dphidzia*dphidzia ;
-/*                hessx(1,ib) = hessx(1,ib) + dedphi*dxiaxib                    */              ia_hess_ib[0,1-1] = ia_hess_ib[0,1-1] + dedphi*dxiaxib
+/*                hessx(1,ib) = hessx(1,ib) + dedphi*dxiaxib                    */              a_hess_b[0,1-1] = a_hess_b[0,1-1] + dedphi*dxiaxib
 /*      &                          + d2edphi2*dphidxia*dphidxib                 */                                                                     + d2edphi2*dphidxia*dphidxib ;
-/*                hessy(1,ib) = hessy(1,ib) + dedphi*dyiaxib                    */              ia_hess_ib[1,1-1] = ia_hess_ib[1,1-1] + dedphi*dyiaxib
+/*                hessy(1,ib) = hessy(1,ib) + dedphi*dyiaxib                    */              a_hess_b[1,1-1] = a_hess_b[1,1-1] + dedphi*dyiaxib
 /*      &                          + d2edphi2*dphidyia*dphidxib                 */                                                                     + d2edphi2*dphidyia*dphidxib ;
-/*                hessz(1,ib) = hessz(1,ib) + dedphi*dziaxib                    */              ia_hess_ib[2,1-1] = ia_hess_ib[2,1-1] + dedphi*dziaxib
+/*                hessz(1,ib) = hessz(1,ib) + dedphi*dziaxib                    */              a_hess_b[2,1-1] = a_hess_b[2,1-1] + dedphi*dziaxib
 /*      &                          + d2edphi2*dphidzia*dphidxib                 */                                                                     + d2edphi2*dphidzia*dphidxib ;
-/*                hessx(2,ib) = hessx(2,ib) + dedphi*dxiayib                    */              ia_hess_ib[0,2-1] = ia_hess_ib[0,2-1] + dedphi*dxiayib
+/*                hessx(2,ib) = hessx(2,ib) + dedphi*dxiayib                    */              a_hess_b[0,2-1] = a_hess_b[0,2-1] + dedphi*dxiayib
 /*      &                          + d2edphi2*dphidxia*dphidyib                 */                                                                     + d2edphi2*dphidxia*dphidyib ;
-/*                hessy(2,ib) = hessy(2,ib) + dedphi*dyiayib                    */              ia_hess_ib[1,2-1] = ia_hess_ib[1,2-1] + dedphi*dyiayib
+/*                hessy(2,ib) = hessy(2,ib) + dedphi*dyiayib                    */              a_hess_b[1,2-1] = a_hess_b[1,2-1] + dedphi*dyiayib
 /*      &                          + d2edphi2*dphidyia*dphidyib                 */                                                                     + d2edphi2*dphidyia*dphidyib ;
-/*                hessz(2,ib) = hessz(2,ib) + dedphi*dziayib                    */              ia_hess_ib[2,2-1] = ia_hess_ib[2,2-1] + dedphi*dziayib
+/*                hessz(2,ib) = hessz(2,ib) + dedphi*dziayib                    */              a_hess_b[2,2-1] = a_hess_b[2,2-1] + dedphi*dziayib
 /*      &                          + d2edphi2*dphidzia*dphidyib                 */                                                                     + d2edphi2*dphidzia*dphidyib ;
-/*                hessx(3,ib) = hessx(3,ib) + dedphi*dxiazib                    */              ia_hess_ib[0,3-1] = ia_hess_ib[0,3-1] + dedphi*dxiazib
+/*                hessx(3,ib) = hessx(3,ib) + dedphi*dxiazib                    */              a_hess_b[0,3-1] = a_hess_b[0,3-1] + dedphi*dxiazib
 /*      &                          + d2edphi2*dphidxia*dphidzib                 */                                                                     + d2edphi2*dphidxia*dphidzib ;
-/*                hessy(3,ib) = hessy(3,ib) + dedphi*dyiazib                    */              ia_hess_ib[1,3-1] = ia_hess_ib[1,3-1] + dedphi*dyiazib
+/*                hessy(3,ib) = hessy(3,ib) + dedphi*dyiazib                    */              a_hess_b[1,3-1] = a_hess_b[1,3-1] + dedphi*dyiazib
 /*      &                          + d2edphi2*dphidyia*dphidzib                 */                                                                     + d2edphi2*dphidyia*dphidzib ;
-/*                hessz(3,ib) = hessz(3,ib) + dedphi*dziazib                    */              ia_hess_ib[2,3-1] = ia_hess_ib[2,3-1] + dedphi*dziazib
+/*                hessz(3,ib) = hessz(3,ib) + dedphi*dziazib                    */              a_hess_b[2,3-1] = a_hess_b[2,3-1] + dedphi*dziazib
 /*      &                          + d2edphi2*dphidzia*dphidzib                 */                                                                     + d2edphi2*dphidzia*dphidzib ;
-/*                hessx(1,ic) = hessx(1,ic) + dedphi*dxiaxic                    */              ia_hess_ic[0,1-1] = ia_hess_ic[0,1-1] + dedphi*dxiaxic
+/*                hessx(1,ic) = hessx(1,ic) + dedphi*dxiaxic                    */              a_hess_c[0,1-1] = a_hess_c[0,1-1] + dedphi*dxiaxic
 /*      &                          + d2edphi2*dphidxia*dphidxic                 */                                                                     + d2edphi2*dphidxia*dphidxic ;
-/*                hessy(1,ic) = hessy(1,ic) + dedphi*dyiaxic                    */              ia_hess_ic[1,1-1] = ia_hess_ic[1,1-1] + dedphi*dyiaxic
+/*                hessy(1,ic) = hessy(1,ic) + dedphi*dyiaxic                    */              a_hess_c[1,1-1] = a_hess_c[1,1-1] + dedphi*dyiaxic
 /*      &                          + d2edphi2*dphidyia*dphidxic                 */                                                                     + d2edphi2*dphidyia*dphidxic ;
-/*                hessz(1,ic) = hessz(1,ic) + dedphi*dziaxic                    */              ia_hess_ic[2,1-1] = ia_hess_ic[2,1-1] + dedphi*dziaxic
+/*                hessz(1,ic) = hessz(1,ic) + dedphi*dziaxic                    */              a_hess_c[2,1-1] = a_hess_c[2,1-1] + dedphi*dziaxic
 /*      &                          + d2edphi2*dphidzia*dphidxic                 */                                                                     + d2edphi2*dphidzia*dphidxic ;
-/*                hessx(2,ic) = hessx(2,ic) + dedphi*dxiayic                    */              ia_hess_ic[0,2-1] = ia_hess_ic[0,2-1] + dedphi*dxiayic
+/*                hessx(2,ic) = hessx(2,ic) + dedphi*dxiayic                    */              a_hess_c[0,2-1] = a_hess_c[0,2-1] + dedphi*dxiayic
 /*      &                          + d2edphi2*dphidxia*dphidyic                 */                                                                     + d2edphi2*dphidxia*dphidyic ;
-/*                hessy(2,ic) = hessy(2,ic) + dedphi*dyiayic                    */              ia_hess_ic[1,2-1] = ia_hess_ic[1,2-1] + dedphi*dyiayic
+/*                hessy(2,ic) = hessy(2,ic) + dedphi*dyiayic                    */              a_hess_c[1,2-1] = a_hess_c[1,2-1] + dedphi*dyiayic
 /*      &                          + d2edphi2*dphidyia*dphidyic                 */                                                                     + d2edphi2*dphidyia*dphidyic ;
-/*                hessz(2,ic) = hessz(2,ic) + dedphi*dziayic                    */              ia_hess_ic[2,2-1] = ia_hess_ic[2,2-1] + dedphi*dziayic
+/*                hessz(2,ic) = hessz(2,ic) + dedphi*dziayic                    */              a_hess_c[2,2-1] = a_hess_c[2,2-1] + dedphi*dziayic
 /*      &                          + d2edphi2*dphidzia*dphidyic                 */                                                                     + d2edphi2*dphidzia*dphidyic ;
-/*                hessx(3,ic) = hessx(3,ic) + dedphi*dxiazic                    */              ia_hess_ic[0,3-1] = ia_hess_ic[0,3-1] + dedphi*dxiazic
+/*                hessx(3,ic) = hessx(3,ic) + dedphi*dxiazic                    */              a_hess_c[0,3-1] = a_hess_c[0,3-1] + dedphi*dxiazic
 /*      &                          + d2edphi2*dphidxia*dphidzic                 */                                                                     + d2edphi2*dphidxia*dphidzic ;
-/*                hessy(3,ic) = hessy(3,ic) + dedphi*dyiazic                    */              ia_hess_ic[1,3-1] = ia_hess_ic[1,3-1] + dedphi*dyiazic
+/*                hessy(3,ic) = hessy(3,ic) + dedphi*dyiazic                    */              a_hess_c[1,3-1] = a_hess_c[1,3-1] + dedphi*dyiazic
 /*      &                          + d2edphi2*dphidyia*dphidzic                 */                                                                     + d2edphi2*dphidyia*dphidzic ;
-/*                hessz(3,ic) = hessz(3,ic) + dedphi*dziazic                    */              ia_hess_ic[2,3-1] = ia_hess_ic[2,3-1] + dedphi*dziazic
+/*                hessz(3,ic) = hessz(3,ic) + dedphi*dziazic                    */              a_hess_c[2,3-1] = a_hess_c[2,3-1] + dedphi*dziazic
 /*      &                          + d2edphi2*dphidzia*dphidzic                 */                                                                     + d2edphi2*dphidzia*dphidzic ;
-/*                hessx(1,id) = hessx(1,id) + dedphi*dxiaxid                    */              ia_hess_id[0,1-1] = ia_hess_id[0,1-1] + dedphi*dxiaxid
+/*                hessx(1,id) = hessx(1,id) + dedphi*dxiaxid                    */              a_hess_d[0,1-1] = a_hess_d[0,1-1] + dedphi*dxiaxid
 /*      &                          + d2edphi2*dphidxia*dphidxid                 */                                                                     + d2edphi2*dphidxia*dphidxid ;
-/*                hessy(1,id) = hessy(1,id) + dedphi*dyiaxid                    */              ia_hess_id[1,1-1] = ia_hess_id[1,1-1] + dedphi*dyiaxid
+/*                hessy(1,id) = hessy(1,id) + dedphi*dyiaxid                    */              a_hess_d[1,1-1] = a_hess_d[1,1-1] + dedphi*dyiaxid
 /*      &                          + d2edphi2*dphidyia*dphidxid                 */                                                                     + d2edphi2*dphidyia*dphidxid ;
-/*                hessz(1,id) = hessz(1,id) + dedphi*dziaxid                    */              ia_hess_id[2,1-1] = ia_hess_id[2,1-1] + dedphi*dziaxid
+/*                hessz(1,id) = hessz(1,id) + dedphi*dziaxid                    */              a_hess_d[2,1-1] = a_hess_d[2,1-1] + dedphi*dziaxid
 /*      &                          + d2edphi2*dphidzia*dphidxid                 */                                                                     + d2edphi2*dphidzia*dphidxid ;
-/*                hessx(2,id) = hessx(2,id) + dedphi*dxiayid                    */              ia_hess_id[0,2-1] = ia_hess_id[0,2-1] + dedphi*dxiayid
+/*                hessx(2,id) = hessx(2,id) + dedphi*dxiayid                    */              a_hess_d[0,2-1] = a_hess_d[0,2-1] + dedphi*dxiayid
 /*      &                          + d2edphi2*dphidxia*dphidyid                 */                                                                     + d2edphi2*dphidxia*dphidyid ;
-/*                hessy(2,id) = hessy(2,id) + dedphi*dyiayid                    */              ia_hess_id[1,2-1] = ia_hess_id[1,2-1] + dedphi*dyiayid
+/*                hessy(2,id) = hessy(2,id) + dedphi*dyiayid                    */              a_hess_d[1,2-1] = a_hess_d[1,2-1] + dedphi*dyiayid
 /*      &                          + d2edphi2*dphidyia*dphidyid                 */                                                                     + d2edphi2*dphidyia*dphidyid ;
-/*                hessz(2,id) = hessz(2,id) + dedphi*dziayid                    */              ia_hess_id[2,2-1] = ia_hess_id[2,2-1] + dedphi*dziayid
+/*                hessz(2,id) = hessz(2,id) + dedphi*dziayid                    */              a_hess_d[2,2-1] = a_hess_d[2,2-1] + dedphi*dziayid
 /*      &                          + d2edphi2*dphidzia*dphidyid                 */                                                                     + d2edphi2*dphidzia*dphidyid ;
-/*                hessx(3,id) = hessx(3,id) + dedphi*dxiazid                    */              ia_hess_id[0,3-1] = ia_hess_id[0,3-1] + dedphi*dxiazid
+/*                hessx(3,id) = hessx(3,id) + dedphi*dxiazid                    */              a_hess_d[0,3-1] = a_hess_d[0,3-1] + dedphi*dxiazid
 /*      &                          + d2edphi2*dphidxia*dphidzid                 */                                                                     + d2edphi2*dphidxia*dphidzid ;
-/*                hessy(3,id) = hessy(3,id) + dedphi*dyiazid                    */              ia_hess_id[1,3-1] = ia_hess_id[1,3-1] + dedphi*dyiazid
+/*                hessy(3,id) = hessy(3,id) + dedphi*dyiazid                    */              a_hess_d[1,3-1] = a_hess_d[1,3-1] + dedphi*dyiazid
 /*      &                          + d2edphi2*dphidyia*dphidzid                 */                                                                     + d2edphi2*dphidyia*dphidzid ;
-/*                hessz(3,id) = hessz(3,id) + dedphi*dziazid                    */              ia_hess_id[2,3-1] = ia_hess_id[2,3-1] + dedphi*dziazid
+/*                hessz(3,id) = hessz(3,id) + dedphi*dziazid                    */              a_hess_d[2,3-1] = a_hess_d[2,3-1] + dedphi*dziazid
 /*      &                          + d2edphi2*dphidzia*dphidzid                 */                                                                     + d2edphi2*dphidzia*dphidzid ;
 /*             else if (i .eq. ib) then                                         */          //else if (i .eq. ib) then
-/*                hessx(1,ib) = hessx(1,ib) + dedphi*dxibxib                    */              ib_hess_ib[0,1-1] = ib_hess_ib[0,1-1] + dedphi*dxibxib
+/*                hessx(1,ib) = hessx(1,ib) + dedphi*dxibxib                    */              b_hess_b[0,1-1] = b_hess_b[0,1-1] + dedphi*dxibxib
 /*      &                          + d2edphi2*dphidxib*dphidxib                 */                                                                     + d2edphi2*dphidxib*dphidxib ;
-/*                hessy(1,ib) = hessy(1,ib) + dedphi*dxibyib                    */              ib_hess_ib[1,1-1] = ib_hess_ib[1,1-1] + dedphi*dxibyib
+/*                hessy(1,ib) = hessy(1,ib) + dedphi*dxibyib                    */              b_hess_b[1,1-1] = b_hess_b[1,1-1] + dedphi*dxibyib
 /*      &                          + d2edphi2*dphidxib*dphidyib                 */                                                                     + d2edphi2*dphidxib*dphidyib ;
-/*                hessz(1,ib) = hessz(1,ib) + dedphi*dxibzib                    */              ib_hess_ib[2,1-1] = ib_hess_ib[2,1-1] + dedphi*dxibzib
+/*                hessz(1,ib) = hessz(1,ib) + dedphi*dxibzib                    */              b_hess_b[2,1-1] = b_hess_b[2,1-1] + dedphi*dxibzib
 /*      &                          + d2edphi2*dphidxib*dphidzib                 */                                                                     + d2edphi2*dphidxib*dphidzib ;
-/*                hessx(2,ib) = hessx(2,ib) + dedphi*dxibyib                    */              ib_hess_ib[0,2-1] = ib_hess_ib[0,2-1] + dedphi*dxibyib
+/*                hessx(2,ib) = hessx(2,ib) + dedphi*dxibyib                    */              b_hess_b[0,2-1] = b_hess_b[0,2-1] + dedphi*dxibyib
 /*      &                          + d2edphi2*dphidxib*dphidyib                 */                                                                     + d2edphi2*dphidxib*dphidyib ;
-/*                hessy(2,ib) = hessy(2,ib) + dedphi*dyibyib                    */              ib_hess_ib[1,2-1] = ib_hess_ib[1,2-1] + dedphi*dyibyib
+/*                hessy(2,ib) = hessy(2,ib) + dedphi*dyibyib                    */              b_hess_b[1,2-1] = b_hess_b[1,2-1] + dedphi*dyibyib
 /*      &                          + d2edphi2*dphidyib*dphidyib                 */                                                                     + d2edphi2*dphidyib*dphidyib ;
-/*                hessz(2,ib) = hessz(2,ib) + dedphi*dyibzib                    */              ib_hess_ib[2,2-1] = ib_hess_ib[2,2-1] + dedphi*dyibzib
+/*                hessz(2,ib) = hessz(2,ib) + dedphi*dyibzib                    */              b_hess_b[2,2-1] = b_hess_b[2,2-1] + dedphi*dyibzib
 /*      &                          + d2edphi2*dphidyib*dphidzib                 */                                                                     + d2edphi2*dphidyib*dphidzib ;
-/*                hessx(3,ib) = hessx(3,ib) + dedphi*dxibzib                    */              ib_hess_ib[0,3-1] = ib_hess_ib[0,3-1] + dedphi*dxibzib
+/*                hessx(3,ib) = hessx(3,ib) + dedphi*dxibzib                    */              b_hess_b[0,3-1] = b_hess_b[0,3-1] + dedphi*dxibzib
 /*      &                          + d2edphi2*dphidxib*dphidzib                 */                                                                     + d2edphi2*dphidxib*dphidzib ;
-/*                hessy(3,ib) = hessy(3,ib) + dedphi*dyibzib                    */              ib_hess_ib[1,3-1] = ib_hess_ib[1,3-1] + dedphi*dyibzib
+/*                hessy(3,ib) = hessy(3,ib) + dedphi*dyibzib                    */              b_hess_b[1,3-1] = b_hess_b[1,3-1] + dedphi*dyibzib
 /*      &                          + d2edphi2*dphidyib*dphidzib                 */                                                                     + d2edphi2*dphidyib*dphidzib ;
-/*                hessz(3,ib) = hessz(3,ib) + dedphi*dzibzib                    */              ib_hess_ib[2,3-1] = ib_hess_ib[2,3-1] + dedphi*dzibzib
+/*                hessz(3,ib) = hessz(3,ib) + dedphi*dzibzib                    */              b_hess_b[2,3-1] = b_hess_b[2,3-1] + dedphi*dzibzib
 /*      &                          + d2edphi2*dphidzib*dphidzib                 */                                                                     + d2edphi2*dphidzib*dphidzib ;
-/*                hessx(1,ia) = hessx(1,ia) + dedphi*dxiaxib                    */              ib_hess_ia[0,1-1] = ib_hess_ia[0,1-1] + dedphi*dxiaxib
+/*                hessx(1,ia) = hessx(1,ia) + dedphi*dxiaxib                    */              b_hess_a[0,1-1] = b_hess_a[0,1-1] + dedphi*dxiaxib
 /*      &                          + d2edphi2*dphidxib*dphidxia                 */                                                                     + d2edphi2*dphidxib*dphidxia ;
-/*                hessy(1,ia) = hessy(1,ia) + dedphi*dxiayib                    */              ib_hess_ia[1,1-1] = ib_hess_ia[1,1-1] + dedphi*dxiayib
+/*                hessy(1,ia) = hessy(1,ia) + dedphi*dxiayib                    */              b_hess_a[1,1-1] = b_hess_a[1,1-1] + dedphi*dxiayib
 /*      &                          + d2edphi2*dphidyib*dphidxia                 */                                                                     + d2edphi2*dphidyib*dphidxia ;
-/*                hessz(1,ia) = hessz(1,ia) + dedphi*dxiazib                    */              ib_hess_ia[2,1-1] = ib_hess_ia[2,1-1] + dedphi*dxiazib
+/*                hessz(1,ia) = hessz(1,ia) + dedphi*dxiazib                    */              b_hess_a[2,1-1] = b_hess_a[2,1-1] + dedphi*dxiazib
 /*      &                          + d2edphi2*dphidzib*dphidxia                 */                                                                     + d2edphi2*dphidzib*dphidxia ;
-/*                hessx(2,ia) = hessx(2,ia) + dedphi*dyiaxib                    */              ib_hess_ia[0,2-1] = ib_hess_ia[0,2-1] + dedphi*dyiaxib
+/*                hessx(2,ia) = hessx(2,ia) + dedphi*dyiaxib                    */              b_hess_a[0,2-1] = b_hess_a[0,2-1] + dedphi*dyiaxib
 /*      &                          + d2edphi2*dphidxib*dphidyia                 */                                                                     + d2edphi2*dphidxib*dphidyia ;
-/*                hessy(2,ia) = hessy(2,ia) + dedphi*dyiayib                    */              ib_hess_ia[1,2-1] = ib_hess_ia[1,2-1] + dedphi*dyiayib
+/*                hessy(2,ia) = hessy(2,ia) + dedphi*dyiayib                    */              b_hess_a[1,2-1] = b_hess_a[1,2-1] + dedphi*dyiayib
 /*      &                          + d2edphi2*dphidyib*dphidyia                 */                                                                     + d2edphi2*dphidyib*dphidyia ;
-/*                hessz(2,ia) = hessz(2,ia) + dedphi*dyiazib                    */              ib_hess_ia[2,2-1] = ib_hess_ia[2,2-1] + dedphi*dyiazib
+/*                hessz(2,ia) = hessz(2,ia) + dedphi*dyiazib                    */              b_hess_a[2,2-1] = b_hess_a[2,2-1] + dedphi*dyiazib
 /*      &                          + d2edphi2*dphidzib*dphidyia                 */                                                                     + d2edphi2*dphidzib*dphidyia ;
-/*                hessx(3,ia) = hessx(3,ia) + dedphi*dziaxib                    */              ib_hess_ia[0,3-1] = ib_hess_ia[0,3-1] + dedphi*dziaxib
+/*                hessx(3,ia) = hessx(3,ia) + dedphi*dziaxib                    */              b_hess_a[0,3-1] = b_hess_a[0,3-1] + dedphi*dziaxib
 /*      &                          + d2edphi2*dphidxib*dphidzia                 */                                                                     + d2edphi2*dphidxib*dphidzia ;
-/*                hessy(3,ia) = hessy(3,ia) + dedphi*dziayib                    */              ib_hess_ia[1,3-1] = ib_hess_ia[1,3-1] + dedphi*dziayib
+/*                hessy(3,ia) = hessy(3,ia) + dedphi*dziayib                    */              b_hess_a[1,3-1] = b_hess_a[1,3-1] + dedphi*dziayib
 /*      &                          + d2edphi2*dphidyib*dphidzia                 */                                                                     + d2edphi2*dphidyib*dphidzia ;
-/*                hessz(3,ia) = hessz(3,ia) + dedphi*dziazib                    */              ib_hess_ia[2,3-1] = ib_hess_ia[2,3-1] + dedphi*dziazib
+/*                hessz(3,ia) = hessz(3,ia) + dedphi*dziazib                    */              b_hess_a[2,3-1] = b_hess_a[2,3-1] + dedphi*dziazib
 /*      &                          + d2edphi2*dphidzib*dphidzia                 */                                                                     + d2edphi2*dphidzib*dphidzia ;
-/*                hessx(1,ic) = hessx(1,ic) + dedphi*dxibxic                    */              ib_hess_ic[0,1-1] = ib_hess_ic[0,1-1] + dedphi*dxibxic
+/*                hessx(1,ic) = hessx(1,ic) + dedphi*dxibxic                    */              b_hess_c[0,1-1] = b_hess_c[0,1-1] + dedphi*dxibxic
 /*      &                          + d2edphi2*dphidxib*dphidxic                 */                                                                     + d2edphi2*dphidxib*dphidxic ;
-/*                hessy(1,ic) = hessy(1,ic) + dedphi*dyibxic                    */              ib_hess_ic[1,1-1] = ib_hess_ic[1,1-1] + dedphi*dyibxic
+/*                hessy(1,ic) = hessy(1,ic) + dedphi*dyibxic                    */              b_hess_c[1,1-1] = b_hess_c[1,1-1] + dedphi*dyibxic
 /*      &                          + d2edphi2*dphidyib*dphidxic                 */                                                                     + d2edphi2*dphidyib*dphidxic ;
-/*                hessz(1,ic) = hessz(1,ic) + dedphi*dzibxic                    */              ib_hess_ic[2,1-1] = ib_hess_ic[2,1-1] + dedphi*dzibxic
+/*                hessz(1,ic) = hessz(1,ic) + dedphi*dzibxic                    */              b_hess_c[2,1-1] = b_hess_c[2,1-1] + dedphi*dzibxic
 /*      &                          + d2edphi2*dphidzib*dphidxic                 */                                                                     + d2edphi2*dphidzib*dphidxic ;
-/*                hessx(2,ic) = hessx(2,ic) + dedphi*dxibyic                    */              ib_hess_ic[0,2-1] = ib_hess_ic[0,2-1] + dedphi*dxibyic
+/*                hessx(2,ic) = hessx(2,ic) + dedphi*dxibyic                    */              b_hess_c[0,2-1] = b_hess_c[0,2-1] + dedphi*dxibyic
 /*      &                          + d2edphi2*dphidxib*dphidyic                 */                                                                     + d2edphi2*dphidxib*dphidyic ;
-/*                hessy(2,ic) = hessy(2,ic) + dedphi*dyibyic                    */              ib_hess_ic[1,2-1] = ib_hess_ic[1,2-1] + dedphi*dyibyic
+/*                hessy(2,ic) = hessy(2,ic) + dedphi*dyibyic                    */              b_hess_c[1,2-1] = b_hess_c[1,2-1] + dedphi*dyibyic
 /*      &                          + d2edphi2*dphidyib*dphidyic                 */                                                                     + d2edphi2*dphidyib*dphidyic ;
-/*                hessz(2,ic) = hessz(2,ic) + dedphi*dzibyic                    */              ib_hess_ic[2,2-1] = ib_hess_ic[2,2-1] + dedphi*dzibyic
+/*                hessz(2,ic) = hessz(2,ic) + dedphi*dzibyic                    */              b_hess_c[2,2-1] = b_hess_c[2,2-1] + dedphi*dzibyic
 /*      &                          + d2edphi2*dphidzib*dphidyic                 */                                                                     + d2edphi2*dphidzib*dphidyic ;
-/*                hessx(3,ic) = hessx(3,ic) + dedphi*dxibzic                    */              ib_hess_ic[0,3-1] = ib_hess_ic[0,3-1] + dedphi*dxibzic
+/*                hessx(3,ic) = hessx(3,ic) + dedphi*dxibzic                    */              b_hess_c[0,3-1] = b_hess_c[0,3-1] + dedphi*dxibzic
 /*      &                          + d2edphi2*dphidxib*dphidzic                 */                                                                     + d2edphi2*dphidxib*dphidzic ;
-/*                hessy(3,ic) = hessy(3,ic) + dedphi*dyibzic                    */              ib_hess_ic[1,3-1] = ib_hess_ic[1,3-1] + dedphi*dyibzic
+/*                hessy(3,ic) = hessy(3,ic) + dedphi*dyibzic                    */              b_hess_c[1,3-1] = b_hess_c[1,3-1] + dedphi*dyibzic
 /*      &                          + d2edphi2*dphidyib*dphidzic                 */                                                                     + d2edphi2*dphidyib*dphidzic ;
-/*                hessz(3,ic) = hessz(3,ic) + dedphi*dzibzic                    */              ib_hess_ic[2,3-1] = ib_hess_ic[2,3-1] + dedphi*dzibzic
+/*                hessz(3,ic) = hessz(3,ic) + dedphi*dzibzic                    */              b_hess_c[2,3-1] = b_hess_c[2,3-1] + dedphi*dzibzic
 /*      &                          + d2edphi2*dphidzib*dphidzic                 */                                                                     + d2edphi2*dphidzib*dphidzic ;
-/*                hessx(1,id) = hessx(1,id) + dedphi*dxibxid                    */              ib_hess_id[0,1-1] = ib_hess_id[0,1-1] + dedphi*dxibxid
+/*                hessx(1,id) = hessx(1,id) + dedphi*dxibxid                    */              b_hess_d[0,1-1] = b_hess_d[0,1-1] + dedphi*dxibxid
 /*      &                          + d2edphi2*dphidxib*dphidxid                 */                                                                     + d2edphi2*dphidxib*dphidxid ;
-/*                hessy(1,id) = hessy(1,id) + dedphi*dyibxid                    */              ib_hess_id[1,1-1] = ib_hess_id[1,1-1] + dedphi*dyibxid
+/*                hessy(1,id) = hessy(1,id) + dedphi*dyibxid                    */              b_hess_d[1,1-1] = b_hess_d[1,1-1] + dedphi*dyibxid
 /*      &                          + d2edphi2*dphidyib*dphidxid                 */                                                                     + d2edphi2*dphidyib*dphidxid ;
-/*                hessz(1,id) = hessz(1,id) + dedphi*dzibxid                    */              ib_hess_id[2,1-1] = ib_hess_id[2,1-1] + dedphi*dzibxid
+/*                hessz(1,id) = hessz(1,id) + dedphi*dzibxid                    */              b_hess_d[2,1-1] = b_hess_d[2,1-1] + dedphi*dzibxid
 /*      &                          + d2edphi2*dphidzib*dphidxid                 */                                                                     + d2edphi2*dphidzib*dphidxid ;
-/*                hessx(2,id) = hessx(2,id) + dedphi*dxibyid                    */              ib_hess_id[0,2-1] = ib_hess_id[0,2-1] + dedphi*dxibyid
+/*                hessx(2,id) = hessx(2,id) + dedphi*dxibyid                    */              b_hess_d[0,2-1] = b_hess_d[0,2-1] + dedphi*dxibyid
 /*      &                          + d2edphi2*dphidxib*dphidyid                 */                                                                     + d2edphi2*dphidxib*dphidyid ;
-/*                hessy(2,id) = hessy(2,id) + dedphi*dyibyid                    */              ib_hess_id[1,2-1] = ib_hess_id[1,2-1] + dedphi*dyibyid
+/*                hessy(2,id) = hessy(2,id) + dedphi*dyibyid                    */              b_hess_d[1,2-1] = b_hess_d[1,2-1] + dedphi*dyibyid
 /*      &                          + d2edphi2*dphidyib*dphidyid                 */                                                                     + d2edphi2*dphidyib*dphidyid ;
-/*                hessz(2,id) = hessz(2,id) + dedphi*dzibyid                    */              ib_hess_id[2,2-1] = ib_hess_id[2,2-1] + dedphi*dzibyid
+/*                hessz(2,id) = hessz(2,id) + dedphi*dzibyid                    */              b_hess_d[2,2-1] = b_hess_d[2,2-1] + dedphi*dzibyid
 /*      &                          + d2edphi2*dphidzib*dphidyid                 */                                                                     + d2edphi2*dphidzib*dphidyid ;
-/*                hessx(3,id) = hessx(3,id) + dedphi*dxibzid                    */              ib_hess_id[0,3-1] = ib_hess_id[0,3-1] + dedphi*dxibzid
+/*                hessx(3,id) = hessx(3,id) + dedphi*dxibzid                    */              b_hess_d[0,3-1] = b_hess_d[0,3-1] + dedphi*dxibzid
 /*      &                          + d2edphi2*dphidxib*dphidzid                 */                                                                     + d2edphi2*dphidxib*dphidzid ;
-/*                hessy(3,id) = hessy(3,id) + dedphi*dyibzid                    */              ib_hess_id[1,3-1] = ib_hess_id[1,3-1] + dedphi*dyibzid
+/*                hessy(3,id) = hessy(3,id) + dedphi*dyibzid                    */              b_hess_d[1,3-1] = b_hess_d[1,3-1] + dedphi*dyibzid
 /*      &                          + d2edphi2*dphidyib*dphidzid                 */                                                                     + d2edphi2*dphidyib*dphidzid ;
-/*                hessz(3,id) = hessz(3,id) + dedphi*dzibzid                    */              ib_hess_id[2,3-1] = ib_hess_id[2,3-1] + dedphi*dzibzid
+/*                hessz(3,id) = hessz(3,id) + dedphi*dzibzid                    */              b_hess_d[2,3-1] = b_hess_d[2,3-1] + dedphi*dzibzid
 /*      &                          + d2edphi2*dphidzib*dphidzid                 */                                                                     + d2edphi2*dphidzib*dphidzid ;
 /*             else if (i .eq. ic) then                                         */          //else if (i .eq. ic) then
-/*                hessx(1,ic) = hessx(1,ic) + dedphi*dxicxic                    */              ic_hess_ic[0,1-1] = ic_hess_ic[0,1-1] + dedphi*dxicxic
+/*                hessx(1,ic) = hessx(1,ic) + dedphi*dxicxic                    */              c_hess_c[0,1-1] = c_hess_c[0,1-1] + dedphi*dxicxic
 /*      &                          + d2edphi2*dphidxic*dphidxic                 */                                                                     + d2edphi2*dphidxic*dphidxic ;
-/*                hessy(1,ic) = hessy(1,ic) + dedphi*dxicyic                    */              ic_hess_ic[1,1-1] = ic_hess_ic[1,1-1] + dedphi*dxicyic
+/*                hessy(1,ic) = hessy(1,ic) + dedphi*dxicyic                    */              c_hess_c[1,1-1] = c_hess_c[1,1-1] + dedphi*dxicyic
 /*      &                          + d2edphi2*dphidxic*dphidyic                 */                                                                     + d2edphi2*dphidxic*dphidyic ;
-/*                hessz(1,ic) = hessz(1,ic) + dedphi*dxiczic                    */              ic_hess_ic[2,1-1] = ic_hess_ic[2,1-1] + dedphi*dxiczic
+/*                hessz(1,ic) = hessz(1,ic) + dedphi*dxiczic                    */              c_hess_c[2,1-1] = c_hess_c[2,1-1] + dedphi*dxiczic
 /*      &                          + d2edphi2*dphidxic*dphidzic                 */                                                                     + d2edphi2*dphidxic*dphidzic ;
-/*                hessx(2,ic) = hessx(2,ic) + dedphi*dxicyic                    */              ic_hess_ic[0,2-1] = ic_hess_ic[0,2-1] + dedphi*dxicyic
+/*                hessx(2,ic) = hessx(2,ic) + dedphi*dxicyic                    */              c_hess_c[0,2-1] = c_hess_c[0,2-1] + dedphi*dxicyic
 /*      &                          + d2edphi2*dphidxic*dphidyic                 */                                                                     + d2edphi2*dphidxic*dphidyic ;
-/*                hessy(2,ic) = hessy(2,ic) + dedphi*dyicyic                    */              ic_hess_ic[1,2-1] = ic_hess_ic[1,2-1] + dedphi*dyicyic
+/*                hessy(2,ic) = hessy(2,ic) + dedphi*dyicyic                    */              c_hess_c[1,2-1] = c_hess_c[1,2-1] + dedphi*dyicyic
 /*      &                          + d2edphi2*dphidyic*dphidyic                 */                                                                     + d2edphi2*dphidyic*dphidyic ;
-/*                hessz(2,ic) = hessz(2,ic) + dedphi*dyiczic                    */              ic_hess_ic[2,2-1] = ic_hess_ic[2,2-1] + dedphi*dyiczic
+/*                hessz(2,ic) = hessz(2,ic) + dedphi*dyiczic                    */              c_hess_c[2,2-1] = c_hess_c[2,2-1] + dedphi*dyiczic
 /*      &                          + d2edphi2*dphidyic*dphidzic                 */                                                                     + d2edphi2*dphidyic*dphidzic ;
-/*                hessx(3,ic) = hessx(3,ic) + dedphi*dxiczic                    */              ic_hess_ic[0,3-1] = ic_hess_ic[0,3-1] + dedphi*dxiczic
+/*                hessx(3,ic) = hessx(3,ic) + dedphi*dxiczic                    */              c_hess_c[0,3-1] = c_hess_c[0,3-1] + dedphi*dxiczic
 /*      &                          + d2edphi2*dphidxic*dphidzic                 */                                                                     + d2edphi2*dphidxic*dphidzic ;
-/*                hessy(3,ic) = hessy(3,ic) + dedphi*dyiczic                    */              ic_hess_ic[1,3-1] = ic_hess_ic[1,3-1] + dedphi*dyiczic
+/*                hessy(3,ic) = hessy(3,ic) + dedphi*dyiczic                    */              c_hess_c[1,3-1] = c_hess_c[1,3-1] + dedphi*dyiczic
 /*      &                          + d2edphi2*dphidyic*dphidzic                 */                                                                     + d2edphi2*dphidyic*dphidzic ;
-/*                hessz(3,ic) = hessz(3,ic) + dedphi*dziczic                    */              ic_hess_ic[2,3-1] = ic_hess_ic[2,3-1] + dedphi*dziczic
+/*                hessz(3,ic) = hessz(3,ic) + dedphi*dziczic                    */              c_hess_c[2,3-1] = c_hess_c[2,3-1] + dedphi*dziczic
 /*      &                          + d2edphi2*dphidzic*dphidzic                 */                                                                     + d2edphi2*dphidzic*dphidzic ;
-/*                hessx(1,ia) = hessx(1,ia) + dedphi*dxiaxic                    */              ic_hess_ia[0,1-1] = ic_hess_ia[0,1-1] + dedphi*dxiaxic
+/*                hessx(1,ia) = hessx(1,ia) + dedphi*dxiaxic                    */              c_hess_a[0,1-1] = c_hess_a[0,1-1] + dedphi*dxiaxic
 /*      &                          + d2edphi2*dphidxic*dphidxia                 */                                                                     + d2edphi2*dphidxic*dphidxia ;
-/*                hessy(1,ia) = hessy(1,ia) + dedphi*dxiayic                    */              ic_hess_ia[1,1-1] = ic_hess_ia[1,1-1] + dedphi*dxiayic
+/*                hessy(1,ia) = hessy(1,ia) + dedphi*dxiayic                    */              c_hess_a[1,1-1] = c_hess_a[1,1-1] + dedphi*dxiayic
 /*      &                          + d2edphi2*dphidyic*dphidxia                 */                                                                     + d2edphi2*dphidyic*dphidxia ;
-/*                hessz(1,ia) = hessz(1,ia) + dedphi*dxiazic                    */              ic_hess_ia[2,1-1] = ic_hess_ia[2,1-1] + dedphi*dxiazic
+/*                hessz(1,ia) = hessz(1,ia) + dedphi*dxiazic                    */              c_hess_a[2,1-1] = c_hess_a[2,1-1] + dedphi*dxiazic
 /*      &                          + d2edphi2*dphidzic*dphidxia                 */                                                                     + d2edphi2*dphidzic*dphidxia ;
-/*                hessx(2,ia) = hessx(2,ia) + dedphi*dyiaxic                    */              ic_hess_ia[0,2-1] = ic_hess_ia[0,2-1] + dedphi*dyiaxic
+/*                hessx(2,ia) = hessx(2,ia) + dedphi*dyiaxic                    */              c_hess_a[0,2-1] = c_hess_a[0,2-1] + dedphi*dyiaxic
 /*      &                          + d2edphi2*dphidxic*dphidyia                 */                                                                     + d2edphi2*dphidxic*dphidyia ;
-/*                hessy(2,ia) = hessy(2,ia) + dedphi*dyiayic                    */              ic_hess_ia[1,2-1] = ic_hess_ia[1,2-1] + dedphi*dyiayic
+/*                hessy(2,ia) = hessy(2,ia) + dedphi*dyiayic                    */              c_hess_a[1,2-1] = c_hess_a[1,2-1] + dedphi*dyiayic
 /*      &                          + d2edphi2*dphidyic*dphidyia                 */                                                                     + d2edphi2*dphidyic*dphidyia ;
-/*                hessz(2,ia) = hessz(2,ia) + dedphi*dyiazic                    */              ic_hess_ia[2,2-1] = ic_hess_ia[2,2-1] + dedphi*dyiazic
+/*                hessz(2,ia) = hessz(2,ia) + dedphi*dyiazic                    */              c_hess_a[2,2-1] = c_hess_a[2,2-1] + dedphi*dyiazic
 /*      &                          + d2edphi2*dphidzic*dphidyia                 */                                                                     + d2edphi2*dphidzic*dphidyia ;
-/*                hessx(3,ia) = hessx(3,ia) + dedphi*dziaxic                    */              ic_hess_ia[0,3-1] = ic_hess_ia[0,3-1] + dedphi*dziaxic
+/*                hessx(3,ia) = hessx(3,ia) + dedphi*dziaxic                    */              c_hess_a[0,3-1] = c_hess_a[0,3-1] + dedphi*dziaxic
 /*      &                          + d2edphi2*dphidxic*dphidzia                 */                                                                     + d2edphi2*dphidxic*dphidzia ;
-/*                hessy(3,ia) = hessy(3,ia) + dedphi*dziayic                    */              ic_hess_ia[1,3-1] = ic_hess_ia[1,3-1] + dedphi*dziayic
+/*                hessy(3,ia) = hessy(3,ia) + dedphi*dziayic                    */              c_hess_a[1,3-1] = c_hess_a[1,3-1] + dedphi*dziayic
 /*      &                          + d2edphi2*dphidyic*dphidzia                 */                                                                     + d2edphi2*dphidyic*dphidzia ;
-/*                hessz(3,ia) = hessz(3,ia) + dedphi*dziazic                    */              ic_hess_ia[2,3-1] = ic_hess_ia[2,3-1] + dedphi*dziazic
+/*                hessz(3,ia) = hessz(3,ia) + dedphi*dziazic                    */              c_hess_a[2,3-1] = c_hess_a[2,3-1] + dedphi*dziazic
 /*      &                          + d2edphi2*dphidzic*dphidzia                 */                                                                     + d2edphi2*dphidzic*dphidzia ;
-/*                hessx(1,ib) = hessx(1,ib) + dedphi*dxibxic                    */              ic_hess_ib[0,1-1] = ic_hess_ib[0,1-1] + dedphi*dxibxic
+/*                hessx(1,ib) = hessx(1,ib) + dedphi*dxibxic                    */              c_hess_b[0,1-1] = c_hess_b[0,1-1] + dedphi*dxibxic
 /*      &                          + d2edphi2*dphidxic*dphidxib                 */                                                                     + d2edphi2*dphidxic*dphidxib ;
-/*                hessy(1,ib) = hessy(1,ib) + dedphi*dxibyic                    */              ic_hess_ib[1,1-1] = ic_hess_ib[1,1-1] + dedphi*dxibyic
+/*                hessy(1,ib) = hessy(1,ib) + dedphi*dxibyic                    */              c_hess_b[1,1-1] = c_hess_b[1,1-1] + dedphi*dxibyic
 /*      &                          + d2edphi2*dphidyic*dphidxib                 */                                                                     + d2edphi2*dphidyic*dphidxib ;
-/*                hessz(1,ib) = hessz(1,ib) + dedphi*dxibzic                    */              ic_hess_ib[2,1-1] = ic_hess_ib[2,1-1] + dedphi*dxibzic
+/*                hessz(1,ib) = hessz(1,ib) + dedphi*dxibzic                    */              c_hess_b[2,1-1] = c_hess_b[2,1-1] + dedphi*dxibzic
 /*      &                          + d2edphi2*dphidzic*dphidxib                 */                                                                     + d2edphi2*dphidzic*dphidxib ;
-/*                hessx(2,ib) = hessx(2,ib) + dedphi*dyibxic                    */              ic_hess_ib[0,2-1] = ic_hess_ib[0,2-1] + dedphi*dyibxic
+/*                hessx(2,ib) = hessx(2,ib) + dedphi*dyibxic                    */              c_hess_b[0,2-1] = c_hess_b[0,2-1] + dedphi*dyibxic
 /*      &                          + d2edphi2*dphidxic*dphidyib                 */                                                                     + d2edphi2*dphidxic*dphidyib ;
-/*                hessy(2,ib) = hessy(2,ib) + dedphi*dyibyic                    */              ic_hess_ib[1,2-1] = ic_hess_ib[1,2-1] + dedphi*dyibyic
+/*                hessy(2,ib) = hessy(2,ib) + dedphi*dyibyic                    */              c_hess_b[1,2-1] = c_hess_b[1,2-1] + dedphi*dyibyic
 /*      &                          + d2edphi2*dphidyic*dphidyib                 */                                                                     + d2edphi2*dphidyic*dphidyib ;
-/*                hessz(2,ib) = hessz(2,ib) + dedphi*dyibzic                    */              ic_hess_ib[2,2-1] = ic_hess_ib[2,2-1] + dedphi*dyibzic
+/*                hessz(2,ib) = hessz(2,ib) + dedphi*dyibzic                    */              c_hess_b[2,2-1] = c_hess_b[2,2-1] + dedphi*dyibzic
 /*      &                          + d2edphi2*dphidzic*dphidyib                 */                                                                     + d2edphi2*dphidzic*dphidyib ;
-/*                hessx(3,ib) = hessx(3,ib) + dedphi*dzibxic                    */              ic_hess_ib[0,3-1] = ic_hess_ib[0,3-1] + dedphi*dzibxic
+/*                hessx(3,ib) = hessx(3,ib) + dedphi*dzibxic                    */              c_hess_b[0,3-1] = c_hess_b[0,3-1] + dedphi*dzibxic
 /*      &                          + d2edphi2*dphidxic*dphidzib                 */                                                                     + d2edphi2*dphidxic*dphidzib ;
-/*                hessy(3,ib) = hessy(3,ib) + dedphi*dzibyic                    */              ic_hess_ib[1,3-1] = ic_hess_ib[1,3-1] + dedphi*dzibyic
+/*                hessy(3,ib) = hessy(3,ib) + dedphi*dzibyic                    */              c_hess_b[1,3-1] = c_hess_b[1,3-1] + dedphi*dzibyic
 /*      &                          + d2edphi2*dphidyic*dphidzib                 */                                                                     + d2edphi2*dphidyic*dphidzib ;
-/*                hessz(3,ib) = hessz(3,ib) + dedphi*dzibzic                    */              ic_hess_ib[2,3-1] = ic_hess_ib[2,3-1] + dedphi*dzibzic
+/*                hessz(3,ib) = hessz(3,ib) + dedphi*dzibzic                    */              c_hess_b[2,3-1] = c_hess_b[2,3-1] + dedphi*dzibzic
 /*      &                          + d2edphi2*dphidzic*dphidzib                 */                                                                     + d2edphi2*dphidzic*dphidzib ;
-/*                hessx(1,id) = hessx(1,id) + dedphi*dxicxid                    */              ic_hess_id[0,1-1] = ic_hess_id[0,1-1] + dedphi*dxicxid
+/*                hessx(1,id) = hessx(1,id) + dedphi*dxicxid                    */              c_hess_d[0,1-1] = c_hess_d[0,1-1] + dedphi*dxicxid
 /*      &                          + d2edphi2*dphidxic*dphidxid                 */                                                                     + d2edphi2*dphidxic*dphidxid ;
-/*                hessy(1,id) = hessy(1,id) + dedphi*dyicxid                    */              ic_hess_id[1,1-1] = ic_hess_id[1,1-1] + dedphi*dyicxid
+/*                hessy(1,id) = hessy(1,id) + dedphi*dyicxid                    */              c_hess_d[1,1-1] = c_hess_d[1,1-1] + dedphi*dyicxid
 /*      &                          + d2edphi2*dphidyic*dphidxid                 */                                                                     + d2edphi2*dphidyic*dphidxid ;
-/*                hessz(1,id) = hessz(1,id) + dedphi*dzicxid                    */              ic_hess_id[2,1-1] = ic_hess_id[2,1-1] + dedphi*dzicxid
+/*                hessz(1,id) = hessz(1,id) + dedphi*dzicxid                    */              c_hess_d[2,1-1] = c_hess_d[2,1-1] + dedphi*dzicxid
 /*      &                          + d2edphi2*dphidzic*dphidxid                 */                                                                     + d2edphi2*dphidzic*dphidxid ;
-/*                hessx(2,id) = hessx(2,id) + dedphi*dxicyid                    */              ic_hess_id[0,2-1] = ic_hess_id[0,2-1] + dedphi*dxicyid
+/*                hessx(2,id) = hessx(2,id) + dedphi*dxicyid                    */              c_hess_d[0,2-1] = c_hess_d[0,2-1] + dedphi*dxicyid
 /*      &                          + d2edphi2*dphidxic*dphidyid                 */                                                                     + d2edphi2*dphidxic*dphidyid ;
-/*                hessy(2,id) = hessy(2,id) + dedphi*dyicyid                    */              ic_hess_id[1,2-1] = ic_hess_id[1,2-1] + dedphi*dyicyid
+/*                hessy(2,id) = hessy(2,id) + dedphi*dyicyid                    */              c_hess_d[1,2-1] = c_hess_d[1,2-1] + dedphi*dyicyid
 /*      &                          + d2edphi2*dphidyic*dphidyid                 */                                                                     + d2edphi2*dphidyic*dphidyid ;
-/*                hessz(2,id) = hessz(2,id) + dedphi*dzicyid                    */              ic_hess_id[2,2-1] = ic_hess_id[2,2-1] + dedphi*dzicyid
+/*                hessz(2,id) = hessz(2,id) + dedphi*dzicyid                    */              c_hess_d[2,2-1] = c_hess_d[2,2-1] + dedphi*dzicyid
 /*      &                          + d2edphi2*dphidzic*dphidyid                 */                                                                     + d2edphi2*dphidzic*dphidyid ;
-/*                hessx(3,id) = hessx(3,id) + dedphi*dxiczid                    */              ic_hess_id[0,3-1] = ic_hess_id[0,3-1] + dedphi*dxiczid
+/*                hessx(3,id) = hessx(3,id) + dedphi*dxiczid                    */              c_hess_d[0,3-1] = c_hess_d[0,3-1] + dedphi*dxiczid
 /*      &                          + d2edphi2*dphidxic*dphidzid                 */                                                                     + d2edphi2*dphidxic*dphidzid ;
-/*                hessy(3,id) = hessy(3,id) + dedphi*dyiczid                    */              ic_hess_id[1,3-1] = ic_hess_id[1,3-1] + dedphi*dyiczid
+/*                hessy(3,id) = hessy(3,id) + dedphi*dyiczid                    */              c_hess_d[1,3-1] = c_hess_d[1,3-1] + dedphi*dyiczid
 /*      &                          + d2edphi2*dphidyic*dphidzid                 */                                                                     + d2edphi2*dphidyic*dphidzid ;
-/*                hessz(3,id) = hessz(3,id) + dedphi*dziczid                    */              ic_hess_id[2,3-1] = ic_hess_id[2,3-1] + dedphi*dziczid
+/*                hessz(3,id) = hessz(3,id) + dedphi*dziczid                    */              c_hess_d[2,3-1] = c_hess_d[2,3-1] + dedphi*dziczid
 /*      &                          + d2edphi2*dphidzic*dphidzid                 */                                                                     + d2edphi2*dphidzic*dphidzid ;
 /*             else if (i .eq. id) then                                         */          //else if (i .eq. id) then
-/*                hessx(1,id) = hessx(1,id) + dedphi*dxidxid                    */              id_hess_id[0,1-1] = id_hess_id[0,1-1] + dedphi*dxidxid
+/*                hessx(1,id) = hessx(1,id) + dedphi*dxidxid                    */              d_hess_d[0,1-1] = d_hess_d[0,1-1] + dedphi*dxidxid
 /*      &                          + d2edphi2*dphidxid*dphidxid                 */                                                                     + d2edphi2*dphidxid*dphidxid ;
-/*                hessy(1,id) = hessy(1,id) + dedphi*dxidyid                    */              id_hess_id[1,1-1] = id_hess_id[1,1-1] + dedphi*dxidyid
+/*                hessy(1,id) = hessy(1,id) + dedphi*dxidyid                    */              d_hess_d[1,1-1] = d_hess_d[1,1-1] + dedphi*dxidyid
 /*      &                          + d2edphi2*dphidxid*dphidyid                 */                                                                     + d2edphi2*dphidxid*dphidyid ;
-/*                hessz(1,id) = hessz(1,id) + dedphi*dxidzid                    */              id_hess_id[2,1-1] = id_hess_id[2,1-1] + dedphi*dxidzid
+/*                hessz(1,id) = hessz(1,id) + dedphi*dxidzid                    */              d_hess_d[2,1-1] = d_hess_d[2,1-1] + dedphi*dxidzid
 /*      &                          + d2edphi2*dphidxid*dphidzid                 */                                                                     + d2edphi2*dphidxid*dphidzid ;
-/*                hessx(2,id) = hessx(2,id) + dedphi*dxidyid                    */              id_hess_id[0,2-1] = id_hess_id[0,2-1] + dedphi*dxidyid
+/*                hessx(2,id) = hessx(2,id) + dedphi*dxidyid                    */              d_hess_d[0,2-1] = d_hess_d[0,2-1] + dedphi*dxidyid
 /*      &                          + d2edphi2*dphidxid*dphidyid                 */                                                                     + d2edphi2*dphidxid*dphidyid ;
-/*                hessy(2,id) = hessy(2,id) + dedphi*dyidyid                    */              id_hess_id[1,2-1] = id_hess_id[1,2-1] + dedphi*dyidyid
+/*                hessy(2,id) = hessy(2,id) + dedphi*dyidyid                    */              d_hess_d[1,2-1] = d_hess_d[1,2-1] + dedphi*dyidyid
 /*      &                          + d2edphi2*dphidyid*dphidyid                 */                                                                     + d2edphi2*dphidyid*dphidyid ;
-/*                hessz(2,id) = hessz(2,id) + dedphi*dyidzid                    */              id_hess_id[2,2-1] = id_hess_id[2,2-1] + dedphi*dyidzid
+/*                hessz(2,id) = hessz(2,id) + dedphi*dyidzid                    */              d_hess_d[2,2-1] = d_hess_d[2,2-1] + dedphi*dyidzid
 /*      &                          + d2edphi2*dphidyid*dphidzid                 */                                                                     + d2edphi2*dphidyid*dphidzid ;
-/*                hessx(3,id) = hessx(3,id) + dedphi*dxidzid                    */              id_hess_id[0,3-1] = id_hess_id[0,3-1] + dedphi*dxidzid
+/*                hessx(3,id) = hessx(3,id) + dedphi*dxidzid                    */              d_hess_d[0,3-1] = d_hess_d[0,3-1] + dedphi*dxidzid
 /*      &                          + d2edphi2*dphidxid*dphidzid                 */                                                                     + d2edphi2*dphidxid*dphidzid ;
-/*                hessy(3,id) = hessy(3,id) + dedphi*dyidzid                    */              id_hess_id[1,3-1] = id_hess_id[1,3-1] + dedphi*dyidzid
+/*                hessy(3,id) = hessy(3,id) + dedphi*dyidzid                    */              d_hess_d[1,3-1] = d_hess_d[1,3-1] + dedphi*dyidzid
 /*      &                          + d2edphi2*dphidyid*dphidzid                 */                                                                     + d2edphi2*dphidyid*dphidzid ;
-/*                hessz(3,id) = hessz(3,id) + dedphi*dzidzid                    */              id_hess_id[2,3-1] = id_hess_id[2,3-1] + dedphi*dzidzid
+/*                hessz(3,id) = hessz(3,id) + dedphi*dzidzid                    */              d_hess_d[2,3-1] = d_hess_d[2,3-1] + dedphi*dzidzid
 /*      &                          + d2edphi2*dphidzid*dphidzid                 */                                                                     + d2edphi2*dphidzid*dphidzid ;
-/*                hessx(1,ia) = hessx(1,ia) + dedphi*dxiaxid                    */              id_hess_ia[0,1-1] = id_hess_ia[0,1-1] + dedphi*dxiaxid
+/*                hessx(1,ia) = hessx(1,ia) + dedphi*dxiaxid                    */              d_hess_a[0,1-1] = d_hess_a[0,1-1] + dedphi*dxiaxid
 /*      &                          + d2edphi2*dphidxid*dphidxia                 */                                                                     + d2edphi2*dphidxid*dphidxia ;
-/*                hessy(1,ia) = hessy(1,ia) + dedphi*dxiayid                    */              id_hess_ia[1,1-1] = id_hess_ia[1,1-1] + dedphi*dxiayid
+/*                hessy(1,ia) = hessy(1,ia) + dedphi*dxiayid                    */              d_hess_a[1,1-1] = d_hess_a[1,1-1] + dedphi*dxiayid
 /*      &                          + d2edphi2*dphidyid*dphidxia                 */                                                                     + d2edphi2*dphidyid*dphidxia ;
-/*                hessz(1,ia) = hessz(1,ia) + dedphi*dxiazid                    */              id_hess_ia[2,1-1] = id_hess_ia[2,1-1] + dedphi*dxiazid
+/*                hessz(1,ia) = hessz(1,ia) + dedphi*dxiazid                    */              d_hess_a[2,1-1] = d_hess_a[2,1-1] + dedphi*dxiazid
 /*      &                          + d2edphi2*dphidzid*dphidxia                 */                                                                     + d2edphi2*dphidzid*dphidxia ;
-/*                hessx(2,ia) = hessx(2,ia) + dedphi*dyiaxid                    */              id_hess_ia[0,2-1] = id_hess_ia[0,2-1] + dedphi*dyiaxid
+/*                hessx(2,ia) = hessx(2,ia) + dedphi*dyiaxid                    */              d_hess_a[0,2-1] = d_hess_a[0,2-1] + dedphi*dyiaxid
 /*      &                          + d2edphi2*dphidxid*dphidyia                 */                                                                     + d2edphi2*dphidxid*dphidyia ;
-/*                hessy(2,ia) = hessy(2,ia) + dedphi*dyiayid                    */              id_hess_ia[1,2-1] = id_hess_ia[1,2-1] + dedphi*dyiayid
+/*                hessy(2,ia) = hessy(2,ia) + dedphi*dyiayid                    */              d_hess_a[1,2-1] = d_hess_a[1,2-1] + dedphi*dyiayid
 /*      &                          + d2edphi2*dphidyid*dphidyia                 */                                                                     + d2edphi2*dphidyid*dphidyia ;
-/*                hessz(2,ia) = hessz(2,ia) + dedphi*dyiazid                    */              id_hess_ia[2,2-1] = id_hess_ia[2,2-1] + dedphi*dyiazid
+/*                hessz(2,ia) = hessz(2,ia) + dedphi*dyiazid                    */              d_hess_a[2,2-1] = d_hess_a[2,2-1] + dedphi*dyiazid
 /*      &                          + d2edphi2*dphidzid*dphidyia                 */                                                                     + d2edphi2*dphidzid*dphidyia ;
-/*                hessx(3,ia) = hessx(3,ia) + dedphi*dziaxid                    */              id_hess_ia[0,3-1] = id_hess_ia[0,3-1] + dedphi*dziaxid
+/*                hessx(3,ia) = hessx(3,ia) + dedphi*dziaxid                    */              d_hess_a[0,3-1] = d_hess_a[0,3-1] + dedphi*dziaxid
 /*      &                          + d2edphi2*dphidxid*dphidzia                 */                                                                     + d2edphi2*dphidxid*dphidzia ;
-/*                hessy(3,ia) = hessy(3,ia) + dedphi*dziayid                    */              id_hess_ia[1,3-1] = id_hess_ia[1,3-1] + dedphi*dziayid
+/*                hessy(3,ia) = hessy(3,ia) + dedphi*dziayid                    */              d_hess_a[1,3-1] = d_hess_a[1,3-1] + dedphi*dziayid
 /*      &                          + d2edphi2*dphidyid*dphidzia                 */                                                                     + d2edphi2*dphidyid*dphidzia ;
-/*                hessz(3,ia) = hessz(3,ia) + dedphi*dziazid                    */              id_hess_ia[2,3-1] = id_hess_ia[2,3-1] + dedphi*dziazid
+/*                hessz(3,ia) = hessz(3,ia) + dedphi*dziazid                    */              d_hess_a[2,3-1] = d_hess_a[2,3-1] + dedphi*dziazid
 /*      &                          + d2edphi2*dphidzid*dphidzia                 */                                                                     + d2edphi2*dphidzid*dphidzia ;
-/*                hessx(1,ib) = hessx(1,ib) + dedphi*dxibxid                    */              id_hess_ib[0,1-1] = id_hess_ib[0,1-1] + dedphi*dxibxid
+/*                hessx(1,ib) = hessx(1,ib) + dedphi*dxibxid                    */              d_hess_b[0,1-1] = d_hess_b[0,1-1] + dedphi*dxibxid
 /*      &                          + d2edphi2*dphidxid*dphidxib                 */                                                                     + d2edphi2*dphidxid*dphidxib ;
-/*                hessy(1,ib) = hessy(1,ib) + dedphi*dxibyid                    */              id_hess_ib[1,1-1] = id_hess_ib[1,1-1] + dedphi*dxibyid
+/*                hessy(1,ib) = hessy(1,ib) + dedphi*dxibyid                    */              d_hess_b[1,1-1] = d_hess_b[1,1-1] + dedphi*dxibyid
 /*      &                          + d2edphi2*dphidyid*dphidxib                 */                                                                     + d2edphi2*dphidyid*dphidxib ;
-/*                hessz(1,ib) = hessz(1,ib) + dedphi*dxibzid                    */              id_hess_ib[2,1-1] = id_hess_ib[2,1-1] + dedphi*dxibzid
+/*                hessz(1,ib) = hessz(1,ib) + dedphi*dxibzid                    */              d_hess_b[2,1-1] = d_hess_b[2,1-1] + dedphi*dxibzid
 /*      &                          + d2edphi2*dphidzid*dphidxib                 */                                                                     + d2edphi2*dphidzid*dphidxib ;
-/*                hessx(2,ib) = hessx(2,ib) + dedphi*dyibxid                    */              id_hess_ib[0,2-1] = id_hess_ib[0,2-1] + dedphi*dyibxid
+/*                hessx(2,ib) = hessx(2,ib) + dedphi*dyibxid                    */              d_hess_b[0,2-1] = d_hess_b[0,2-1] + dedphi*dyibxid
 /*      &                          + d2edphi2*dphidxid*dphidyib                 */                                                                     + d2edphi2*dphidxid*dphidyib ;
-/*                hessy(2,ib) = hessy(2,ib) + dedphi*dyibyid                    */              id_hess_ib[1,2-1] = id_hess_ib[1,2-1] + dedphi*dyibyid
+/*                hessy(2,ib) = hessy(2,ib) + dedphi*dyibyid                    */              d_hess_b[1,2-1] = d_hess_b[1,2-1] + dedphi*dyibyid
 /*      &                          + d2edphi2*dphidyid*dphidyib                 */                                                                     + d2edphi2*dphidyid*dphidyib ;
-/*                hessz(2,ib) = hessz(2,ib) + dedphi*dyibzid                    */              id_hess_ib[2,2-1] = id_hess_ib[2,2-1] + dedphi*dyibzid
+/*                hessz(2,ib) = hessz(2,ib) + dedphi*dyibzid                    */              d_hess_b[2,2-1] = d_hess_b[2,2-1] + dedphi*dyibzid
 /*      &                          + d2edphi2*dphidzid*dphidyib                 */                                                                     + d2edphi2*dphidzid*dphidyib ;
-/*                hessx(3,ib) = hessx(3,ib) + dedphi*dzibxid                    */              id_hess_ib[0,3-1] = id_hess_ib[0,3-1] + dedphi*dzibxid
+/*                hessx(3,ib) = hessx(3,ib) + dedphi*dzibxid                    */              d_hess_b[0,3-1] = d_hess_b[0,3-1] + dedphi*dzibxid
 /*      &                          + d2edphi2*dphidxid*dphidzib                 */                                                                     + d2edphi2*dphidxid*dphidzib ;
-/*                hessy(3,ib) = hessy(3,ib) + dedphi*dzibyid                    */              id_hess_ib[1,3-1] = id_hess_ib[1,3-1] + dedphi*dzibyid
+/*                hessy(3,ib) = hessy(3,ib) + dedphi*dzibyid                    */              d_hess_b[1,3-1] = d_hess_b[1,3-1] + dedphi*dzibyid
 /*      &                          + d2edphi2*dphidyid*dphidzib                 */                                                                     + d2edphi2*dphidyid*dphidzib ;
-/*                hessz(3,ib) = hessz(3,ib) + dedphi*dzibzid                    */              id_hess_ib[2,3-1] = id_hess_ib[2,3-1] + dedphi*dzibzid
+/*                hessz(3,ib) = hessz(3,ib) + dedphi*dzibzid                    */              d_hess_b[2,3-1] = d_hess_b[2,3-1] + dedphi*dzibzid
 /*      &                          + d2edphi2*dphidzid*dphidzib                 */                                                                     + d2edphi2*dphidzid*dphidzib ;
-/*                hessx(1,ic) = hessx(1,ic) + dedphi*dxicxid                    */              id_hess_ic[0,1-1] = id_hess_ic[0,1-1] + dedphi*dxicxid
+/*                hessx(1,ic) = hessx(1,ic) + dedphi*dxicxid                    */              d_hess_c[0,1-1] = d_hess_c[0,1-1] + dedphi*dxicxid
 /*      &                          + d2edphi2*dphidxid*dphidxic                 */                                                                     + d2edphi2*dphidxid*dphidxic ;
-/*                hessy(1,ic) = hessy(1,ic) + dedphi*dxicyid                    */              id_hess_ic[1,1-1] = id_hess_ic[1,1-1] + dedphi*dxicyid
+/*                hessy(1,ic) = hessy(1,ic) + dedphi*dxicyid                    */              d_hess_c[1,1-1] = d_hess_c[1,1-1] + dedphi*dxicyid
 /*      &                          + d2edphi2*dphidyid*dphidxic                 */                                                                     + d2edphi2*dphidyid*dphidxic ;
-/*                hessz(1,ic) = hessz(1,ic) + dedphi*dxiczid                    */              id_hess_ic[2,1-1] = id_hess_ic[2,1-1] + dedphi*dxiczid
+/*                hessz(1,ic) = hessz(1,ic) + dedphi*dxiczid                    */              d_hess_c[2,1-1] = d_hess_c[2,1-1] + dedphi*dxiczid
 /*      &                          + d2edphi2*dphidzid*dphidxic                 */                                                                     + d2edphi2*dphidzid*dphidxic ;
-/*                hessx(2,ic) = hessx(2,ic) + dedphi*dyicxid                    */              id_hess_ic[0,2-1] = id_hess_ic[0,2-1] + dedphi*dyicxid
+/*                hessx(2,ic) = hessx(2,ic) + dedphi*dyicxid                    */              d_hess_c[0,2-1] = d_hess_c[0,2-1] + dedphi*dyicxid
 /*      &                          + d2edphi2*dphidxid*dphidyic                 */                                                                     + d2edphi2*dphidxid*dphidyic ;
-/*                hessy(2,ic) = hessy(2,ic) + dedphi*dyicyid                    */              id_hess_ic[1,2-1] = id_hess_ic[1,2-1] + dedphi*dyicyid
+/*                hessy(2,ic) = hessy(2,ic) + dedphi*dyicyid                    */              d_hess_c[1,2-1] = d_hess_c[1,2-1] + dedphi*dyicyid
 /*      &                          + d2edphi2*dphidyid*dphidyic                 */                                                                     + d2edphi2*dphidyid*dphidyic ;
-/*                hessz(2,ic) = hessz(2,ic) + dedphi*dyiczid                    */              id_hess_ic[2,2-1] = id_hess_ic[2,2-1] + dedphi*dyiczid
+/*                hessz(2,ic) = hessz(2,ic) + dedphi*dyiczid                    */              d_hess_c[2,2-1] = d_hess_c[2,2-1] + dedphi*dyiczid
 /*      &                          + d2edphi2*dphidzid*dphidyic                 */                                                                     + d2edphi2*dphidzid*dphidyic ;
-/*                hessx(3,ic) = hessx(3,ic) + dedphi*dzicxid                    */              id_hess_ic[0,3-1] = id_hess_ic[0,3-1] + dedphi*dzicxid
+/*                hessx(3,ic) = hessx(3,ic) + dedphi*dzicxid                    */              d_hess_c[0,3-1] = d_hess_c[0,3-1] + dedphi*dzicxid
 /*      &                          + d2edphi2*dphidxid*dphidzic                 */                                                                     + d2edphi2*dphidxid*dphidzic ;
-/*                hessy(3,ic) = hessy(3,ic) + dedphi*dzicyid                    */              id_hess_ic[1,3-1] = id_hess_ic[1,3-1] + dedphi*dzicyid
+/*                hessy(3,ic) = hessy(3,ic) + dedphi*dzicyid                    */              d_hess_c[1,3-1] = d_hess_c[1,3-1] + dedphi*dzicyid
 /*      &                          + d2edphi2*dphidyid*dphidzic                 */                                                                     + d2edphi2*dphidyid*dphidzic ;
-/*                hessz(3,ic) = hessz(3,ic) + dedphi*dziczid                    */              id_hess_ic[2,3-1] = id_hess_ic[2,3-1] + dedphi*dziczid
+/*                hessz(3,ic) = hessz(3,ic) + dedphi*dziczid                    */              d_hess_c[2,3-1] = d_hess_c[2,3-1] + dedphi*dziczid
 /*      &                          + d2edphi2*dphidzid*dphidzic                 */                                                                     + d2edphi2*dphidzid*dphidzic ;
 /*             end if                                                           */          //end if
 /*          end if                                                              */

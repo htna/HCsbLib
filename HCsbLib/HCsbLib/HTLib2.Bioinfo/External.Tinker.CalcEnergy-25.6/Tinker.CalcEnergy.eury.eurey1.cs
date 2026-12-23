@@ -13,13 +13,13 @@ namespace HTLib2.Bioinfo
             {
                 public static void eurey1
                     ( double[] coord_a, double[] coord_c, Tinker.Prm.Ureybrad ureybrad
-                    , ref SVector3 forc_a, ref SVector3 forc_c, ref double enrg)
+                    , ref SVector3 grad_a, ref SVector3 grad_c, ref double enrg)
                 {
-                    eurey1(coord_a, coord_c, ureybrad.Kub, ureybrad.S0, ref forc_a, ref forc_c, ref enrg);
+                    eurey1(coord_a, coord_c, ureybrad.Kub, ureybrad.S0, ref grad_a, ref grad_c, ref enrg);
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
-                // The forc arguments accumulate the energy gradient (+dE/dx), as in Tinker.
+                // The grad arguments accumulate the energy gradient (+dE/dx), as in Tinker.
 /// c                                                                           */
 /// c                                                                           */
 /// c     ###################################################                   */
@@ -41,7 +41,7 @@ namespace HTLib2.Bioinfo
 /*       subroutine eurey1                                                      */  public static void eurey1
 /*       use atoms                                                              */      ( double[] coord_a, double[] coord_c
 /*       use bound                                                              */      , double ureybrad_Kub, double ureybrad_S0
-/*       use deriv                                                              */      , ref SVector3 forc_a, ref SVector3 forc_c, ref double enrg)
+/*       use deriv                                                              */      , ref SVector3 grad_a, ref SVector3 grad_c, ref double enrg)
 /*       use energi                                                             */  {
 /*       use group                                                              */      double x_ia = coord_a[0];
 /*       use urey                                                               */      double y_ia = coord_a[1];
@@ -122,12 +122,12 @@ namespace HTLib2.Bioinfo
 /// c     increment the total Urey-Bradley energy and first derivatives         */
 /// c                                                                           */
 /*             eub = eub + e                                                    */      enrg = enrg + e                 ;
-/*             deub(1,ia) = deub(1,ia) + dedx                                   */      forc_a[1-1] = forc_a[1-1] + dedx;
-/*             deub(2,ia) = deub(2,ia) + dedy                                   */      forc_a[2-1] = forc_a[2-1] + dedy;
-/*             deub(3,ia) = deub(3,ia) + dedz                                   */      forc_a[3-1] = forc_a[3-1] + dedz;
-/*             deub(1,ic) = deub(1,ic) - dedx                                   */      forc_c[1-1] = forc_c[1-1] - dedx;
-/*             deub(2,ic) = deub(2,ic) - dedy                                   */      forc_c[2-1] = forc_c[2-1] - dedy;
-/*             deub(3,ic) = deub(3,ic) - dedz                                   */      forc_c[3-1] = forc_c[3-1] - dedz;
+/*             deub(1,ia) = deub(1,ia) + dedx                                   */      grad_a[1-1] = grad_a[1-1] + dedx;
+/*             deub(2,ia) = deub(2,ia) + dedy                                   */      grad_a[2-1] = grad_a[2-1] + dedy;
+/*             deub(3,ia) = deub(3,ia) + dedz                                   */      grad_a[3-1] = grad_a[3-1] + dedz;
+/*             deub(1,ic) = deub(1,ic) - dedx                                   */      grad_c[1-1] = grad_c[1-1] - dedx;
+/*             deub(2,ic) = deub(2,ic) - dedy                                   */      grad_c[2-1] = grad_c[2-1] - dedy;
+/*             deub(3,ic) = deub(3,ic) - dedz                                   */      grad_c[3-1] = grad_c[3-1] - dedz;
 /// c                                                                           */
 /// c     increment the internal virial tensor components                       */
 /// c                                                                           */
