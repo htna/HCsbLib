@@ -109,10 +109,10 @@ namespace HTLib2.Bioinfo
 /// c     search the keywords for various cutoff parameters                     */
 /// c                                                                           */
 /*       do i = 1, nkey                                                         */      for(i=0; i<keywords.Length; i++) {
-/*          next = 1                                                            */          try {
-/*          record = keyline(i)                                                 */              record = keywords[i];
-/*          call gettext (record,keyword,next)                                  */              string[] tokens = record.Split((char[])null, StringSplitOptions.RemoveEmptyEntries); if(tokens.Length < 2) continue;
-/*          call upcase (keyword)                                               */              keyword = upcase(tokens[0]);
+/*          next = 1                                                            */
+/*          record = keyline(i)                                                 */          record = keywords[i];
+/*          call gettext (record,keyword,next)                                  */          string[] tokens = record.Split((char[])null, StringSplitOptions.RemoveEmptyEntries); if(tokens.Length == 0) continue;
+/*          call upcase (keyword)                                               */          keyword = upcase(tokens[0]);
 /*          string = record(next:240)                                           */
 /// c                                                                           */
 /// c     get values related to use of Ewald for electrostatics                 */
@@ -175,25 +175,25 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c     get the cutoff radii for potential energy functions                   */
 /// c                                                                           */
-/*          else if (keyword(1:7) .eq. 'CUTOFF ') then                          */              if (keyword == "CUTOFF") {
-/*             read (string,*,err=10,end=10)  value                             */                  value = ReadCutoff(tokens[1]);
-/*             vdwcut = value                                                   */                  vdwcut = value;
+/*          else if (keyword(1:7) .eq. 'CUTOFF ') then                          */          if (keyword == "CUTOFF") {
+/*             read (string,*,err=10,end=10)  value                             */              value = ReadCutoff(tokens[1]);
+/*             vdwcut = value                                                   */              vdwcut = value;
 /*             repcut = value                                                   */
 /*             dispcut = value                                                  */
-/*             chgcut = value                                                   */                  chgcut = value;
+/*             chgcut = value                                                   */              chgcut = value;
 /*             dplcut = value                                                   */
 /*             mpolecut = value                                                 */
 /*             ewaldcut = value                                                 */
 /*             dewaldcut = value                                                */
 /*             ctrncut = value                                                  */
-/*          else if (keyword(1:11) .eq. 'VDW-CUTOFF ') then                     */              } else if (keyword == "VDW-CUTOFF") {
-/*             read (string,*,err=10,end=10)  vdwcut                            */                  vdwcut = ReadCutoff(tokens[1]);
+/*          else if (keyword(1:11) .eq. 'VDW-CUTOFF ') then                     */          } else if (keyword == "VDW-CUTOFF") {
+/*             read (string,*,err=10,end=10)  vdwcut                            */              vdwcut = ReadCutoff(tokens[1]);
 /*          else if (keyword(1:14) .eq. 'REPULS-CUTOFF ') then                  */
 /*             read (string,*,err=10,end=10)  repcut                            */
 /*          else if (keyword(1:12) .eq. 'DISP-CUTOFF ') then                    */
 /*             read (string,*,err=10,end=10)  dispcut                           */
-/*          else if (keyword(1:14) .eq. 'CHARGE-CUTOFF ') then                  */              } else if (keyword == "CHARGE-CUTOFF" || keyword == "CHG-CUTOFF") {
-/*             read (string,*,err=10,end=10)  chgcut                            */                  chgcut = ReadCutoff(tokens[1]);
+/*          else if (keyword(1:14) .eq. 'CHARGE-CUTOFF ') then                  */          } else if (keyword == "CHARGE-CUTOFF" || keyword == "CHG-CUTOFF") {
+/*             read (string,*,err=10,end=10)  chgcut                            */              chgcut = ReadCutoff(tokens[1]);
 /*          else if (keyword(1:14) .eq. 'DIPOLE-CUTOFF ') then                  */
 /*             read (string,*,err=10,end=10)  dplcut                            */
 /*          else if (keyword(1:13) .eq. 'MPOLE-CUTOFF ') then                   */
@@ -203,23 +203,23 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c     get distance for initialization of energy switching                   */
 /// c                                                                           */
-/*          else if (keyword(1:6) .eq. 'TAPER ') then                           */              } else if (keyword == "TAPER") {
-/*             read (string,*,err=10,end=10)  value                             */                  value = ReadCutoff(tokens[1]);
-/*             vdwtaper = value                                                 */                  vdwtaper = value;
+/*          else if (keyword(1:6) .eq. 'TAPER ') then                           */          } else if (keyword == "TAPER") {
+/*             read (string,*,err=10,end=10)  value                             */              value = ReadCutoff(tokens[1]);
+/*             vdwtaper = value                                                 */              vdwtaper = value;
 /*             reptaper = value                                                 */
 /*             disptaper = value                                                */
-/*             chgtaper = value                                                 */                  chgtaper = value;
+/*             chgtaper = value                                                 */              chgtaper = value;
 /*             dpltaper = value                                                 */
 /*             mpoletaper = value                                               */
 /*             ctrntaper = value                                                */
-/*          else if (keyword(1:10) .eq. 'VDW-TAPER ') then                      */              } else if (keyword == "VDW-TAPER") {
-/*             read (string,*,err=10,end=10)  vdwtaper                          */                  vdwtaper = ReadCutoff(tokens[1]);
+/*          else if (keyword(1:10) .eq. 'VDW-TAPER ') then                      */          } else if (keyword == "VDW-TAPER") {
+/*             read (string,*,err=10,end=10)  vdwtaper                          */              vdwtaper = ReadCutoff(tokens[1]);
 /*          else if (keyword(1:13) .eq. 'REPULS-TAPER ') then                   */
 /*             read (string,*,err=10,end=10)  reptaper                          */
 /*          else if (keyword(1:11) .eq. 'DISP-TAPER ') then                     */
 /*             read (string,*,err=10,end=10)  disptaper                         */
-/*          else if (keyword(1:13) .eq. 'CHARGE-TAPER ') then                   */              } else if (keyword == "CHARGE-TAPER" || keyword == "CHG-TAPER") {
-/*             read (string,*,err=10,end=10)  chgtaper                          */                  chgtaper = ReadCutoff(tokens[1]);
+/*          else if (keyword(1:13) .eq. 'CHARGE-TAPER ') then                   */          } else if (keyword == "CHARGE-TAPER" || keyword == "CHG-TAPER") {
+/*             read (string,*,err=10,end=10)  chgtaper                          */              chgtaper = ReadCutoff(tokens[1]);
 /*          else if (keyword(1:13) .eq. 'DIPOLE-TAPER ') then                   */
 /*             read (string,*,err=10,end=10)  dpltaper                          */
 /*          else if (keyword(1:12) .eq. 'MPOLE-TAPER ') then                    */
@@ -233,8 +233,8 @@ namespace HTLib2.Bioinfo
 /*             read (string,*,err=10,end=10)  lbuffer                           */
 /*          else if (keyword(1:14) .eq. 'USOLVE-BUFFER ') then                  */
 /*             read (string,*,err=10,end=10)  pbuffer                           */
-/*          end if                                                              */              }
-/*    10    continue                                                            */          } catch { }
+/*          end if                                                              */          }
+/*    10    continue                                                            */          else { HDebug.Assert(false); }
 /*       end do                                                                 */      }
 /// c                                                                           */
 /// c     check to see if preconditioner list should be disabled                */
