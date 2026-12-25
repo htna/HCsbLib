@@ -144,19 +144,19 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c     set the coefficients for the switching function                       */
 /// c                                                                           */
-/*       mode = 'VDW'                                                           */      // reduct(i) = 0.0d0                            initprm.f:189   : initialize values of some force field parameters
-/*       call switch (mode)                                                     */      // rdn = reduct(k)                              kvdw.f:68       : process keywords containing van der Waals parameters
-/* c                                                                            */      // read (string,*,err=10,end=10)  rd,ep,rdn     kvdw.f:70       : process keywords containing van der Waals parameters
-/* c     apply any reduction factor to the atomic coordinates                   */      // reduct(k) = rdn                              kvdw.f:88       : process keywords containing van der Waals parameters
-/* c                                                                            */      // jvdw(i) = class(i)                           kdvw.f:271      : use atom class or type as index into vdw parameters
-/*       do k = 1, nvdw                                                         */      // kred(i) = reduct(jvdw(i))                    kvdw.f:476      : vdw reduction factor information for each individual atom
-/*          i = ivdw(k)                                                         */      // ired(i) = i                                  kvdw.f:478      : vdw reduction factor information for each individual atom
-/*          iv = ired(i)                                                        */      // ii = ired(i)                                 hessian.f:97    : calculate the reduced atomic coordinates
-/*          rdn = kred(i)                                                       */      // rdn = kred(i)                                hessian.f:98    : calculate the reduced atomic coordinates
-/*          xred(i) = rdn*(x(i)-x(iv)) + x(iv)                                  */      /// Finally, rdn <= kred(i) <= reduct(jvdw(i) <= reduct(class(i)) <= 0.0 or read
-/*          yred(i) = rdn*(y(i)-y(iv)) + y(iv)                                  */      /// xred(i) = x(i)      because xred(i) = rdn*(x(i)-x(ii)) + x(ii)
-/*          zred(i) = rdn*(z(i)-z(iv)) + z(iv)                                  */      ///                                     = 0*(x(i)-x(ii)) + x(i)     = 0*0 + x(i) 
-/*       end do                                                                 */      ///                                     = x(i)
+/*       mode = 'VDW'                                                           */
+/*       call switch (mode)                                                     */
+/* c                                                                            */
+/* c     apply any reduction factor to the atomic coordinates                   */
+/* c                                                                            */
+/*       do k = 1, nvdw                                                         */
+/*          i = ivdw(k)                                                         */
+/*          iv = ired(i)                                                        */
+/*          rdn = kred(i)                                                       */
+/*          xred(i) = rdn*(x(i)-x(iv)) + x(iv)                                  */
+/*          yred(i) = rdn*(y(i)-y(iv)) + y(iv)                                  */
+/*          zred(i) = rdn*(z(i)-z(iv)) + z(iv)                                  */
+/*       end do                                                                 */
 /// c                                                                           */
 /// c     find the van der Waals energy via double loop search                  */
 /// c                                                                           */

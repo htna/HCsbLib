@@ -170,18 +170,18 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c     determine the atoms involved via reduction factors                    */
 /// c                                                                           */
-/*       nlist = 1                                                              */      // reduct(i) = 0.0d0                            initprm.f:189   : initialize values of some force field parameters
-/*       list(nlist) = iatom                                                    */      // rdn = reduct(k)                              kvdw.f:68       : process keywords containing van der Waals parameters
-/*       do k = 1, n12(iatom)                                                   */      // read (string,*,err=10,end=10)  rd,ep,rdn     kvdw.f:70       : process keywords containing van der Waals parameters
-/*          i = i12(k,iatom)                                                    */      // reduct(k) = rdn                              kvdw.f:88       : process keywords containing van der Waals parameters
-/*          if (ired(i) .eq. iatom) then                                        */      // jvdw(i) = class(i)                           kdvw.f:271      : use atom class or type as index into vdw parameters
-/*             nlist = nlist + 1                                                */      // kred(i) = reduct(jvdw(i))                    kvdw.f:476      : vdw reduction factor information for each individual atom
-/*             list(nlist) = i                                                  */      // ired(i) = i                                  kvdw.f:478      : vdw reduction factor information for each individual atom
-/*          end if                                                              */      // ii = ired(i)                                 hessian.f:97    : calculate the reduced atomic coordinates
-/*       end do                                                                 */      // rdn = kred(i)                                hessian.f:98    : calculate the reduced atomic coordinates
-/* c                                                                            */      // xred(i) = rdn*(x(i)-x(ii)) + x(ii)           hessian.f:99    : calculate the reduced atomic coordinates
-/* c     find van der Waals Hessian elements for involved atoms                 */      /// Finally, rdn <= kred(i) <= reduct(jvdw(i) <= reduct(class(i)) <= 0.0 or read
-/* c                                                                            */      ///          xred(i) <= rdn*(x(i)-x(ii)) + x(ii) <= 0*(x(i)-x(ii)) + x(i) <= 0*0 + x(i) <= x(i)
+/*       nlist = 1                                                              */
+/*       list(nlist) = iatom                                                    */
+/*       do k = 1, n12(iatom)                                                   */
+/*          i = i12(k,iatom)                                                    */
+/*          if (ired(i) .eq. iatom) then                                        */
+/*             nlist = nlist + 1                                                */
+/*             list(nlist) = i                                                  */
+/*          end if                                                              */
+/*       end do                                                                 */
+/* c                                                                            */
+/* c     find van der Waals Hessian elements for involved atoms                 */
+/* c                                                                            */
 /*       do ii = 1, nlist                                                       */
 /*          i = list(ii)                                                        */
 /*          it = jvdw(i)                                                        */
@@ -238,17 +238,17 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c     check for an interaction distance less than the cutoff                */
 /// c                                                                           */
-/*                if (rik2 .le. off2) then                                      */      if (rik2 <= off2) {                             ;// rd = rad(i) + rad(k)        kvdw.f:352  : use combination rules to set pairwise vdw radii sums
-/*                   rv = radmin(kt,it)                                         */          rv =         rmin2_i +   rmin2_j            ;// radmin(i,k) = rd            kvdw.f:354  : use combination rules to set pairwise vdw radii sums
-/*                   eps = epsilon(kt,it)                                       */          eps = sqrt(epsilon_i) * sqrt(epsilon_j)     ;// seps(i) = sqrt(eps(i))      kvdw.f:321  : get the vdw radii and well depths for each atom type
-/*                   if (iv14(k) .eq. i) then                                   */          if (intertype == InterType.i14) {           ;// ep = seps(i) * seps(k)      kvdw.f:379  : use combination rules to set pairwise well depths
-/*                      rv = radmin4(kt,it)                                     */             rv =     rmin2_14_i  +    rmin2_14_j     ;// epsilon(i,k) = ep           kvdw.f:381  : use combination rules to set pairwise well depths
+/*                if (rik2 .le. off2) then                                      */      if (rik2 <= off2) {                             ;// rd = rad(i) + rad(k)        kvdw.f:396  : use combination rules to set pairwise vdw radii sums
+/*                   rv = radmin(kt,it)                                         */          rv =         rmin2_i +   rmin2_j            ;// radmin(ii,kk) = rd          kvdw.f:404  : use combination rules to set pairwise vdw radii sums
+/*                   eps = epsilon(kt,it)                                       */          eps = sqrt(epsilon_i) * sqrt(epsilon_j)     ;// seps(i) = sqrt(eps(i))      kvdw.f:353  : get the vdw radii and well depths for each atom type
+/*                   if (iv14(k) .eq. i) then                                   */          if (intertype == InterType.i14) {           ;// ep = seps(i) * seps(k)      kvdw.f:429  : use combination rules to set pairwise well depths
+/*                      rv = radmin4(kt,it)                                     */             rv =     rmin2_14_i  +    rmin2_14_j     ;// epsilon(ii,kk) = ep         kvdw.f:440  : use combination rules to set pairwise well depths
 /*                      eps = epsilon4(kt,it)                                   */             eps = sqrt(eps_14_i) * sqrt(eps_14_j)    ;
-/*                   end if                                                     */          }                                           ;// rd = rad4(i) + rad4(k)      kvdw.f:412  : use combination rules to set pairwise 1-4 vdw radii sums
-/*                   eps = eps * vscale(k)                                      */          eps = eps * vscale                          ;// radmin4(i,k) = rd           kvdw.f:414  : use combination rules to set pairwise 1-4 vdw radii sums
-/*                   rik = sqrt(rik2)                                           */          rik = sqrt(rik2)                            ;// seps4(i) = sqrt(eps4(i))    kdvw.f:324  : get the vdw radii and well depths for each atom type
-/*                   p6 = rv**6 / rik2**3                                       */          p6 = pow(rv,6) / pow(rik2,3)                ;// ep = seps4(i) * seps4(k)    kvdw.f:439  : use combination rules to set pairwise 1-4 well depths
-/*                   p12 = p6 * p6                                              */          p12 = p6 * p6                               ;// epsilon4(i,k) = ep          kvdw.f:441  : use combination rules to set pairwise 1-4 well depths
+/*                   end if                                                     */          }                                           ;// rd = rad4(i) + rad4(k)      kvdw.f:467  : use combination rules to set pairwise 1-4 vdw radii sums
+/*                   eps = eps * vscale(k)                                      */          eps = eps * vscale                          ;// radmin4(ii,kk) = rd         kvdw.f:476  : use combination rules to set pairwise 1-4 vdw radii sums
+/*                   rik = sqrt(rik2)                                           */          rik = sqrt(rik2)                            ;// seps4(i) = sqrt(eps4(i))    kvdw.f:356  : get the vdw radii and well depths for each atom type
+/*                   p6 = rv**6 / rik2**3                                       */          p6 = pow(rv,6) / pow(rik2,3)                ;// ep = seps4(i) * seps4(k)    kvdw.f:501  : use combination rules to set pairwise 1-4 well depths
+/*                   p12 = p6 * p6                                              */          p12 = p6 * p6                               ;// epsilon4(ii,kk) = ep        kvdw.f:512  : use combination rules to set pairwise 1-4 well depths
 /*                   de = eps * (p12-p6) * (-12.0d0/rik)                        */          de = eps * (p12-p6) * (-12.0/rik)           ;
 /*                   d2e = eps * (13.0d0*p12-7.0d0*p6) * (12.0d0/rik2)          */          d2e = eps * (13.0*p12-7.0*p6) * (12.0/rik2) ;
 /// c                                                                           */
