@@ -196,19 +196,22 @@ namespace HTLib2.Bioinfo
 /*          xi = xred(i)                                                        */      xi = coord_i[0];
 /*          yi = yred(i)                                                        */      yi = coord_i[1];
 /*          zi = zred(i)                                                        */      zi = coord_i[2];
-/* c                                                                            */      switch(intertype) {
-/*                                                                              */          case InterType.nbnd:
+/// c                                                                           */
 /// c     set exclusion coefficients for connected atoms                        */
-/* c                                                                            */              vscale = 1.0;
-/*          do j = 1, n12(i)                                                    */              break;
-/*             vscale(i12(j,i)) = v2scale                                       */          case InterType.i12:
-/*          end do                                                              */              vscale = v2scale;
-/*          do j = 1, n13(i)                                                    */              break;
-/*             vscale(i13(j,i)) = v3scale                                       */          case InterType.i13:
-/*          end do                                                              */              vscale = v3scale;
-/*          do j = 1, n14(i)                                                    */              break;
-/*             vscale(i14(j,i)) = v4scale                                       */          case InterType.i14:
-/*             iv14(i14(j,i)) = i                                               */              vscale = v4scale;
+/// c                                                                           */
+/*                                                                              */      switch(intertype) {
+/*                                                                              */          case InterType.nbnd:
+/*                                                                              */              vscale = 1.0;
+/*                                                                              */              break;
+/*          do j = 1, n12(i)                                                    */          case InterType.i12:
+/*             vscale(i12(j,i)) = v2scale                                       */              vscale = v2scale;
+/*          end do                                                              */              break;
+/*          do j = 1, n13(i)                                                    */          case InterType.i13:
+/*             vscale(i13(j,i)) = v3scale                                       */              vscale = v3scale;
+/*          end do                                                              */              break;
+/*          do j = 1, n14(i)                                                    */          case InterType.i14:
+/*             vscale(i14(j,i)) = v4scale                                       */              vscale = v4scale;
+/*             iv14(i14(j,i)) = i                                               */
 /*          end do                                                              */              break;
 /*          do j = 1, n15(i)                                                    */          default:
 /*             vscale(i15(j,i)) = v5scale                                       */              throw new Exception();
