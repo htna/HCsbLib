@@ -32,13 +32,13 @@ namespace HTLib2.Bioinfo
                 cutoffs(lkeywords.ToArray());
 
                 evdw.switch_VDW();
-                //evdw.off = vdwcut  ;            // off = vdwcut         switch.f:36     : get the switching window for the current potential type
-                //evdw.cut = vdwtaper;            // cut = vdwtaper       switch.f:37     : get the switching window for the current potential type
+                //evdw.off = vdwcut  ;            // off = vdwcut         switch.f:35     : get the switching window for the current potential type
+                //evdw.cut = vdwtaper;            // cut = vdwtaper       switch.f:36     : get the switching window for the current potential type
                 //evdw.off2 = evdw.off * evdw.off;
                 //evdw.cut2 = evdw.cut * evdw.cut;
                 echg.switch_CHARGE();
-                //echg.off = chgcut  ;            // off = chgcut         switch.f:39     : get the switching window for the current potential type
-                //echg.cut = chgtaper;            // cut = chgtaper       switch.f:40     : get the switching window for the current potential type
+                //echg.off = chgcut  ;            // off = chgcut         switch.f:44     : get the switching window for the current potential type
+                //echg.cut = chgtaper;            // cut = chgtaper       switch.f:45     : get the switching window for the current potential type
                 //echg.off2 = echg.off * echg.off;
                 //echg.cut2 = echg.cut * echg.cut;
             }
