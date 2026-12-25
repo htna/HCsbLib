@@ -60,7 +60,7 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /*       record = text                                                          */      record = text;
 /*       next = 1                                                               */
-/*       call upcase (record)                                                   */      record = record.ToUpper();
+/*       call upcase (record)                                                   */      record = upcase(record);
 /*       call gettext (record,keyword,next)                                     */      string[] tokens = record.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
 /*       string = record(next:240)                                              */      keyword = tokens[0];
 /// c                                                                           */

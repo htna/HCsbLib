@@ -111,9 +111,9 @@ namespace HTLib2.Bioinfo
 /*       do i = 1, nkey                                                         */      for(i=0; i<keywords.Length; i++) {
 /*          next = 1                                                            */          try {
 /*          record = keyline(i)                                                 */              record = keywords[i];
-/*          call gettext (record,keyword,next)                                  */              string[] tokens = record.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
-/*          call upcase (keyword)                                               */              if(tokens.Length < 2) continue;
-/*          string = record(next:240)                                           */              keyword = tokens[0].ToUpper();
+/*          call gettext (record,keyword,next)                                  */              string[] tokens = record.Split((char[])null, StringSplitOptions.RemoveEmptyEntries); if(tokens.Length < 2) continue;
+/*          call upcase (keyword)                                               */              keyword = upcase(tokens[0]);
+/*          string = record(next:240)                                           */
 /// c                                                                           */
 /// c     get values related to use of Ewald for electrostatics                 */
 /// c                                                                           */
