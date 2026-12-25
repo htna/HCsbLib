@@ -27,8 +27,8 @@ namespace HTLib2.Bioinfo
                     double j_vdw14_rmin2 = (j.vdw14 != null) ? j.vdw14.Rmin2_14 : j.vdw.Rmin2;
                     double j_vdw14_eps   = (j.vdw14 != null) ? j.vdw14.Eps_14   : j.vdw.Epsilon;
                     elj1
-                    ( i.coord, i.vdw.Rmin2, Math.Abs(i.vdw.Epsilon), i_vdw14_rmin2, Math.Abs(i_vdw14_eps)   // some force-fields use positive eps
-                    , j.coord, j.vdw.Rmin2, Math.Abs(j.vdw.Epsilon), j_vdw14_rmin2, Math.Abs(j_vdw14_eps)   // some force-fields use positive eps
+                    ( i.coord, i.vdw.Rmin2, abs(i.vdw.Epsilon), i_vdw14_rmin2, abs(i_vdw14_eps)   // some force-fields use positive eps
+                    , j.coord, j.vdw.Rmin2, abs(j.vdw.Epsilon), j_vdw14_rmin2, abs(j_vdw14_eps)   // some force-fields use positive eps
                     , intertype
                     , ref grad_i, ref grad_j, ref enrg
                     );

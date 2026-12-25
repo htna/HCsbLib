@@ -94,7 +94,7 @@ namespace HTLib2.Bioinfo
 /*             zab = z(ia) - z(ib)                                              */      zab = z_ia - z_ib;
 /*             if (use_polymer)  call image (xab,yab,zab)                       */
 /*             rab2 = xab*xab + yab*yab + zab*zab                               */      rab2 = xab*xab + yab*yab + zab*zab;
-/*             rab = sqrt(rab2)                                                 */      rab = Math.Sqrt(rab2);
+/*             rab = sqrt(rab2)                                                 */      rab = sqrt(rab2);
 /*             dt = rab - ideal                                                 */      dt = rab - ideal;
 /// c                                                                           */
 /// c     harmonic potential uses Taylor expansion of Morse potential           */
