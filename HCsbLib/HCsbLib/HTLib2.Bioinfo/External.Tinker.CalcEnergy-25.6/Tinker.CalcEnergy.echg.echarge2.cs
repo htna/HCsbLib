@@ -151,33 +151,28 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c     perform dynamic allocation of some local arrays                       */
 /// c                                                                           */
-/*       allocate (cscale(n))                                                   */      switch(intertype)
-/*                                                                              */      {
-/*                                                                              */          case InterType.nbnd: cscale = 1.0;     break;
-/*                                                                              */          case InterType.i12 : cscale = c2scale; break;
-/*                                                                              */          case InterType.i13 : cscale = c3scale; break;
-/*                                                                              */          case InterType.i14 : cscale = c4scale; break;
-/*                                                                              */          default: throw new Exception();
-/*                                                                              */      }
+/*       allocate (cscale(n))                                                   */
 /// c                                                                           */
 /// c     initialize connected atom exclusion coefficients                      */
 /// c                                                                           */
-/*       do j = 1, nion                                                         */
-/*          cscale(iion(j)) = 1.0d0                                             */
-/*       end do                                                                 */
+/*                                                                              */      switch(intertype)
+/*                                                                              */      {
+/*       do j = 1, nion                                                         */          case InterType.nbnd:
+/*          cscale(iion(j)) = 1.0d0                                             */              cscale = 1.0;
+/*       end do                                                                 */              break;
 /*       cscale(in) = c1scale                                                   */
-/*       do j = 1, n12(in)                                                      */
-/*          cscale(i12(j,in)) = c2scale                                         */
-/*       end do                                                                 */
-/*       do j = 1, n13(in)                                                      */
-/*          cscale(i13(j,in)) = c3scale                                         */
-/*       end do                                                                 */
-/*       do j = 1, n14(in)                                                      */
-/*          cscale(i14(j,in)) = c4scale                                         */
-/*       end do                                                                 */
-/*       do j = 1, n15(in)                                                      */
-/*          cscale(i15(j,in)) = c5scale                                         */
-/*       end do                                                                 */
+/*       do j = 1, n12(in)                                                      */          case InterType.i12:
+/*          cscale(i12(j,in)) = c2scale                                         */              cscale = c2scale;
+/*       end do                                                                 */              break;
+/*       do j = 1, n13(in)                                                      */          case InterType.i13:
+/*          cscale(i13(j,in)) = c3scale                                         */              cscale = c3scale;
+/*       end do                                                                 */              break;
+/*       do j = 1, n14(in)                                                      */          case InterType.i14:
+/*          cscale(i14(j,in)) = c4scale                                         */              cscale = c4scale;
+/*       end do                                                                 */              break;
+/*       do j = 1, n15(in)                                                      */          default:
+/*          cscale(i15(j,in)) = c5scale                                         */              throw new Exception();
+/*       end do                                                                 */      }
 /// c                                                                           */
 /// c     set cutoff distances and switching function coefficients              */
 /// c                                                                           */
