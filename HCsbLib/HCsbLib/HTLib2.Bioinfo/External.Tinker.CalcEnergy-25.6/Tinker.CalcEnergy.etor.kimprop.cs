@@ -54,7 +54,7 @@ namespace HTLib2.Bioinfo
 /*       integer ia,ib,ic,id                                                    */
 /*       integer ita,itb,itc,itd                                                */
 /*       integer size,next                                                      */
-/*       real*8 tk,tv,symm                                                      */      double symm;
+/*       real*8 tk,tv,symm                                                      */
 /*       logical header,done                                                    */
 /*       character*4 pa,pb,pc,pd                                                */
 /*       character*8 zero8                                                      */
@@ -175,38 +175,38 @@ namespace HTLib2.Bioinfo
 /*                pt2 = pa//pc//zero8                                           */
 /*                pt1 = pa//pb//zero8                                           */
 /*                pt0 = pa//zero12                                              */
-/*                symm = 1.0d0                                                  */      symm = 1.0;
-/*                if (pb.eq.pc .or. pb.eq.pd .or. pc.eq.pd)  symm = 2.0d0       */      if (b.cls==c.cls || b.cls==d.cls || c.cls==d.cls)  symm = 2.0;
-/*                if (pb.eq.pc .and. pb.eq.pd .and. pc.eq.pd)  symm = 6.0d0     */      if (b.cls==c.cls && b.cls==d.cls && c.cls==d.cls)  symm = 6.0;
-/*                done = .false.                                                */      if (b.cls==c.cls && b.cls==d.cls && c.cls==d.cls)
-/*                do j = 1, ndi                                                 */      {
-/*                   if (kdi(j)(1:4) .eq. pa) then                              */          yield return (a.idx, b.idx, c.idx, d.idx, Kpsi/symm, psi0);
-/*                      do k = 1, 6                                             */          yield return (a.idx, b.idx, d.idx, c.idx, Kpsi/symm, psi0);
-/*                         if (kdi(j) .eq. pt(k)) then                          */          yield return (a.idx, c.idx, b.idx, d.idx, Kpsi/symm, psi0);
-/*                            niprop = niprop + 1                               */          yield return (a.idx, c.idx, d.idx, b.idx, Kpsi/symm, psi0);
-/*                            iiprop(1,niprop) = ia                             */          yield return (a.idx, d.idx, b.idx, c.idx, Kpsi/symm, psi0);
-/*                            if (k .eq. 1) then                                */          yield return (a.idx, d.idx, c.idx, b.idx, Kpsi/symm, psi0);
+/*                symm = 1.0d0                                                  */      if( b.cls==c.cls && b.cls==d.cls && c.cls==d.cls )
+/*                if (pb.eq.pc .or. pb.eq.pd .or. pc.eq.pd)  symm = 2.0d0       */      {
+/*                if (pb.eq.pc .and. pb.eq.pd .and. pc.eq.pd)  symm = 6.0d0     */          double symm = 6.0;
+/*                done = .false.                                                */          yield return (a.idx, b.idx, c.idx, d.idx, Kpsi/symm, psi0);
+/*                do j = 1, ndi                                                 */          yield return (a.idx, b.idx, d.idx, c.idx, Kpsi/symm, psi0);
+/*                   if (kdi(j)(1:4) .eq. pa) then                              */          yield return (a.idx, c.idx, b.idx, d.idx, Kpsi/symm, psi0);
+/*                      do k = 1, 6                                             */          yield return (a.idx, c.idx, d.idx, b.idx, Kpsi/symm, psi0);
+/*                         if (kdi(j) .eq. pt(k)) then                          */          yield return (a.idx, d.idx, b.idx, c.idx, Kpsi/symm, psi0);
+/*                            niprop = niprop + 1                               */          yield return (a.idx, d.idx, c.idx, b.idx, Kpsi/symm, psi0);
+/*                            iiprop(1,niprop) = ia                             */      }
+/*                            if (k .eq. 1) then                                */      else if( b.cls==c.cls )
+/*                               iiprop(2,niprop) = ib                          */      {
+/*                               iiprop(3,niprop) = ic                          */          double symm = 2.0;
+/*                               iiprop(4,niprop) = id                          */          yield return (a.idx, b.idx, c.idx, d.idx, Kpsi/symm, psi0);
+/*                            else if (k .eq. 2) then                           */          yield return (a.idx, c.idx, b.idx, d.idx, Kpsi/symm, psi0);
 /*                               iiprop(2,niprop) = ib                          */      }
-/*                               iiprop(3,niprop) = ic                          */      else if (b.cls==c.cls)
-/*                               iiprop(4,niprop) = id                          */      {
-/*                            else if (k .eq. 2) then                           */          yield return (a.idx, b.idx, c.idx, d.idx, Kpsi/symm, psi0);
-/*                               iiprop(2,niprop) = ib                          */          yield return (a.idx, c.idx, b.idx, d.idx, Kpsi/symm, psi0);
-/*                               iiprop(3,niprop) = id                          */      }
-/*                               iiprop(4,niprop) = ic                          */      else if (b.cls==d.cls)
-/*                            else if (k .eq. 3) then                           */      {
+/*                               iiprop(3,niprop) = id                          */      else if( b.cls==d.cls )
+/*                               iiprop(4,niprop) = ic                          */      {
+/*                            else if (k .eq. 3) then                           */          double symm = 2.0;
 /*                               iiprop(2,niprop) = ic                          */          yield return (a.idx, b.idx, c.idx, d.idx, Kpsi/symm, psi0);
 /*                               iiprop(3,niprop) = ib                          */          yield return (a.idx, d.idx, c.idx, b.idx, Kpsi/symm, psi0);
 /*                               iiprop(4,niprop) = id                          */      }
-/*                            else if (k .eq. 4) then                           */      else if (c.cls==d.cls)
+/*                            else if (k .eq. 4) then                           */      else if( c.cls==d.cls )
 /*                               iiprop(2,niprop) = ic                          */      {
-/*                               iiprop(3,niprop) = id                          */          yield return (a.idx, b.idx, c.idx, d.idx, Kpsi/symm, psi0);
-/*                               iiprop(4,niprop) = ib                          */          yield return (a.idx, b.idx, d.idx, c.idx, Kpsi/symm, psi0);
-/*                            else if (k .eq. 5) then                           */      }
-/*                               iiprop(2,niprop) = id                          */      else
-/*                               iiprop(3,niprop) = ib                          */      {
-/*                               iiprop(4,niprop) = ic                          */          yield return (a.idx, b.idx, c.idx, d.idx, Kpsi/symm, psi0);
-/*                            else if (k .eq. 6) then                           */      }
-/*                               iiprop(2,niprop) = id                          */
+/*                               iiprop(3,niprop) = id                          */          double symm = 2.0;
+/*                               iiprop(4,niprop) = ib                          */          yield return (a.idx, b.idx, c.idx, d.idx, Kpsi/symm, psi0);
+/*                            else if (k .eq. 5) then                           */          yield return (a.idx, b.idx, d.idx, c.idx, Kpsi/symm, psi0);
+/*                               iiprop(2,niprop) = id                          */      }
+/*                               iiprop(3,niprop) = ib                          */      else
+/*                               iiprop(4,niprop) = ic                          */      {
+/*                            else if (k .eq. 6) then                           */          yield return (a.idx, b.idx, c.idx, d.idx, Kpsi     , psi0);
+/*                               iiprop(2,niprop) = id                          */      }
 /*                               iiprop(3,niprop) = ic                          */
 /*                               iiprop(4,niprop) = ib                          */
 /*                            end if                                            */
