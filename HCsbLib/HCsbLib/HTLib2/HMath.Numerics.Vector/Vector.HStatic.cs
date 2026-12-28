@@ -57,7 +57,7 @@ namespace HTLib2
             }
         }
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void UpdateAdd(this Vector _this, SVector3 other, double other_mul)
+        public static void UpdateAdd(this Vector _this, ref SVector3 other, double other_mul)
         {
             if(_this.Size != other.Size   ) throw new Exception("(_this.Size != other.Size   )");
             if     (other_mul ==  1) { for(int i=0; i<_this.Size; i++) _this[i] += other[i]; }
