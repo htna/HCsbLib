@@ -54,6 +54,30 @@ namespace HTLib2
                         _this[c, r] += (other[c, r] * other_mul);
             }
         }
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static void UpdateAdd(this IMatrix<double> _this, ref SMatrix3x3 other, double other_mul)
+        {
+            HDebug.Exception(_this.ColSize == other.ColSize);
+            HDebug.Exception(_this.RowSize == other.RowSize);
+            if(other_mul == 1)
+            {
+                for(int c=0; c<_this.ColSize; c++)
+                    for(int r=0; r<_this.RowSize; r++)
+                        _this[c, r] += other[c, r];
+            }
+            else if(other_mul == -1)
+            {
+                for(int c=0; c<_this.ColSize; c++)
+                    for(int r=0; r<_this.RowSize; r++)
+                        _this[c, r] -= other[c, r];
+            }
+            else
+            {
+                for(int c=0; c<_this.ColSize; c++)
+                    for(int r=0; r<_this.RowSize; r++)
+                        _this[c, r] += (other[c, r] * other_mul);
+            }
+        }
         //public virtual void UpdateAdd(IMatrix other) 
         //{
         //    HDebug.Exception(ColSize == other.ColSize);
