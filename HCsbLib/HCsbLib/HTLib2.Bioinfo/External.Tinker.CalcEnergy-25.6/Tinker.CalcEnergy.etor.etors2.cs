@@ -14,20 +14,27 @@ namespace HTLib2.Bioinfo
             public partial class etor
             {
                 public static void etors2
-                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Torsion torsion
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+                    , Tinker.Prm.Torsion torsion
                     , ref SMatrix3x3 a_hess_a, ref SMatrix3x3 a_hess_b, ref SMatrix3x3 a_hess_c, ref SMatrix3x3 a_hess_d
                     , ref SMatrix3x3 b_hess_a, ref SMatrix3x3 b_hess_b, ref SMatrix3x3 b_hess_c, ref SMatrix3x3 b_hess_d
                     , ref SMatrix3x3 c_hess_a, ref SMatrix3x3 c_hess_b, ref SMatrix3x3 c_hess_c, ref SMatrix3x3 c_hess_d
-                    , ref SMatrix3x3 d_hess_a, ref SMatrix3x3 d_hess_b, ref SMatrix3x3 d_hess_c, ref SMatrix3x3 d_hess_d)
+                    , ref SMatrix3x3 d_hess_a, ref SMatrix3x3 d_hess_b, ref SMatrix3x3 d_hess_c, ref SMatrix3x3 d_hess_d
+                    )
                 {
                     double[] Kch = new double[6];
                     double[] del = new double[6];
                     UpdateKchiDelta( torsion.Kchi0, torsion.delta0, torsion.n0 );
                     UpdateKchiDelta( torsion.Kchi1, torsion.delta1, torsion.n1 );
                     UpdateKchiDelta( torsion.Kchi2, torsion.delta2, torsion.n2 );
-                    etors2( coord_a, coord_b, coord_c, coord_d
-                         , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
-                         , ref a_hess_a, ref a_hess_b, ref a_hess_c, ref a_hess_d, ref b_hess_a, ref b_hess_b, ref b_hess_c, ref b_hess_d, ref c_hess_a, ref c_hess_b, ref c_hess_c, ref c_hess_d, ref d_hess_a, ref d_hess_b, ref d_hess_c, ref d_hess_d);
+                    etors2
+                        ( coord_a, coord_b, coord_c, coord_d
+                        , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
+                        , ref a_hess_a, ref a_hess_b, ref a_hess_c, ref a_hess_d
+                        , ref b_hess_a, ref b_hess_b, ref b_hess_c, ref b_hess_d
+                        , ref c_hess_a, ref c_hess_b, ref c_hess_c, ref c_hess_d
+                        , ref d_hess_a, ref d_hess_b, ref d_hess_c, ref d_hess_d
+                        );
                     void UpdateKchiDelta( double? K, double? d, double? n ) {
                         if(n == null) return;
                         Kch[(int)(n.Value)-1] = K.Value;
@@ -46,9 +53,14 @@ namespace HTLib2.Bioinfo
                 {
                     double[] Kch = new double[6]; Kch[n-1] = Kchi;
                     double[] del = new double[6]; del[n-1] = delta;
-                    etors2( coord_a, coord_b, coord_c, coord_d
-                          , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
-                          , ref a_hess_a, ref a_hess_b, ref a_hess_c, ref a_hess_d, ref b_hess_a, ref b_hess_b, ref b_hess_c, ref b_hess_d, ref c_hess_a, ref c_hess_b, ref c_hess_c, ref c_hess_d, ref d_hess_a, ref d_hess_b, ref d_hess_c, ref d_hess_d);
+                    etors2
+                        ( coord_a, coord_b, coord_c, coord_d
+                        , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
+                        , ref a_hess_a, ref a_hess_b, ref a_hess_c, ref a_hess_d
+                        , ref b_hess_a, ref b_hess_b, ref b_hess_c, ref b_hess_d
+                        , ref c_hess_a, ref c_hess_b, ref c_hess_c, ref c_hess_d
+                        , ref d_hess_a, ref d_hess_b, ref d_hess_c, ref d_hess_d
+                        );
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.

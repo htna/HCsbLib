@@ -194,7 +194,7 @@ namespace HTLib2.Bioinfo
                     }
                 }
                 public static void UpdateTinkerEnrgGradHess_Torsional
-                    ( Universe univ
+                    ( Universe       univ
                     , Vector[]       coords
                     , ref double     enrg
                     , ref Vector[]   grad
@@ -206,7 +206,6 @@ namespace HTLib2.Bioinfo
                     if(use_tors == false)
                         return;
 
-                    SMatrix3x3[,] dhij = new SMatrix3x3[4,4];
                     foreach(var dihedral in univ.dihedrals)
                     {
                         int i0 = dihedral.atoms[0].ID; var coord_0 = coords[i0];
@@ -214,35 +213,56 @@ namespace HTLib2.Bioinfo
                         int i2 = dihedral.atoms[2].ID; var coord_2 = coords[i2];
                         int i3 = dihedral.atoms[3].ID; var coord_3 = coords[i3];
 
-                        for(int i=0; i<4; i++)
-                            for(int j=0; j<4; j++)
-                                dhij[i,j] = default;
+                        SMatrix3x3 a_hess_a = default, a_hess_b = default, a_hess_c = default, a_hess_d = default;
+                        SMatrix3x3 b_hess_a = default, b_hess_b = default, b_hess_c = default, b_hess_d = default;
+                        SMatrix3x3 c_hess_a = default, c_hess_b = default, c_hess_c = default, c_hess_d = default;
+                        SMatrix3x3 d_hess_a = default, d_hess_b = default, d_hess_c = default, d_hess_d = default;
 
                         Tinker_25_6.CalcEnergy.etor.etors2
                             ( coord_0, coord_1, coord_2, coord_3, dihedral.Kchi, dihedral.delta, (int)dihedral.n
-                            , ref dhij[0,0], ref dhij[0,1], ref dhij[0,2], ref dhij[0,3]
-                            , ref dhij[1,0], ref dhij[1,1], ref dhij[1,2], ref dhij[1,3]
-                            , ref dhij[2,0], ref dhij[2,1], ref dhij[2,2], ref dhij[2,3]
-                            , ref dhij[3,0], ref dhij[3,1], ref dhij[3,2], ref dhij[3,3]
+                            , ref a_hess_a, ref a_hess_b, ref a_hess_c, ref a_hess_d
+                            , ref b_hess_a, ref b_hess_b, ref b_hess_c, ref b_hess_d
+                            , ref c_hess_a, ref c_hess_b, ref c_hess_c, ref c_hess_d
+                            , ref d_hess_a, ref d_hess_b, ref d_hess_c, ref d_hess_d
                             );
 
-                        for(int i=0; i<4; i++)
-                        {
-                            for(int j=0; j<4; j++)
-                            {
-                                int bi = dihedral.atoms[i].ID;
-                                int bj = dihedral.atoms[j].ID;
-                                if(bi != bj && hess.HasBlock(bi,bj) == false)
-                                    hess.SetBlock(bi, bj, new double[3,3]);
-                                hess.GetBlock(bi,bj).UpdateAdd(dhij[i,j], 1);
-                            }
-                        }
+                        if(hess.HasBlock(i0,i1) == false) hess.SetBlock(i0, i1, new double[3,3]);
+                        if(hess.HasBlock(i0,i2) == false) hess.SetBlock(i0, i2, new double[3,3]);
+                        if(hess.HasBlock(i0,i3) == false) hess.SetBlock(i0, i3, new double[3,3]);
+                        if(hess.HasBlock(i1,i0) == false) hess.SetBlock(i1, i0, new double[3,3]);
+                        if(hess.HasBlock(i1,i2) == false) hess.SetBlock(i1, i2, new double[3,3]);
+                        if(hess.HasBlock(i1,i3) == false) hess.SetBlock(i1, i3, new double[3,3]);
+                        if(hess.HasBlock(i2,i0) == false) hess.SetBlock(i2, i0, new double[3,3]);
+                        if(hess.HasBlock(i2,i1) == false) hess.SetBlock(i2, i1, new double[3,3]);
+                        if(hess.HasBlock(i2,i3) == false) hess.SetBlock(i2, i3, new double[3,3]);
+                        if(hess.HasBlock(i3,i0) == false) hess.SetBlock(i3, i0, new double[3,3]);
+                        if(hess.HasBlock(i3,i1) == false) hess.SetBlock(i3, i1, new double[3,3]);
+                        if(hess.HasBlock(i3,i2) == false) hess.SetBlock(i3, i2, new double[3,3]);
+                        hess.GetBlock(i0, i0).UpdateAdd(ref a_hess_a, 1);
+                        hess.GetBlock(i0, i1).UpdateAdd(ref a_hess_b, 1);
+                        hess.GetBlock(i0, i2).UpdateAdd(ref a_hess_c, 1);
+                        hess.GetBlock(i0, i3).UpdateAdd(ref a_hess_d, 1);
+                        hess.GetBlock(i1, i0).UpdateAdd(ref b_hess_a, 1);
+                        hess.GetBlock(i1, i1).UpdateAdd(ref b_hess_b, 1);
+                        hess.GetBlock(i1, i2).UpdateAdd(ref b_hess_c, 1);
+                        hess.GetBlock(i1, i3).UpdateAdd(ref b_hess_d, 1);
+                        hess.GetBlock(i2, i0).UpdateAdd(ref c_hess_a, 1);
+                        hess.GetBlock(i2, i1).UpdateAdd(ref c_hess_b, 1);
+                        hess.GetBlock(i2, i2).UpdateAdd(ref c_hess_c, 1);
+                        hess.GetBlock(i2, i3).UpdateAdd(ref c_hess_d, 1);
+                        hess.GetBlock(i3, i0).UpdateAdd(ref d_hess_a, 1);
+                        hess.GetBlock(i3, i1).UpdateAdd(ref d_hess_b, 1);
+                        hess.GetBlock(i3, i2).UpdateAdd(ref d_hess_c, 1);
+                        hess.GetBlock(i3, i3).UpdateAdd(ref d_hess_d, 1);
 
                         SVector3 grad_0 = default;
                         SVector3 grad_1 = default;
                         SVector3 grad_2 = default;
                         SVector3 grad_3 = default;
-                        Tinker_25_6.CalcEnergy.etor.etors1(coord_0, coord_1, coord_2, coord_3, dihedral.Kchi, dihedral.delta, (int)dihedral.n, ref grad_0, ref grad_1, ref grad_2, ref grad_3, ref enrg_withgrad);
+                        Tinker_25_6.CalcEnergy.etor.etors1
+                            ( coord_0, coord_1, coord_2, coord_3, dihedral.Kchi, dihedral.delta, (int)dihedral.n
+                            , ref grad_0, ref grad_1, ref grad_2, ref grad_3, ref enrg_withgrad
+                            );
                         HDebug.Assert((grad_0+grad_1+grad_2+grad_3).MaxAbs() < 0.00000001);
                         grad[i0].UpdateAdd(grad_0, 1);
                         grad[i1].UpdateAdd(grad_1, 1);
@@ -268,7 +288,7 @@ namespace HTLib2.Bioinfo
                     }
                 }
                 public static void UpdateTinkerEnrgGradHess_ImproperDihedral
-                    ( Universe univ
+                    ( Universe       univ
                     , Vector[]       coords
                     , ref double     enrg
                     , ref Vector[]   grad
@@ -280,7 +300,6 @@ namespace HTLib2.Bioinfo
                     if(use_improp == false)
                         return;
 
-                    SMatrix3x3[,] dhij = new SMatrix3x3[4,4];
                     foreach(var improper in univ.impropers)
                     {
                         int i0 = improper.atoms[0].ID; var coord_0 = coords[i0]; var uatom0 = univ.atoms[i0];
@@ -297,36 +316,58 @@ namespace HTLib2.Bioinfo
                         (int cls, double[] coord) symm_2 = (prmatom2.Class,coord_2);
                         (int cls, double[] coord) symm_3 = (prmatom3.Class,coord_3);
 
-                        for(int i=0; i<4; i++)
-                            for(int j=0; j<4; j++)
-                                dhij[i,j] = default;
+                        SMatrix3x3 a_hess_a = default, a_hess_b = default, a_hess_c = default, a_hess_d = default;
+                        SMatrix3x3 b_hess_a = default, b_hess_b = default, b_hess_c = default, b_hess_d = default;
+                        SMatrix3x3 c_hess_a = default, c_hess_b = default, c_hess_c = default, c_hess_d = default;
+                        SMatrix3x3 d_hess_a = default, d_hess_b = default, d_hess_c = default, d_hess_d = default;
 
                         Tinker_25_6.CalcEnergy.etor.eimprop2_symm
                             ( symm_0, symm_1, symm_2, symm_3
                             , improper.Kpsi, improper.psi0
-                            , ref dhij[0,0], ref dhij[0,1], ref dhij[0,2], ref dhij[0,3]
-                            , ref dhij[1,0], ref dhij[1,1], ref dhij[1,2], ref dhij[1,3]
-                            , ref dhij[2,0], ref dhij[2,1], ref dhij[2,2], ref dhij[2,3]
-                            , ref dhij[3,0], ref dhij[3,1], ref dhij[3,2], ref dhij[3,3]
+                            , ref a_hess_a, ref a_hess_b, ref a_hess_c, ref a_hess_d
+                            , ref b_hess_a, ref b_hess_b, ref b_hess_c, ref b_hess_d
+                            , ref c_hess_a, ref c_hess_b, ref c_hess_c, ref c_hess_d
+                            , ref d_hess_a, ref d_hess_b, ref d_hess_c, ref d_hess_d
                             );
 
-                        for(int i=0; i<4; i++)
-                        {
-                            for(int j=0; j<4; j++)
-                            {
-                                int bi = improper.atoms[i].ID;
-                                int bj = improper.atoms[j].ID;
-                                if(bi != bj && hess.HasBlock(bi,bj) == false)
-                                    hess.SetBlock(bi, bj, new double[3,3]);
-                                hess.GetBlock(bi,bj).UpdateAdd(dhij[i,j], 1);
-                            }
-                        }
+                        if(hess.HasBlock(i0,i1) == false) hess.SetBlock(i0, i1, new double[3,3]);
+                        if(hess.HasBlock(i0,i2) == false) hess.SetBlock(i0, i2, new double[3,3]);
+                        if(hess.HasBlock(i0,i3) == false) hess.SetBlock(i0, i3, new double[3,3]);
+                        if(hess.HasBlock(i1,i0) == false) hess.SetBlock(i1, i0, new double[3,3]);
+                        if(hess.HasBlock(i1,i2) == false) hess.SetBlock(i1, i2, new double[3,3]);
+                        if(hess.HasBlock(i1,i3) == false) hess.SetBlock(i1, i3, new double[3,3]);
+                        if(hess.HasBlock(i2,i0) == false) hess.SetBlock(i2, i0, new double[3,3]);
+                        if(hess.HasBlock(i2,i1) == false) hess.SetBlock(i2, i1, new double[3,3]);
+                        if(hess.HasBlock(i2,i3) == false) hess.SetBlock(i2, i3, new double[3,3]);
+                        if(hess.HasBlock(i3,i0) == false) hess.SetBlock(i3, i0, new double[3,3]);
+                        if(hess.HasBlock(i3,i1) == false) hess.SetBlock(i3, i1, new double[3,3]);
+                        if(hess.HasBlock(i3,i2) == false) hess.SetBlock(i3, i2, new double[3,3]);
+                        hess.GetBlock(i0, i0).UpdateAdd(ref a_hess_a, 1);
+                        hess.GetBlock(i0, i1).UpdateAdd(ref a_hess_b, 1);
+                        hess.GetBlock(i0, i2).UpdateAdd(ref a_hess_c, 1);
+                        hess.GetBlock(i0, i3).UpdateAdd(ref a_hess_d, 1);
+                        hess.GetBlock(i1, i0).UpdateAdd(ref b_hess_a, 1);
+                        hess.GetBlock(i1, i1).UpdateAdd(ref b_hess_b, 1);
+                        hess.GetBlock(i1, i2).UpdateAdd(ref b_hess_c, 1);
+                        hess.GetBlock(i1, i3).UpdateAdd(ref b_hess_d, 1);
+                        hess.GetBlock(i2, i0).UpdateAdd(ref c_hess_a, 1);
+                        hess.GetBlock(i2, i1).UpdateAdd(ref c_hess_b, 1);
+                        hess.GetBlock(i2, i2).UpdateAdd(ref c_hess_c, 1);
+                        hess.GetBlock(i2, i3).UpdateAdd(ref c_hess_d, 1);
+                        hess.GetBlock(i3, i0).UpdateAdd(ref d_hess_a, 1);
+                        hess.GetBlock(i3, i1).UpdateAdd(ref d_hess_b, 1);
+                        hess.GetBlock(i3, i2).UpdateAdd(ref d_hess_c, 1);
+                        hess.GetBlock(i3, i3).UpdateAdd(ref d_hess_d, 1);
 
                         SVector3 grad_0 = default;
                         SVector3 grad_1 = default;
                         SVector3 grad_2 = default;
                         SVector3 grad_3 = default;
-                        Tinker_25_6.CalcEnergy.etor.eimprop1_symm(symm_0, symm_1, symm_2, symm_3, improper.Kpsi, improper.psi0, ref grad_0, ref grad_1, ref grad_2, ref grad_3, ref enrg_withgrad);
+                        Tinker_25_6.CalcEnergy.etor.eimprop1_symm
+                            ( symm_0, symm_1, symm_2, symm_3
+                            , improper.Kpsi, improper.psi0
+                            , ref grad_0, ref grad_1, ref grad_2, ref grad_3, ref enrg_withgrad
+                            );
                         HDebug.Assert((grad_0+grad_1+grad_2+grad_3).MaxAbs() < 0.00000001);
                         grad[i0].UpdateAdd(grad_0, 1);
                         grad[i1].UpdateAdd(grad_1, 1);

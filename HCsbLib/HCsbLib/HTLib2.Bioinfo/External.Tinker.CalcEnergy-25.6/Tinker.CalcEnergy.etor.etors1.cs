@@ -12,7 +12,8 @@ namespace HTLib2.Bioinfo
             public partial class etor
             {
                 public static void etors1
-                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Torsion torsion
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+                    , Tinker.Prm.Torsion torsion
                     , ref SVector3 grad_a, ref SVector3 grad_b, ref SVector3 grad_c, ref SVector3 grad_d, ref double enrg
                     )
                 {
@@ -21,9 +22,11 @@ namespace HTLib2.Bioinfo
                     UpdateKchiDelta( torsion.Kchi0, torsion.delta0, torsion.n0 );
                     UpdateKchiDelta( torsion.Kchi1, torsion.delta1, torsion.n1 );
                     UpdateKchiDelta( torsion.Kchi2, torsion.delta2, torsion.n2 );
-                    etors1( coord_a, coord_b, coord_c, coord_d
-                          , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
-                          , ref grad_a, ref grad_b, ref grad_c, ref grad_d, ref enrg);
+                    etors1
+                        ( coord_a, coord_b, coord_c, coord_d
+                        , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
+                        , ref grad_a, ref grad_b, ref grad_c, ref grad_d, ref enrg
+                        );
                     void UpdateKchiDelta( double? K, double? d, double? n ) {
                         if(n == null) return;
                         Kch[(int)(n.Value)-1] = K.Value;
@@ -39,9 +42,11 @@ namespace HTLib2.Bioinfo
                 {
                     double[] Kch = new double[6]; Kch[n-1] = Kchi;
                     double[] del = new double[6]; del[n-1] = delta;
-                    etors1( coord_a, coord_b, coord_c, coord_d
-                          , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
-                          , ref grad_a, ref grad_b, ref grad_c, ref grad_d, ref enrg);
+                    etors1
+                        ( coord_a, coord_b, coord_c, coord_d
+                        , Kch[0], del[0], Kch[1], del[1], Kch[2], del[2], Kch[3], del[3], Kch[4], del[4], Kch[5], del[5]
+                        , ref grad_a, ref grad_b, ref grad_c, ref grad_d, ref enrg
+                        );
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.

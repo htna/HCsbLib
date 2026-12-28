@@ -27,10 +27,10 @@ namespace HTLib2.Bioinfo
                         int ic = conf_symm.c_idx;
                         int id = conf_symm.d_idx;
                         eimprop1
-                        ( coords[ia], coords[ib], coords[ic], coords[id]  
-                        , conf_symm.Kpsi, conf_symm.psi0
-                        , ref forces[ia], ref forces[ib], ref forces[ic], ref forces[id], ref enrg
-                        );
+                            ( coords[ia], coords[ib], coords[ic], coords[id]
+                            , conf_symm.Kpsi, conf_symm.psi0
+                            , ref forces[ia], ref forces[ib], ref forces[ic], ref forces[id], ref enrg
+                            );
                     }
                     {
                         int ia = 0;
@@ -44,12 +44,15 @@ namespace HTLib2.Bioinfo
                     }
                 }
                 public static void eimprop1
-                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d, Tinker.Prm.Improper improper
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+                    , Tinker.Prm.Improper improper
                     , ref SVector3 grad_a, ref SVector3 grad_b, ref SVector3 grad_c, ref SVector3 grad_d, ref double enrg
                     )
                 {
-                    eimprop1( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0
-                            , ref grad_a, ref grad_b, ref grad_c, ref grad_d, ref enrg);
+                    eimprop1
+                        ( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0
+                        , ref grad_a, ref grad_b, ref grad_c, ref grad_d, ref enrg
+                        );
                 }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
