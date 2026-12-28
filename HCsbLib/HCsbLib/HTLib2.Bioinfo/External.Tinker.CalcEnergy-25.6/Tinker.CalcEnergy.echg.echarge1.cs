@@ -13,20 +13,22 @@ namespace HTLib2.Bioinfo
             public partial class echg
             {
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static void echarge1
+                public static bool echarge1
                     ( (double[] coord, Tinker.Prm.Charge charge) i
                     , (double[] coord, Tinker.Prm.Charge charge) j
                     , InterType intertype
                     , ref SVector3 grad_i, ref SVector3 grad_j, ref double enrg
                     )
                 {
-                    echarge1
+                    return echarge1
                     ( i.coord, i.charge.pch
                     , j.coord, j.charge.pch
                     , intertype
                     , ref grad_i, ref grad_j, ref enrg
                     );
                 }
+                // Returns true only for a nonzero gradient contribution from this call.
+                // Energy is accumulated even when the gradient contribution is zero.
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The grad arguments accumulate the energy gradient (+dE/dx), as in Tinker.
@@ -102,7 +104,7 @@ namespace HTLib2.Bioinfo
 /// c     using a pairwise double loop                                          */
 /// c                                                                           */
 /// c                                                                           */
-/*       subroutine echarge1a                                                   */  public static void echarge1
+/*       subroutine echarge1a                                                   */  public static bool echarge1
 /*       use atoms                                                              */      ( double[] coord_i, double pchg_i
 /*       use bound                                                              */      , double[] coord_j, double pchg_j
 /*       use cell                                                               */      , InterType intertype
@@ -182,8 +184,8 @@ namespace HTLib2.Bioinfo
 /*          usei = (use(i) .or. use(ic))                                        */
 /// c                                                                           */
 /// c     set exclusion coefficients for connected atoms                        */
-/* c                                                                            */      switch(intertype) {
-/*          cscale(in) = c1scale                                                */
+/// c                                                                           */
+/*          cscale(in) = c1scale                                                */      switch(intertype) {
 /*          do j = 1, n12(in)                                                   */          case InterType.i12:
 /*             cscale(i12(j,in)) = c2scale                                      */              cscale = c2scale;
 /*          end do                                                              */              break;
@@ -196,9 +198,13 @@ namespace HTLib2.Bioinfo
 /*          do j = 1, n15(in)                                                   */          case InterType.nbnd:
 /*             cscale(i15(j,in)) = c5scale                                      */              cscale = 1.0;
 /*          end do                                                              */              break;
-/* c                                                                            */          default:
-/* c     decide whether to compute the current interaction                      */              throw new Exception();
-/* c                                                                            */      }
+/*                                                                              */          default:
+/*                                                                              */              throw new Exception();
+/*                                                                              */      }
+/*                                                                              */      if(cscale == 0 || pchg_i == 0 || pchg_j == 0) return false;
+/// c                                                                           */
+/// c     decide whether to compute the current interaction                     */
+/// c                                                                           */
 /*          do kk = ii+1, nion                                                  */
 /*             k = iion(kk)                                                     */
 /*             kn = jion(k)                                                     */
@@ -274,6 +280,7 @@ namespace HTLib2.Bioinfo
 /// c     increment the overall energy and derivative expressions               */
 /// c                                                                           */
 /*                   ec = ec + e                                                */          enrg = enrg + e                  ;
+                                                                                            if((dedx+dedxc) == 0 && (dedy+dedyc) == 0 && (dedz+dedzc) == 0) return false;
 /*                   dec(1,i) = dec(1,i) + dedx                                 */          dec_i [1-1] = dec_i [1-1] + dedx ;
 /*                   dec(2,i) = dec(2,i) + dedy                                 */          dec_i [2-1] = dec_i [2-1] + dedy ;
 /*                   dec(3,i) = dec(3,i) + dedz                                 */          dec_i [3-1] = dec_i [3-1] + dedz ;
@@ -286,6 +293,7 @@ namespace HTLib2.Bioinfo
 /*                   dec(1,kc) = dec(1,kc) - dedxc                              */          dec_kc[1-1] = dec_kc[1-1] - dedxc;
 /*                   dec(2,kc) = dec(2,kc) - dedyc                              */          dec_kc[2-1] = dec_kc[2-1] - dedyc;
 /*                   dec(3,kc) = dec(3,kc) - dedzc                              */          dec_kc[3-1] = dec_kc[3-1] - dedzc;
+/*                                                                              */          return true;
 /// c                                                                           */
 /// c     increment the internal virial tensor components                       */
 /// c                                                                           */
@@ -306,7 +314,7 @@ namespace HTLib2.Bioinfo
 /*                   vir(3,3) = vir(3,3) + vzz                                  */
 /*                end if                                                        */      }
 /*             end if                                                           */
-/*          end do                                                              */  }
+/*          end do                                                              */
 /// c                                                                           */
 /// c     reset exclusion coefficients for connected atoms                      */
 /// c                                                                           */
@@ -500,8 +508,8 @@ namespace HTLib2.Bioinfo
 /// c     perform deallocation of some local arrays                             */
 /// c                                                                           */
 /*       deallocate (cscale)                                                    */
-/*       return                                                                 */
-/*       end                                                                    */
+/*       return                                                                 */      return false;
+/*       end                                                                    */  }
 /// c                                                                           */
 /// c                                                                           */
 /// c     ################################################################      */

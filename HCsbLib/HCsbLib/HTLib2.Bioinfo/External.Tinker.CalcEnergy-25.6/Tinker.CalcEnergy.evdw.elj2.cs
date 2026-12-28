@@ -13,7 +13,7 @@ namespace HTLib2.Bioinfo
             public partial class evdw
             {
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static void elj2
+                public static bool elj2
                     ( (double[] coord, Tinker.Prm.Vdw vdw, Tinker.Prm.Vdw14 vdw14) i
                     , (double[] coord, Tinker.Prm.Vdw vdw, Tinker.Prm.Vdw14 vdw14) j
                     , InterType intertype
@@ -21,22 +21,43 @@ namespace HTLib2.Bioinfo
                     , ref SMatrix3x3 j_hess_i, ref SMatrix3x3 j_hess_j
                     )
                 {
-                    SMatrix3x3 i0_hess_i0 = default, i0_hess_j0 = default;
                     double i_vdw14_rmin2 = (i.vdw14 != null) ? i.vdw14.Rmin2_14 : i.vdw.Rmin2;
                     double i_vdw14_eps   = (i.vdw14 != null) ? i.vdw14.Eps_14   : i.vdw.Epsilon;
                     double j_vdw14_rmin2 = (j.vdw14 != null) ? j.vdw14.Rmin2_14 : j.vdw.Rmin2;
                     double j_vdw14_eps   = (j.vdw14 != null) ? j.vdw14.Eps_14   : j.vdw.Epsilon;
-                    elj2
+                    return elj2
                     ( i.coord, i.vdw.Rmin2, abs(i.vdw.Epsilon), i_vdw14_rmin2, abs(i_vdw14_eps)   // some force-fields use positive eps
                     , j.coord, j.vdw.Rmin2, abs(j.vdw.Epsilon), j_vdw14_rmin2, abs(j_vdw14_eps)   // some force-fields use positive eps
                     , intertype
+                    , ref i_hess_i, ref i_hess_j
+                    , ref j_hess_i, ref j_hess_j
+                    );
+                }
+                [MethodImpl(MethodImplOptions.AggressiveInlining)]
+                public static bool elj2
+                    ( double[] i_coord, double i_rmin2, double i_epsilon, double i_rmin2_14, double i_eps_14
+                    , double[] j_coord, double j_rmin2, double j_epsilon, double j_rmin2_14, double j_eps_14
+                    , InterType intertype
+                    , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
+                    , ref SMatrix3x3 j_hess_i, ref SMatrix3x3 j_hess_j
+                    )
+                {
+                    SMatrix3x3 i0_hess_i0 = default, i0_hess_j0 = default;
+                    bool has_hess = elj2
+                    ( i_coord, i_rmin2, i_epsilon, i_rmin2_14, i_eps_14
+                    , j_coord, j_rmin2, j_epsilon, j_rmin2_14, j_eps_14
+                    , intertype
                     , ref i0_hess_i0, ref i0_hess_j0
                     );
-                    i_hess_i.UpdateByAdd(i0_hess_i0);
-                    i_hess_j.UpdateByAdd(i0_hess_j0);
+                    if(has_hess == false) return false;
+
+                    i_hess_i.UpdateByAdd(i0_hess_i0     );
+                    i_hess_j.UpdateByAdd(i0_hess_j0     );
                     j_hess_i.UpdateByAdd(i0_hess_j0.Tr());
-                    j_hess_j.UpdateByAdd(i0_hess_i0);
+                    j_hess_j.UpdateByAdd(i0_hess_i0     );
+                    return true;
                 }
+                // Returns true when the pair Hessian is evaluated; its contribution may be zero.
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
 /// c                                                                           */
@@ -87,16 +108,16 @@ namespace HTLib2.Bioinfo
 /// c     derivatives using a double loop over relevant atom pairs              */
 /// c                                                                           */
 /// c                                                                           */
-/*       subroutine elj2a (iatom)                                               */  public static void elj2
-/*       use atomid                                                             */      ( double[]  coord_i, double rmin2_i, double epsilon_i, double rmin2_14_i, double eps_14_i
-/*       use atoms                                                              */      , double[]  coord_j, double rmin2_j, double epsilon_j, double rmin2_14_j, double eps_14_j
+/*       subroutine elj2a (iatom)                                               */  public static bool elj2
+/*       use atomid                                                             */      ( double[]  i_coord, double i_rmin2, double i_epsilon, double i_rmin2_14, double i_eps_14
+/*       use atoms                                                              */      , double[]  j_coord, double j_rmin2, double j_epsilon, double j_rmin2_14, double j_eps_14
 /*       use bound                                                              */      , InterType intertype
 /*       use cell                                                               */      , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
 /*       use couple                                                             */      )
 /*       use group                                                              */  {
-/*       use hessn                                                              */      double xred_k = coord_j[0];
-/*       use shunt                                                              */      double yred_k = coord_j[1];
-/*       use vdw                                                                */      double zred_k = coord_j[2];
+/*       use hessn                                                              */      double xred_k = j_coord[0];
+/*       use shunt                                                              */      double yred_k = j_coord[1];
+/*       use vdw                                                                */      double zred_k = j_coord[2];
 /*       use vdwpot                                                             */
 /*       implicit none                                                          */
 /*       integer i,j,k                                                          */
@@ -105,9 +126,9 @@ namespace HTLib2.Bioinfo
 /*       integer iatom,jcell                                                    */
 /*       integer nlist,list(5)                                                  */
 /*       integer, allocatable :: iv14(:)                                        */
-/*       real*8 e,de,d2e                                                        */      double e,de,d2e;
-/*       real*8 fgrp,p6,p12                                                     */      double p6,p12;
-/*       real*8 eps,rv,rdn                                                      */      double eps,rv;
+/*       real*8 e,de,d2e                                                        */      double e,de,d2e         ;
+/*       real*8 fgrp,p6,p12                                                     */      double p6,p12           ;
+/*       real*8 eps,rv,rdn                                                      */      double eps,rv           ;
 /*       real*8 xi,yi,zi                                                        */      double xi,yi,zi         ;
 /*       real*8 xr,yr,zr                                                        */      double xr,yr,zr         ;
 /*       real*8 redi,rediv                                                      */
@@ -193,9 +214,9 @@ namespace HTLib2.Bioinfo
 /*             rediv2 = rediv * rediv                                           */
 /*             rediiv = redi * rediv                                            */
 /*          end if                                                              */
-/*          xi = xred(i)                                                        */      xi = coord_i[0];
-/*          yi = yred(i)                                                        */      yi = coord_i[1];
-/*          zi = zred(i)                                                        */      zi = coord_i[2];
+/*          xi = xred(i)                                                        */      xi = i_coord[0];
+/*          yi = yred(i)                                                        */      yi = i_coord[1];
+/*          zi = zred(i)                                                        */      zi = i_coord[2];
 /// c                                                                           */
 /// c     set exclusion coefficients for connected atoms                        */
 /// c                                                                           */
@@ -211,11 +232,11 @@ namespace HTLib2.Bioinfo
 /*          end do                                                              */              break;
 /*          do j = 1, n14(i)                                                    */          case InterType.i14:
 /*             vscale(i14(j,i)) = v4scale                                       */              vscale = v4scale;
-/*             iv14(i14(j,i)) = i                                               */
-/*          end do                                                              */              break;
-/*          do j = 1, n15(i)                                                    */          default:
-/*             vscale(i15(j,i)) = v5scale                                       */              throw new Exception();
-/*          end do                                                              */      }
+/*             iv14(i14(j,i)) = i                                               */              break;
+/*          end do                                                              */          default:
+/*          do j = 1, n15(i)                                                    */              throw new Exception();
+/*             vscale(i15(j,i)) = v5scale                                       */      }
+/*          end do                                                              */      if(vscale == 0) return false;
 /// c                                                                           */
 /// c     decide whether to compute the current interaction                     */
 /// c                                                                           */
@@ -239,13 +260,14 @@ namespace HTLib2.Bioinfo
 /// c     check for an interaction distance less than the cutoff                */
 /// c                                                                           */
 /*                if (rik2 .le. off2) then                                      */      if (rik2 <= off2) {                             ;// rd = rad(i) + rad(k)        kvdw.f:396  : use combination rules to set pairwise vdw radii sums
-/*                   rv = radmin(kt,it)                                         */          rv =         rmin2_i +   rmin2_j            ;// radmin(ii,kk) = rd          kvdw.f:404  : use combination rules to set pairwise vdw radii sums
-/*                   eps = epsilon(kt,it)                                       */          eps = sqrt(epsilon_i) * sqrt(epsilon_j)     ;// seps(i) = sqrt(eps(i))      kvdw.f:353  : get the vdw radii and well depths for each atom type
+/*                   rv = radmin(kt,it)                                         */          rv =         i_rmin2 +   j_rmin2            ;// radmin(ii,kk) = rd          kvdw.f:404  : use combination rules to set pairwise vdw radii sums
+/*                   eps = epsilon(kt,it)                                       */          eps = sqrt(i_epsilon) * sqrt(j_epsilon)     ;// seps(i) = sqrt(eps(i))      kvdw.f:353  : get the vdw radii and well depths for each atom type
 /*                   if (iv14(k) .eq. i) then                                   */          if (intertype == InterType.i14) {           ;// ep = seps(i) * seps(k)      kvdw.f:429  : use combination rules to set pairwise well depths
-/*                      rv = radmin4(kt,it)                                     */             rv =     rmin2_14_i  +    rmin2_14_j     ;// epsilon(ii,kk) = ep         kvdw.f:440  : use combination rules to set pairwise well depths
-/*                      eps = epsilon4(kt,it)                                   */             eps = sqrt(eps_14_i) * sqrt(eps_14_j)    ;
+/*                      rv = radmin4(kt,it)                                     */             rv =     i_rmin2_14  +    j_rmin2_14     ;// epsilon(ii,kk) = ep         kvdw.f:440  : use combination rules to set pairwise well depths
+/*                      eps = epsilon4(kt,it)                                   */             eps = sqrt(i_eps_14) * sqrt(j_eps_14)    ;
 /*                   end if                                                     */          }                                           ;// rd = rad4(i) + rad4(k)      kvdw.f:467  : use combination rules to set pairwise 1-4 vdw radii sums
 /*                   eps = eps * vscale(k)                                      */          eps = eps * vscale                          ;// radmin4(ii,kk) = rd         kvdw.f:476  : use combination rules to set pairwise 1-4 vdw radii sums
+                                                                                            if(eps == 0) return false;
 /*                   rik = sqrt(rik2)                                           */          rik = sqrt(rik2)                            ;// seps4(i) = sqrt(eps4(i))    kvdw.f:356  : get the vdw radii and well depths for each atom type
 /*                   p6 = rv**6 / rik2**3                                       */          p6 = pow(rv,6) / pow(rik2,3)                ;// ep = seps4(i) * seps4(k)    kvdw.f:501  : use combination rules to set pairwise 1-4 well depths
 /*                   p12 = p6 * p6                                              */          p12 = p6 * p6                               ;// epsilon4(ii,kk) = ep        kvdw.f:512  : use combination rules to set pairwise 1-4 well depths
@@ -305,7 +327,7 @@ namespace HTLib2.Bioinfo
 /*                            hessy(j,k) = hessy(j,k) - term(2,j)               */              i_hess_j[2-1,j] = i_hess_j[2-1,j] - term[2-1,j];
 /*                            hessz(j,k) = hessz(j,k) - term(3,j)               */              i_hess_j[3-1,j] = i_hess_j[3-1,j] - term[3-1,j];
 /*                         end do                                               */          }
-/*                      else if (k .eq. kv) then                                */
+/*                      else if (k .eq. kv) then                                */          return true;
 /*                         do j = 1, 3                                          */
 /*                            hessx(j,i) = hessx(j,i) + term(1,j)*redi2         */
 /*                            hessy(j,i) = hessy(j,i) + term(2,j)*redi2         */
@@ -387,7 +409,7 @@ namespace HTLib2.Bioinfo
 /*                   end if                                                     */
 /*                end if                                                        */      }
 /*             end if                                                           */
-/*          end do                                                              */  }
+/*          end do                                                              */
 /// c                                                                           */
 /// c     reset exclusion coefficients for connected atoms                      */
 /// c                                                                           */
@@ -661,8 +683,8 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /*       deallocate (iv14)                                                      */
 /*       deallocate (vscale)                                                    */
-/*       return                                                                 */
-/*       end                                                                    */
+/*       return                                                                 */      return false;
+/*       end                                                                    */  }
 /// c                                                                           */
 /// c                                                                           */
 /// c     #################################################################     */

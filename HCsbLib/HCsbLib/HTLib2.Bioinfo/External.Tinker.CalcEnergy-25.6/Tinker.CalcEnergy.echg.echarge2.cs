@@ -15,7 +15,7 @@ namespace HTLib2.Bioinfo
             public partial class echg
             {
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static void echarge2
+                public static bool echarge2
                     ( (double[] coord, Tinker.Prm.Charge charge) i
                     , (double[] coord, Tinker.Prm.Charge charge) j
                     , InterType intertype
@@ -23,18 +23,39 @@ namespace HTLib2.Bioinfo
                     , ref SMatrix3x3 j_hess_i, ref SMatrix3x3 j_hess_j
                     )
                 {
-                    SMatrix3x3 i0_hess_i0 = default, i0_hess_j0 = default;
-                    echarge2
+                    return echarge2
                     ( i.coord, i.charge.pch
                     , j.coord, j.charge.pch
                     , intertype
+                    , ref i_hess_i, ref i_hess_j
+                    , ref j_hess_i, ref j_hess_j
+                    );
+                }
+                [MethodImpl(MethodImplOptions.AggressiveInlining)]
+                public static bool echarge2
+                    ( double[] coord_i, double pchg_i
+                    , double[] coord_j, double pchg_j
+                    , InterType intertype
+                    , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
+                    , ref SMatrix3x3 j_hess_i, ref SMatrix3x3 j_hess_j
+                    )
+                {
+                    SMatrix3x3 i0_hess_i0 = default, i0_hess_j0 = default;
+                    bool has_hess = echarge2
+                    ( coord_i, pchg_i
+                    , coord_j, pchg_j
+                    , intertype
                     , ref i0_hess_i0, ref i0_hess_j0
                     );
-                    i_hess_i.UpdateByAdd(i0_hess_i0);
-                    i_hess_j.UpdateByAdd(i0_hess_j0);
+                    if(has_hess == false) return false;
+
+                    i_hess_i.UpdateByAdd(i0_hess_i0     );
+                    i_hess_j.UpdateByAdd(i0_hess_j0     );
                     j_hess_i.UpdateByAdd(i0_hess_j0.Tr());
-                    j_hess_j.UpdateByAdd(i0_hess_i0);
+                    j_hess_j.UpdateByAdd(i0_hess_i0     );
+                    return true;
                 }
+                // Returns true when the pair Hessian is evaluated; its contribution may be zero.
                 // Tinker 25.6: direct pair Hessian, with charge centers equal to the supplied sites.
                 // Other Fortran branches remain reference comments, as in the 6.2.06 port.
 /// c                                                                           */
@@ -93,7 +114,7 @@ namespace HTLib2.Bioinfo
 /// c     interaction energy for a single atom using a pairwise loop            */
 /// c                                                                           */
 /// c                                                                           */
-/*       subroutine echarge2a (i)                                               */  public static void echarge2
+/*       subroutine echarge2a (i)                                               */  public static bool echarge2
 /*       use atoms                                                              */      ( double[] coord_i, double pchg_i
 /*       use bound                                                              */      , double[] coord_j, double pchg_j
 /*       use cell                                                               */      , InterType intertype
@@ -173,6 +194,7 @@ namespace HTLib2.Bioinfo
 /*       do j = 1, n15(in)                                                      */          default:
 /*          cscale(i15(j,in)) = c5scale                                         */              throw new Exception();
 /*       end do                                                                 */      }
+/*                                                                              */      if(cscale == 0 || pchg_i == 0 || pchg_j == 0) return false;
 /// c                                                                           */
 /// c     set cutoff distances and switching function coefficients              */
 /// c                                                                           */
@@ -278,6 +300,7 @@ namespace HTLib2.Bioinfo
 /*                   hessy(j,k) = hessy(j,k) - term(2,j)                        */              i_hess_j[2-1,j] = i_hess_j[2-1,j] - term[2-1,j];
 /*                   hessz(j,k) = hessz(j,k) - term(3,j)                        */              i_hess_j[3-1,j] = i_hess_j[3-1,j] - term[3-1,j];
 /*                end do                                                        */          }
+/*                                                                              */          return true;
 /*             end if                                                           */      }
 /*          end if                                                              */
 /*       end do                                                                 */
@@ -285,7 +308,7 @@ namespace HTLib2.Bioinfo
 /// c     for periodic boundary conditions with large cutoffs                   */
 /// c     neighbors must be found by the replicates method                      */
 /// c                                                                           */
-/*       if (.not. use_replica)  return                                         */  }
+/*       if (.not. use_replica)  return                                         */
 /// c                                                                           */
 /// c     calculate interaction energy with other unit cells                    */
 /// c                                                                           */
@@ -396,8 +419,8 @@ namespace HTLib2.Bioinfo
 /// c     perform deallocation of some local arrays                             */
 /// c                                                                           */
 /*       deallocate (cscale)                                                    */
-/*       return                                                                 */
-/*       end                                                                    */
+/*       return                                                                 */      return false;
+/*       end                                                                    */  }
 /// c                                                                           */
 /// c                                                                           */
 /// c     ##################################################################    */

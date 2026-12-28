@@ -56,12 +56,12 @@ namespace HTLib2.Bioinfo
                             , ref grad_0, ref grad_1, ref enrg_withgrad
                             );
                         HDebug.Assert((grad_0+grad_1).MaxAbs() < 0.00000001);
-                        grad[i0].UpdateAdd(grad_0, 1);
-                        grad[i1].UpdateAdd(grad_1, 1);
+                        grad[i0].UpdateAdd(ref grad_0, 1);
+                        grad[i1].UpdateAdd(ref grad_1, 1);
                         if(pwgrad != null)
                         {
-                            if(pwgrad[i0][i1] == null) pwgrad[i0][i1] = new double[3];      pwgrad[i0][i1].UpdateAdd(grad_0, 1);
-                            if(pwgrad[i1][i0] == null) pwgrad[i1][i0] = new double[3];      pwgrad[i1][i0].UpdateAdd(grad_1, 1);
+                            if(pwgrad[i0][i1] == null) pwgrad[i0][i1] = new double[3];      pwgrad[i0][i1].UpdateAdd(ref grad_0, 1);
+                            if(pwgrad[i1][i0] == null) pwgrad[i1][i0] = new double[3];      pwgrad[i1][i0].UpdateAdd(ref grad_1, 1);
                         }
 
                         enrg += Tinker_25_6.CalcEnergy.ebnd.ebond(coord_0, coord_1, bond.Kb, bond.b0);
@@ -120,9 +120,9 @@ namespace HTLib2.Bioinfo
                             , ref grad_0, ref grad_1, ref grad_2, ref enrg_withgrad
                             );
                         HDebug.Assert((grad_0+grad_1+grad_2).MaxAbs() < 0.00000001);
-                        grad[i0].UpdateAdd(grad_0, 1);
-                        grad[i1].UpdateAdd(grad_1, 1);
-                        grad[i2].UpdateAdd(grad_2, 1);
+                        grad[i0].UpdateAdd(ref grad_0, 1);
+                        grad[i1].UpdateAdd(ref grad_1, 1);
+                        grad[i2].UpdateAdd(ref grad_2, 1);
                         if(pwgrad != null)
                         {
                             /// it is difficult to decompose (3-atom angle-gradient) to (2-atom pairwise gradient).
@@ -131,9 +131,9 @@ namespace HTLib2.Bioinfo
                             /// pwgrad[a,a] = pwgrad[a,b] + pwgrad[a,c]
                             /// pwgrad[b,b] = pwgrad[b,a] + pwgrad[b,c]
                             /// pwgrad[c,c] = pwgrad[c,a] + pwgrad[c,b]
-                            if(pwgrad[i0][i0] == null) pwgrad[i0][i0] = new double[3];      pwgrad[i0][i0].UpdateAdd(grad_0, 1);
-                            if(pwgrad[i1][i1] == null) pwgrad[i1][i1] = new double[3];      pwgrad[i1][i1].UpdateAdd(grad_1, 1);
-                            if(pwgrad[i2][i2] == null) pwgrad[i2][i2] = new double[3];      pwgrad[i2][i2].UpdateAdd(grad_2, 1);
+                            if(pwgrad[i0][i0] == null) pwgrad[i0][i0] = new double[3];      pwgrad[i0][i0].UpdateAdd(ref grad_0, 1);
+                            if(pwgrad[i1][i1] == null) pwgrad[i1][i1] = new double[3];      pwgrad[i1][i1].UpdateAdd(ref grad_1, 1);
+                            if(pwgrad[i2][i2] == null) pwgrad[i2][i2] = new double[3];      pwgrad[i2][i2].UpdateAdd(ref grad_2, 1);
                         }
 
                         enrg += Tinker_25_6.CalcEnergy.eang.eangle(coord_0, coord_1, coord_2, angle.Ktheta, angle.Theta0);
@@ -181,12 +181,12 @@ namespace HTLib2.Bioinfo
                             , ref grad_0, ref grad_2, ref enrg_withgrad
                             );
                         HDebug.Assert((grad_0+grad_2).MaxAbs() < 0.00000001);
-                        grad[i0].UpdateAdd(grad_0, 1);
-                        grad[i2].UpdateAdd(grad_2, 1);
+                        grad[i0].UpdateAdd(ref grad_0, 1);
+                        grad[i2].UpdateAdd(ref grad_2, 1);
                         if(pwgrad != null)
                         {
-                            if(pwgrad[i0][i2] == null) pwgrad[i0][i2] = new double[3];      pwgrad[i0][i2].UpdateAdd(grad_0, 1);
-                            if(pwgrad[i2][i0] == null) pwgrad[i2][i0] = new double[3];      pwgrad[i2][i0].UpdateAdd(grad_2, 1);
+                            if(pwgrad[i0][i2] == null) pwgrad[i0][i2] = new double[3];      pwgrad[i0][i2].UpdateAdd(ref grad_0, 1);
+                            if(pwgrad[i2][i0] == null) pwgrad[i2][i0] = new double[3];      pwgrad[i2][i0].UpdateAdd(ref grad_2, 1);
                         }
 
                         enrg += Tinker_25_6.CalcEnergy.eury.eurey(coord_0, coord_2, angle.Kub, angle.S0);
@@ -264,10 +264,10 @@ namespace HTLib2.Bioinfo
                             , ref grad_0, ref grad_1, ref grad_2, ref grad_3, ref enrg_withgrad
                             );
                         HDebug.Assert((grad_0+grad_1+grad_2+grad_3).MaxAbs() < 0.00000001);
-                        grad[i0].UpdateAdd(grad_0, 1);
-                        grad[i1].UpdateAdd(grad_1, 1);
-                        grad[i2].UpdateAdd(grad_2, 1);
-                        grad[i3].UpdateAdd(grad_3, 1);
+                        grad[i0].UpdateAdd(ref grad_0, 1);
+                        grad[i1].UpdateAdd(ref grad_1, 1);
+                        grad[i2].UpdateAdd(ref grad_2, 1);
+                        grad[i3].UpdateAdd(ref grad_3, 1);
                         if(pwgrad != null)
                         {
                             /// it is difficult to decompose (4-atom torsional-gradient) to (2-atom pairwise gradient).
@@ -277,10 +277,10 @@ namespace HTLib2.Bioinfo
                             /// pwgrad[b,b] = pwgrad[b,a] + pwgrad[b,c] + pwgrad[b,d]
                             /// pwgrad[c,c] = pwgrad[c,a] + pwgrad[c,b] + pwgrad[c,d]
                             /// pwgrad[d,d] = pwgrad[d,a] + pwgrad[d,b] + pwgrad[d,c]
-                            if(pwgrad[i0][i0] == null) pwgrad[i0][i0] = new double[3];      pwgrad[i0][i0].UpdateAdd(grad_0, 1);
-                            if(pwgrad[i1][i1] == null) pwgrad[i1][i1] = new double[3];      pwgrad[i1][i1].UpdateAdd(grad_1, 1);
-                            if(pwgrad[i2][i2] == null) pwgrad[i2][i2] = new double[3];      pwgrad[i2][i2].UpdateAdd(grad_2, 1);
-                            if(pwgrad[i3][i3] == null) pwgrad[i3][i3] = new double[3];      pwgrad[i3][i3].UpdateAdd(grad_3, 1);
+                            if(pwgrad[i0][i0] == null) pwgrad[i0][i0] = new double[3];      pwgrad[i0][i0].UpdateAdd(ref grad_0, 1);
+                            if(pwgrad[i1][i1] == null) pwgrad[i1][i1] = new double[3];      pwgrad[i1][i1].UpdateAdd(ref grad_1, 1);
+                            if(pwgrad[i2][i2] == null) pwgrad[i2][i2] = new double[3];      pwgrad[i2][i2].UpdateAdd(ref grad_2, 1);
+                            if(pwgrad[i3][i3] == null) pwgrad[i3][i3] = new double[3];      pwgrad[i3][i3].UpdateAdd(ref grad_3, 1);
                         }
 
                         enrg += Tinker_25_6.CalcEnergy.etor.etors(coord_0, coord_1, coord_2, coord_3, dihedral.Kchi, dihedral.delta, (int)dihedral.n);
@@ -369,10 +369,10 @@ namespace HTLib2.Bioinfo
                             , ref grad_0, ref grad_1, ref grad_2, ref grad_3, ref enrg_withgrad
                             );
                         HDebug.Assert((grad_0+grad_1+grad_2+grad_3).MaxAbs() < 0.00000001);
-                        grad[i0].UpdateAdd(grad_0, 1);
-                        grad[i1].UpdateAdd(grad_1, 1);
-                        grad[i2].UpdateAdd(grad_2, 1);
-                        grad[i3].UpdateAdd(grad_3, 1);
+                        grad[i0].UpdateAdd(ref grad_0, 1);
+                        grad[i1].UpdateAdd(ref grad_1, 1);
+                        grad[i2].UpdateAdd(ref grad_2, 1);
+                        grad[i3].UpdateAdd(ref grad_3, 1);
                         if(pwgrad != null)
                         {
                             /// it is difficult to decompose (4-atom improper-torsional-gradient) to (2-atom pairwise gradient).
@@ -382,10 +382,10 @@ namespace HTLib2.Bioinfo
                             /// pwgrad[b,b] = pwgrad[b,a] + pwgrad[b,c] + pwgrad[b,d]
                             /// pwgrad[c,c] = pwgrad[c,a] + pwgrad[c,b] + pwgrad[c,d]
                             /// pwgrad[d,d] = pwgrad[d,a] + pwgrad[d,b] + pwgrad[d,c]
-                            if(pwgrad[i0][i0] == null) pwgrad[i0][i0] = new double[3];      pwgrad[i0][i0].UpdateAdd(grad_0, 1);
-                            if(pwgrad[i1][i1] == null) pwgrad[i1][i1] = new double[3];      pwgrad[i1][i1].UpdateAdd(grad_1, 1);
-                            if(pwgrad[i2][i2] == null) pwgrad[i2][i2] = new double[3];      pwgrad[i2][i2].UpdateAdd(grad_2, 1);
-                            if(pwgrad[i3][i3] == null) pwgrad[i3][i3] = new double[3];      pwgrad[i3][i3].UpdateAdd(grad_3, 1);
+                            if(pwgrad[i0][i0] == null) pwgrad[i0][i0] = new double[3];      pwgrad[i0][i0].UpdateAdd(ref grad_0, 1);
+                            if(pwgrad[i1][i1] == null) pwgrad[i1][i1] = new double[3];      pwgrad[i1][i1].UpdateAdd(ref grad_1, 1);
+                            if(pwgrad[i2][i2] == null) pwgrad[i2][i2] = new double[3];      pwgrad[i2][i2].UpdateAdd(ref grad_2, 1);
+                            if(pwgrad[i3][i3] == null) pwgrad[i3][i3] = new double[3];      pwgrad[i3][i3].UpdateAdd(ref grad_3, 1);
                         }
 
                         enrg += Tinker_25_6.CalcEnergy.etor.eimprop_symm(symm_0, symm_1, symm_2, symm_3, improper.Kpsi, improper.psi0);
@@ -393,7 +393,7 @@ namespace HTLib2.Bioinfo
                     }
                 }
                 public static void UpdateTinkerEnrgGradHess_NonBonded
-                    ( Universe univ
+                    ( Universe       univ
                     , Vector[]       coords
                     , ref double     enrg
                     , ref Vector[]   grad
@@ -435,73 +435,84 @@ namespace HTLib2.Bioinfo
                             double j_eps_14   = (double.IsNaN(j_uatom.eps_14  ) ? j_uatom.epsilon : j_uatom.eps_14  );
 
                             Tinker_25_6.CalcEnergy.InterType intertype;
-                                    if(inter12.Contains(j_uatom)) intertype = Tinker_25_6.CalcEnergy.InterType.i12;
+                            if     (inter12.Contains(j_uatom)) intertype = Tinker_25_6.CalcEnergy.InterType.i12;
                             else if(inter13.Contains(j_uatom)) intertype = Tinker_25_6.CalcEnergy.InterType.i13;
                             else if(inter14.Contains(j_uatom)) intertype = Tinker_25_6.CalcEnergy.InterType.i14;
-                            else                              intertype = Tinker_25_6.CalcEnergy.InterType.nbnd;
+                            else                               intertype = Tinker_25_6.CalcEnergy.InterType.nbnd;
 
-                            SMatrix3x3 _dhii = default, _dhij = default;
+                            SMatrix3x3 i_hess_i = default, i_hess_j = default;
+                            SMatrix3x3 j_hess_i = default, j_hess_j = default;
+                            bool has_hess_echarge = false;
                             if(lcollect_echarge)
-                                Tinker_25_6.CalcEnergy.echg.echarge2
-                                ( i_coord, i_pch
-                                , j_coord, j_pch
-                                , intertype
-                                , ref _dhii, ref _dhij
-                                );
+                                has_hess_echarge = Tinker_25_6.CalcEnergy.echg.echarge2
+                                    ( i_coord, i_pch
+                                    , j_coord, j_pch
+                                    , intertype
+                                    , ref i_hess_i, ref i_hess_j
+                                    , ref j_hess_i, ref j_hess_j
+                                    );
+                            bool has_hess_elj = false;
                             if(lcollect_elj)
-                                Tinker_25_6.CalcEnergy.evdw.elj2
-                                ( i_coord, i_rmin2, i_epsilon, i_rmin2_14, i_eps_14
-                                , j_coord, j_rmin2, j_epsilon, j_rmin2_14, j_eps_14
-                                , intertype
-                                , ref _dhii, ref _dhij
-                                );
+                                has_hess_elj = Tinker_25_6.CalcEnergy.evdw.elj2
+                                    ( i_coord, i_rmin2, i_epsilon, i_rmin2_14, i_eps_14
+                                    , j_coord, j_rmin2, j_epsilon, j_rmin2_14, j_eps_14
+                                    , intertype
+                                    , ref i_hess_i, ref i_hess_j
+                                    , ref j_hess_i, ref j_hess_j
+                                    );
 
-
-                            if(_dhii.IsZeros() == false || _dhij.IsZeros() == false)
+                            if(has_hess_echarge || has_hess_elj)
                             {
                                 if(hess.HasBlock(i,j) == false) hess.SetBlock(i, j, new double[3,3]);
                                 if(hess.HasBlock(j,i) == false) hess.SetBlock(j, i, new double[3,3]);
-                                hess.GetBlock(i, i).UpdateAdd(_dhii     , 1);
-                                hess.GetBlock(i, j).UpdateAdd(_dhij     , 1);
-                                hess.GetBlock(j, i).UpdateAdd(_dhij.Tr(), 1);
-                                hess.GetBlock(j, j).UpdateAdd(_dhii     , 1);
+                                hess.GetBlock(i, i).UpdateAdd(ref i_hess_i, 1);
+                                hess.GetBlock(i, j).UpdateAdd(ref i_hess_j, 1);
+                                hess.GetBlock(j, i).UpdateAdd(ref j_hess_i, 1);
+                                hess.GetBlock(j, j).UpdateAdd(ref j_hess_j, 1);
                             }
 
                             SVector3 grad_0 = default;
                             SVector3 grad_1 = default;
+                            bool has_grad_echarge = false;
+                            bool has_grad_elj = false;
                             if(lcollect_echarge)
-                                Tinker_25_6.CalcEnergy.echg.echarge1
-                                ( i_coord, i_pch
-                                , j_coord, j_pch
-                                , intertype, ref grad_0, ref grad_1, ref enrg_withgrad
-                                );
+                                has_grad_echarge = Tinker_25_6.CalcEnergy.echg.echarge1
+                                    ( i_coord, i_pch
+                                    , j_coord, j_pch
+                                    , intertype
+                                    , ref grad_0, ref grad_1, ref enrg_withgrad
+                                    );
                             if(lcollect_elj)
-                                Tinker_25_6.CalcEnergy.evdw.elj1
-                                ( i_coord, i_rmin2, i_epsilon, i_rmin2_14, i_eps_14
-                                , j_coord, j_rmin2, j_epsilon, j_rmin2_14, j_eps_14
-                                , intertype, ref grad_0, ref grad_1, ref enrg_withgrad);
+                                has_grad_elj = Tinker_25_6.CalcEnergy.evdw.elj1
+                                    ( i_coord, i_rmin2, i_epsilon, i_rmin2_14, i_eps_14
+                                    , j_coord, j_rmin2, j_epsilon, j_rmin2_14, j_eps_14
+                                    , intertype
+                                    , ref grad_0, ref grad_1, ref enrg_withgrad
+                                    );
                             HDebug.Assert((grad_0+grad_1).MaxAbs() < 0.00000001);
-                            if(grad_0.IsZeros() == false || grad_1.IsZeros() == false)
+                            if(has_grad_echarge || has_grad_elj)
                             {
-                                grad[i].UpdateAdd(grad_0, 1);
-                                grad[j].UpdateAdd(grad_1, 1);
+                                grad[i].UpdateAdd(ref grad_0, 1);
+                                grad[j].UpdateAdd(ref grad_1, 1);
                                 if(pwgrad != null)
                                 {
-                                    if(pwgrad[i][j] == null) pwgrad[i][j] = new double[3];      pwgrad[i][j].UpdateAdd(grad_0, 1);
-                                    if(pwgrad[j][i] == null) pwgrad[j][i] = new double[3];      pwgrad[j][i].UpdateAdd(grad_1, 1);
+                                    if(pwgrad[i][j] == null) pwgrad[i][j] = new double[3];      pwgrad[i][j].UpdateAdd(ref grad_0, 1);
+                                    if(pwgrad[j][i] == null) pwgrad[j][i] = new double[3];      pwgrad[j][i].UpdateAdd(ref grad_1, 1);
                                 }
                             }
 
                             if(lcollect_echarge)
                                 enrg += Tinker_25_6.CalcEnergy.echg.echarge
-                                ( i_coord, i_pch
-                                , j_coord, j_pch
-                                , intertype);
+                                    ( i_coord, i_pch
+                                    , j_coord, j_pch
+                                    , intertype
+                                    );
                             if(lcollect_elj)
                                 enrg += Tinker_25_6.CalcEnergy.evdw.elj
-                                ( i_coord, i_rmin2, i_epsilon, i_rmin2_14, i_eps_14
-                                , j_coord, j_rmin2, j_epsilon, j_rmin2_14, j_eps_14
-                                , intertype);
+                                    ( i_coord, i_rmin2, i_epsilon, i_rmin2_14, i_eps_14
+                                    , j_coord, j_rmin2, j_epsilon, j_rmin2_14, j_eps_14
+                                    , intertype
+                                    );
                             HDebug.Assert(Math.Abs(enrg - enrg_withgrad) < 0.00000001);
                         }
                     }

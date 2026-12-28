@@ -15,7 +15,7 @@ namespace HTLib2.Bioinfo
             public partial class evdw
             {
                 [MethodImpl(MethodImplOptions.AggressiveInlining)]
-                public static void elj1
+                public static bool elj1
                     ( (double[] coord, Tinker.Prm.Vdw vdw, Tinker.Prm.Vdw14 vdw14) i
                     , (double[] coord, Tinker.Prm.Vdw vdw, Tinker.Prm.Vdw14 vdw14) j
                     , InterType intertype
@@ -26,13 +26,15 @@ namespace HTLib2.Bioinfo
                     double i_vdw14_eps   = (i.vdw14 != null) ? i.vdw14.Eps_14   : i.vdw.Epsilon;
                     double j_vdw14_rmin2 = (j.vdw14 != null) ? j.vdw14.Rmin2_14 : j.vdw.Rmin2;
                     double j_vdw14_eps   = (j.vdw14 != null) ? j.vdw14.Eps_14   : j.vdw.Epsilon;
-                    elj1
+                    return elj1
                     ( i.coord, i.vdw.Rmin2, abs(i.vdw.Epsilon), i_vdw14_rmin2, abs(i_vdw14_eps)   // some force-fields use positive eps
                     , j.coord, j.vdw.Rmin2, abs(j.vdw.Epsilon), j_vdw14_rmin2, abs(j_vdw14_eps)   // some force-fields use positive eps
                     , intertype
                     , ref grad_i, ref grad_j, ref enrg
                     );
                 }
+                // Returns true only for a nonzero gradient contribution from this call.
+                // Energy is accumulated even when the gradient contribution is zero.
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The grad arguments accumulate the energy gradient (+dE/dx), as in Tinker.
@@ -104,7 +106,7 @@ namespace HTLib2.Bioinfo
 /// c     and its first derivatives using a pairwise double loop                */
 /// c                                                                           */
 /// c                                                                           */
-/*       subroutine elj1a                                                       */  public static void elj1
+/*       subroutine elj1a                                                       */  public static bool elj1
 /*       use atomid                                                             */      ( double[]  coord_i, double rmin2_i, double epsilon_i, double rmin2_14_i, double eps_14_i
 /*       use atoms                                                              */      , double[]  coord_j, double rmin2_j, double epsilon_j, double rmin2_14_j, double eps_14_j
 /*       use bound                                                              */      , InterType intertype
@@ -193,12 +195,15 @@ namespace HTLib2.Bioinfo
 /*          xi = xred(i)                                                        */      xi = coord_i[0];
 /*          yi = yred(i)                                                        */      yi = coord_i[1];
 /*          zi = zred(i)                                                        */      zi = coord_i[2];
-/*          usei = (use(i) .or. use(iv))                                        */      switch(intertype) {
+/*          usei = (use(i) .or. use(iv))                                        */
 /*          muti = mut(i)                                                       */
-/* c                                                                            */          case InterType.nbnd:
-/*                                                                              */              vscale = 1.0;
+/// c                                                                           */
 /// c     set exclusion coefficients for connected atoms                        */
-/* c                                                                            */              break;
+/// c                                                                           */
+/*                                                                              */      switch(intertype) {
+/*                                                                              */          case InterType.nbnd:
+/*                                                                              */              vscale = 1.0;
+/*                                                                              */              break;
 /*          do j = 1, n12(i)                                                    */          case InterType.i12:
 /*             vscale(i12(j,i)) = v2scale                                       */              vscale = v2scale;
 /*          end do                                                              */              break;
@@ -211,7 +216,7 @@ namespace HTLib2.Bioinfo
 /*          end do                                                              */          default:
 /*          do j = 1, n15(i)                                                    */              throw new Exception();
 /*             vscale(i15(j,i)) = v5scale                                       */      }
-/*          end do                                                              */
+/*          end do                                                              */      if(vscale == 0) return false;
 /// c                                                                           */
 /// c     decide whether to compute the current interaction                     */
 /// c                                                                           */
@@ -243,6 +248,7 @@ namespace HTLib2.Bioinfo
 /*                      eps = epsilon4(kt,it)                                   */             eps = sqrt(eps_14_i *   eps_14_j);
 /*                   end if                                                     */          }                                   ;
 /*                   eps = eps * vscale(k)                                      */          eps = eps * vscale                  ;
+/*                                                                              */          if(eps == 0) return false;
 /*                   rik = sqrt(rik2)                                           */          rik = sqrt(rik2)                    ;
 /// c                                                                           */
 /// c     set use of lambda scaling for decoupling or annihilation              */
@@ -303,6 +309,7 @@ namespace HTLib2.Bioinfo
 /// c     increment the total van der Waals energy and derivatives              */
 /// c                                                                           */
 /*                   ev = ev + e                                                */          enrg = enrg + e;
+/*                                                                              */          if(dedx == 0 && dedy == 0 && dedz == 0) return false;
 /*                   if (i .eq. iv) then                                        */
 /*                      dev(1,i) = dev(1,i) + dedx                              */          grad_i[1-1] = grad_i[1-1] + dedx;
 /*                      dev(2,i) = dev(2,i) + dedy                              */          grad_i[2-1] = grad_i[2-1] + dedy;
@@ -319,7 +326,7 @@ namespace HTLib2.Bioinfo
 /*                      dev(1,k) = dev(1,k) - dedx                              */          grad_j[1-1] = grad_j[1-1] - dedx;
 /*                      dev(2,k) = dev(2,k) - dedy                              */          grad_j[2-1] = grad_j[2-1] - dedy;
 /*                      dev(3,k) = dev(3,k) - dedz                              */          grad_j[3-1] = grad_j[3-1] - dedz;
-/*                   else                                                       */
+/*                   else                                                       */          return true;
 /*                      redk = kred(k)                                          */
 /*                      redkv = 1.0d0 - redk                                    */
 /*                      dev(1,k) = dev(1,k) - dedx*redk                         */
@@ -349,7 +356,7 @@ namespace HTLib2.Bioinfo
 /*                   vir(3,3) = vir(3,3) + vzz                                  */
 /*                end if                                                        */      }
 /*             end if                                                           */
-/*          end do                                                              */  }
+/*          end do                                                              */
 /// c                                                                           */
 /// c     reset exclusion coefficients for connected atoms                      */
 /// c                                                                           */
@@ -567,8 +574,8 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /*       deallocate (iv14)                                                      */
 /*       deallocate (vscale)                                                    */
-/*       return                                                                 */
-/*       end                                                                    */
+/*       return                                                                 */      return false;
+/*       end                                                                    */  }
 /// c                                                                           */
 /// c                                                                           */
 /// c     #################################################################     */
