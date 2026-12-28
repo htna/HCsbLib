@@ -141,7 +141,7 @@ namespace HTLib2.Bioinfo
                     }
                 }
                 public static void UpdateTinkerEnrgGradHess_UreyBradley
-                    ( Universe univ
+                    ( Universe       univ
                     , Vector[]       coords
                     , ref double     enrg
                     , ref Vector[]   grad
@@ -160,18 +160,26 @@ namespace HTLib2.Bioinfo
                             continue;
                         int i0 = angle.atoms[0].ID; var coord_0 = coords[i0];
                         int i2 = angle.atoms[2].ID; var coord_2 = coords[i2];
-                        SMatrix3x3 _dhii = default, _dhij = default;
-                        Tinker_25_6.CalcEnergy.eury.eurey2( coord_0, coord_2, angle.Kub, angle.S0, ref _dhii, ref _dhij );
+                        SMatrix3x3 a_hess_a = default, a_hess_c = default;
+                        SMatrix3x3 c_hess_a = default, c_hess_c = default;
+                        Tinker_25_6.CalcEnergy.eury.eurey2
+                            ( coord_0, coord_2, angle.Kub, angle.S0
+                            , ref a_hess_a, ref a_hess_c
+                            , ref c_hess_a, ref c_hess_c
+                            );
                         if(hess.HasBlock(i0, i2) == false) hess.SetBlock(i0, i2, new double[3,3]);
                         if(hess.HasBlock(i2, i0) == false) hess.SetBlock(i2, i0, new double[3,3]);
-                        hess.GetBlock(i0, i0).UpdateAdd(_dhii     , 1);
-                        hess.GetBlock(i0, i2).UpdateAdd(_dhij     , 1);
-                        hess.GetBlock(i2, i0).UpdateAdd(_dhij.Tr(), 1);
-                        hess.GetBlock(i2, i2).UpdateAdd(_dhii     , 1);
+                        hess.GetBlock(i0, i0).UpdateAdd(ref a_hess_a, 1);
+                        hess.GetBlock(i0, i2).UpdateAdd(ref a_hess_c, 1);
+                        hess.GetBlock(i2, i0).UpdateAdd(ref c_hess_a, 1);
+                        hess.GetBlock(i2, i2).UpdateAdd(ref c_hess_c, 1);
 
                         SVector3 grad_0 = default;
                         SVector3 grad_2 = default;
-                        Tinker_25_6.CalcEnergy.eury.eurey1(coord_0, coord_2, angle.Kub, angle.S0, ref grad_0, ref grad_2, ref enrg_withgrad);
+                        Tinker_25_6.CalcEnergy.eury.eurey1
+                            ( coord_0, coord_2, angle.Kub, angle.S0
+                            , ref grad_0, ref grad_2, ref enrg_withgrad
+                            );
                         HDebug.Assert((grad_0+grad_2).MaxAbs() < 0.00000001);
                         grad[i0].UpdateAdd(grad_0, 1);
                         grad[i2].UpdateAdd(grad_2, 1);

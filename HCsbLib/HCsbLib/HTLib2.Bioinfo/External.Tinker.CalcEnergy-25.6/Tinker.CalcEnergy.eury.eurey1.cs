@@ -11,12 +11,6 @@ namespace HTLib2.Bioinfo
         {
             public partial class eury
             {
-                public static void eurey1
-                    ( double[] coord_a, double[] coord_c, Tinker.Prm.Ureybrad ureybrad
-                    , ref SVector3 grad_a, ref SVector3 grad_c, ref double enrg)
-                {
-                    eurey1(coord_a, coord_c, ureybrad.Kub, ureybrad.S0, ref grad_a, ref grad_c, ref enrg);
-                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The grad arguments accumulate the energy gradient (+dE/dx), as in Tinker.
