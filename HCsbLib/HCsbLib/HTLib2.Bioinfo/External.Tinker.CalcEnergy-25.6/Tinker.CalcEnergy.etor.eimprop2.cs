@@ -50,6 +50,23 @@ namespace HTLib2.Bioinfo
                         d_hess_a.UpdateByAdd(hesses[id,ia]); d_hess_b.UpdateByAdd(hesses[id,ib]); d_hess_c.UpdateByAdd(hesses[id,ic]); d_hess_d.UpdateByAdd(hesses[id,id]);
                     }
                 }
+                public static void eimprop2
+                    ( double[] coord_a, double[] coord_b, double[] coord_c, double[] coord_d
+                    , Tinker.Prm.Improper improper
+                    , ref SMatrix3x3 a_hess_a, ref SMatrix3x3 a_hess_b, ref SMatrix3x3 a_hess_c, ref SMatrix3x3 a_hess_d
+                    , ref SMatrix3x3 b_hess_a, ref SMatrix3x3 b_hess_b, ref SMatrix3x3 b_hess_c, ref SMatrix3x3 b_hess_d
+                    , ref SMatrix3x3 c_hess_a, ref SMatrix3x3 c_hess_b, ref SMatrix3x3 c_hess_c, ref SMatrix3x3 c_hess_d
+                    , ref SMatrix3x3 d_hess_a, ref SMatrix3x3 d_hess_b, ref SMatrix3x3 d_hess_c, ref SMatrix3x3 d_hess_d
+                    )
+                {
+                    eimprop2
+                        ( coord_a, coord_b, coord_c, coord_d, improper.Kpsi, improper.psi0
+                        , ref a_hess_a, ref a_hess_b, ref a_hess_c, ref a_hess_d
+                        , ref b_hess_a, ref b_hess_b, ref b_hess_c, ref b_hess_d
+                        , ref c_hess_a, ref c_hess_b, ref c_hess_c, ref c_hess_d
+                        , ref d_hess_a, ref d_hess_b, ref d_hess_c, ref d_hess_d
+                        );
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // idihunit uses the 25.6 convention (default 1/(radian*radian)); dt is in degrees.
