@@ -69,7 +69,7 @@ namespace HTLib2.Bioinfo
                     }
                 }
                 public static void UpdateTinkerEnrgGradHess_Angles
-                    ( Universe univ
+                    ( Universe       univ
                     , Vector[]       coords
                     , ref double     enrg
                     , ref Vector[]   grad
@@ -81,39 +81,44 @@ namespace HTLib2.Bioinfo
                     if(use_angle == false)
                         return;
 
-                    SMatrix3x3[,] dhij = new SMatrix3x3[3,3];
                     foreach(var angle in univ.angles)
                     {
                         int i0 = angle.atoms[0].ID; var coord_0 = coords[i0];
                         int i1 = angle.atoms[1].ID; var coord_1 = coords[i1];
                         int i2 = angle.atoms[2].ID; var coord_2 = coords[i2];
 
-                        for(int i=0; i<3; i++)
-                            for(int j=0; j<3; j++)
-                                dhij[i,j] = default;
-
+                        SMatrix3x3 a_hess_a = default, a_hess_b = default, a_hess_c = default;
+                        SMatrix3x3 b_hess_a = default, b_hess_b = default, b_hess_c = default;
+                        SMatrix3x3 c_hess_a = default, c_hess_b = default, c_hess_c = default;
                         Tinker_25_6.CalcEnergy.eang.eangle2
                             ( coord_0, coord_1, coord_2, angle.Ktheta, angle.Theta0
-                            , ref dhij[0,0], ref dhij[0,1], ref dhij[0,2]
-                            , ref dhij[1,0], ref dhij[1,1], ref dhij[1,2]
-                            , ref dhij[2,0], ref dhij[2,1], ref dhij[2,2]
+                            , ref a_hess_a, ref a_hess_b, ref a_hess_c
+                            , ref b_hess_a, ref b_hess_b, ref b_hess_c
+                            , ref c_hess_a, ref c_hess_b, ref c_hess_c
                             );
-                        for(int i=0; i<3; i++)
-                        {
-                            for(int j=0; j<3; j++)
-                            {
-                                int bi = angle.atoms[i].ID;
-                                int bj = angle.atoms[j].ID;
-                                if(bi != bj && hess.HasBlock(bi,bj) == false)
-                                    hess.SetBlock(bi, bj, new double[3,3]);
-                                hess.GetBlock(bi,bj).UpdateAdd(dhij[i,j], 1);
-                            }
-                        }
+                        if(hess.HasBlock(i0,i1) == false) hess.SetBlock(i0, i1, new double[3,3]);
+                        if(hess.HasBlock(i0,i2) == false) hess.SetBlock(i0, i2, new double[3,3]);
+                        if(hess.HasBlock(i1,i0) == false) hess.SetBlock(i1, i0, new double[3,3]);
+                        if(hess.HasBlock(i1,i2) == false) hess.SetBlock(i1, i2, new double[3,3]);
+                        if(hess.HasBlock(i2,i0) == false) hess.SetBlock(i2, i0, new double[3,3]);
+                        if(hess.HasBlock(i2,i1) == false) hess.SetBlock(i2, i1, new double[3,3]);
+                        hess.GetBlock(i0, i0).UpdateAdd(ref a_hess_a, 1);
+                        hess.GetBlock(i0, i1).UpdateAdd(ref a_hess_b, 1);
+                        hess.GetBlock(i0, i2).UpdateAdd(ref a_hess_c, 1);
+                        hess.GetBlock(i1, i0).UpdateAdd(ref b_hess_a, 1);
+                        hess.GetBlock(i1, i1).UpdateAdd(ref b_hess_b, 1);
+                        hess.GetBlock(i1, i2).UpdateAdd(ref b_hess_c, 1);
+                        hess.GetBlock(i2, i0).UpdateAdd(ref c_hess_a, 1);
+                        hess.GetBlock(i2, i1).UpdateAdd(ref c_hess_b, 1);
+                        hess.GetBlock(i2, i2).UpdateAdd(ref c_hess_c, 1);
 
                         SVector3 grad_0 = default;
                         SVector3 grad_1 = default;
                         SVector3 grad_2 = default;
-                        Tinker_25_6.CalcEnergy.eang.eangle1(coord_0, coord_1, coord_2, angle.Ktheta, angle.Theta0, ref grad_0, ref grad_1, ref grad_2, ref enrg_withgrad);
+                        Tinker_25_6.CalcEnergy.eang.eangle1
+                            ( coord_0, coord_1, coord_2, angle.Ktheta, angle.Theta0
+                            , ref grad_0, ref grad_1, ref grad_2, ref enrg_withgrad
+                            );
                         HDebug.Assert((grad_0+grad_1+grad_2).MaxAbs() < 0.00000001);
                         grad[i0].UpdateAdd(grad_0, 1);
                         grad[i1].UpdateAdd(grad_1, 1);

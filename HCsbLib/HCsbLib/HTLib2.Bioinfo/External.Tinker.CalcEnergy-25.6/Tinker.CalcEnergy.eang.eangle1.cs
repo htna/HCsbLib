@@ -11,14 +11,6 @@ namespace HTLib2.Bioinfo
         {
             public partial class eang
             {
-                public static void eangle1
-                    ( double[] coord_a, double[] coord_b, double[] coord_c, Tinker.Prm.Angle angle
-                    , ref SVector3 grad_a, ref SVector3 grad_b, ref SVector3 grad_c, ref double enrg
-                    )
-                {
-                    eangle1(coord_a, coord_b, coord_c, angle.Ktheta, angle.Theta0
-                           , ref grad_a, ref grad_b, ref grad_c, ref enrg);
-                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The grad arguments accumulate the energy gradient (+dE/dx), as in Tinker.
