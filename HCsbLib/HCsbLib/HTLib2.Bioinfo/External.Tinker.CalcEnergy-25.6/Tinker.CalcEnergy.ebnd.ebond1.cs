@@ -11,6 +11,14 @@ namespace HTLib2.Bioinfo
         {
             public partial class ebnd
             {
+                public static void ebond1
+                    ( double[] coord_i, double[] coord_j
+                    , Tinker.Prm.Bond bond
+                    , ref SVector3 grad_i, ref SVector3 grad_j, ref double enrg
+                    )
+                {
+                    ebond1(coord_i, coord_j, bond.Kb, bond.b0, ref grad_i, ref grad_j, ref enrg);
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
                 // The grad arguments accumulate the energy gradient (+dE/dx), as in Tinker.

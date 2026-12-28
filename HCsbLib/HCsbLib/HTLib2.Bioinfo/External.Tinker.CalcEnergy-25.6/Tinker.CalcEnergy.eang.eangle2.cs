@@ -13,6 +13,21 @@ namespace HTLib2.Bioinfo
         {
             public partial class eang
             {
+                public static void eangle2
+                    ( double[] coord_a, double[] coord_b, double[] coord_c
+                    , Tinker.Prm.Angle angle
+                    , ref SMatrix3x3 a_hess_a, ref SMatrix3x3 a_hess_b, ref SMatrix3x3 a_hess_c
+                    , ref SMatrix3x3 b_hess_a, ref SMatrix3x3 b_hess_b, ref SMatrix3x3 b_hess_c
+                    , ref SMatrix3x3 c_hess_a, ref SMatrix3x3 c_hess_b, ref SMatrix3x3 c_hess_c
+                    )
+                {
+                    eangle2
+                    ( coord_a, coord_b, coord_c, angle.Ktheta, angle.Theta0
+                    , ref a_hess_a, ref a_hess_b, ref a_hess_c
+                    , ref b_hess_a, ref b_hess_b, ref b_hess_c
+                    , ref c_hess_a, ref c_hess_b, ref c_hess_c
+                    );
+                }
                 // Tinker 25.6: single-interaction calculation; Fortran reference retained below.
                 // As in the 6.2.06 port, other Fortran branches remain reference comments.
 /// c                                                                           */

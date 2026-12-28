@@ -13,6 +13,15 @@ namespace HTLib2.Bioinfo
             {
                 public static void eurey2
                     ( double[] coord_a, double[] coord_c
+                    , Tinker.Prm.Ureybrad ureybrad
+                    , ref SMatrix3x3 a_hess_a, ref SMatrix3x3 a_hess_c
+                    , ref SMatrix3x3 c_hess_a, ref SMatrix3x3 c_hess_c
+                    )
+                {
+                    eurey2( coord_a, coord_c, ureybrad.Kub, ureybrad.S0, ref a_hess_a, ref a_hess_c, ref c_hess_a, ref c_hess_c);
+                }
+                public static void eurey2
+                    ( double[] coord_a, double[] coord_c
                     , double ureybrad_Kub, double ureybrad_S0
                     , ref SMatrix3x3 a_hess_a, ref SMatrix3x3 a_hess_c
                     , ref SMatrix3x3 c_hess_a, ref SMatrix3x3 c_hess_c

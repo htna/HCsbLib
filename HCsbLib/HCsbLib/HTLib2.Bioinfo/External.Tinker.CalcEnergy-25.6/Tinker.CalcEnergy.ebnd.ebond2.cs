@@ -13,6 +13,15 @@ namespace HTLib2.Bioinfo
             {
                 public static void ebond2
                     ( double[] coord_i, double[] coord_j
+                    , Tinker.Prm.Bond bond
+                    , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
+                    , ref SMatrix3x3 j_hess_i, ref SMatrix3x3 j_hess_j
+                    )
+                {
+                    ebond2(coord_i, coord_j, bond.Kb, bond.b0, ref i_hess_i, ref i_hess_j, ref j_hess_i, ref j_hess_j);
+                }
+                public static void ebond2
+                    ( double[] coord_i, double[] coord_j
                     , double bond_Kb, double bond_b0
                     , ref SMatrix3x3 i_hess_i, ref SMatrix3x3 i_hess_j
                     , ref SMatrix3x3 j_hess_i, ref SMatrix3x3 j_hess_j
