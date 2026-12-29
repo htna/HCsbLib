@@ -23,9 +23,9 @@ namespace HTLib2.Bioinfo
             // O/H1/H2/M must use a consistent periodic image. Coordinates are not modified.
             public static bool watfour_check
                 ( double[] coord_o, double[] coord_h1, double[] coord_h2, double[] coord_m
+                , double tolerance = 1e-9
                 , double oterm     = TIP4P_const.oterm
                 , double hterm     = TIP4P_const.hterm
-                , double tolerance = 1e-9
                 )
             {
                 if(double.IsNaN(tolerance) || double.IsInfinity(tolerance) || tolerance < 0)
