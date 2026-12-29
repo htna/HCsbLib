@@ -63,6 +63,8 @@ namespace HTLib2.Bioinfo
 
                     double enrg_withgrad  = 0;
                     Tinker_25_6.CalcEnergy.InitCharmm(cutoff, taper, keys);
+                    /// pwgrad includes off-diagonal terms with the pair-wise grads for pair potentials (Bonds, UreyBradley, NonBonded),
+                    ///             and     diagonal terms with the grads for >=3 body potentials (Angles, Torsional, ImproperDihedral).
                     UpdateTinkerEnrgGradHess_Bonds           ( univ, coords, ref enrg, ref grad, ref hess, ref enrg_withgrad, pwgrad:pwgrad                                         );
                     UpdateTinkerEnrgGradHess_Angles          ( univ, coords, ref enrg, ref grad, ref hess, ref enrg_withgrad, pwgrad:pwgrad                                         );
                     UpdateTinkerEnrgGradHess_UreyBradley     ( univ, coords, ref enrg, ref grad, ref hess, ref enrg_withgrad, pwgrad:pwgrad                                         );
