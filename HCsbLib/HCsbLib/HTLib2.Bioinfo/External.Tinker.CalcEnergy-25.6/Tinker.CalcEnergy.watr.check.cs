@@ -15,8 +15,8 @@ namespace HTLib2.Bioinfo
                 public const double dist_OH  = 0.9572; // Angstrom
                 public const double dist_OM  = 0.1546; // Angstrom
                 public const double angl_HOH = 104.52; // degree
-                public const double oterm    = 0.7361244636169074; // oterm = dist_OM / (2 * dist_OH * Math.Cos( (angl_HOH / 2) * (Math.PI / 180) ));
-                public const double hterm    = 0.1319377681915463; // hterm = 1 - 2 * hterm;
+                public const double hterm    = 0.7361244636169074; // hterm = dist_OM / (2 * dist_OH * Math.Cos( (angl_HOH / 2) * (Math.PI / 180) ));
+                public const double oterm    = 0.1319377681915463; // oterm = 1 - 2 * hterm;
             }
 
             // Check M placement only; tolerance is the allowed 3D distance in coordinate units.
@@ -24,8 +24,8 @@ namespace HTLib2.Bioinfo
             public static bool watfour_check
                 ( double[] coord_o, double[] coord_h1, double[] coord_h2, double[] coord_m
                 , double tolerance = 1e-9
-                , double oterm     = TIP4P_const.oterm
                 , double hterm     = TIP4P_const.hterm
+                , double oterm     = TIP4P_const.oterm
                 )
             {
                 if(double.IsNaN(tolerance) || double.IsInfinity(tolerance) || tolerance < 0)
