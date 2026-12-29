@@ -62,12 +62,12 @@ namespace HTLib2.Bioinfo
                         SVector3 f1 = default;
                         Tinker_6_2_06.CalcEnergy.ebnd.ebond1(coord0, coord1, bond.Kb, bond.b0, ref f0, ref f1, ref enrg_withforc);
                         HDebug.Assert((f0+f1).MaxAbs() < 0.00000001);
-                        forc[i0].UpdateAdd(f0, 1);
-                        forc[i1].UpdateAdd(f1, 1);
+                        forc[i0].UpdateAdd(ref f0, 1);
+                        forc[i1].UpdateAdd(ref f1, 1);
                         if(pwforc != null)
                         {
-                            if(pwforc[i0][i1] == null) pwforc[i0][i1] = new double[3];      pwforc[i0][i1].UpdateAdd(f0, 1);
-                            if(pwforc[i1][i0] == null) pwforc[i1][i0] = new double[3];      pwforc[i1][i0].UpdateAdd(f1, 1);
+                            if(pwforc[i0][i1] == null) pwforc[i0][i1] = new double[3];      pwforc[i0][i1].UpdateAdd(ref f0, 1);
+                            if(pwforc[i1][i0] == null) pwforc[i1][i0] = new double[3];      pwforc[i1][i0].UpdateAdd(ref f1, 1);
                         }
 
                         enrg += Tinker_6_2_06.CalcEnergy.ebnd.ebond(coord0, coord1, bond.Kb, bond.b0);
@@ -121,9 +121,9 @@ namespace HTLib2.Bioinfo
                         SVector3 f2 = default;
                         Tinker_6_2_06.CalcEnergy.eang.eangle1(coord0, coord1, coord2, angle.Ktheta, angle.Theta0, ref f0, ref f1, ref f2, ref enrg_withforc);
                         HDebug.Assert((f0+f1+f2).MaxAbs() < 0.00000001);
-                        forc[i0].UpdateAdd(f0, 1);
-                        forc[i1].UpdateAdd(f1, 1);
-                        forc[i2].UpdateAdd(f2, 1);
+                        forc[i0].UpdateAdd(ref f0, 1);
+                        forc[i1].UpdateAdd(ref f1, 1);
+                        forc[i2].UpdateAdd(ref f2, 1);
                         if(pwforc != null)
                         {
                             /// it is difficult to decompose (3-atom angle-force) to (2-atom pairwise force).
@@ -132,9 +132,9 @@ namespace HTLib2.Bioinfo
                             /// pwforc[a,a] = pwforc[a,b] + pwforc[a,c]
                             /// pwforc[b,b] = pwforc[b,a] + pwforc[b,c]
                             /// pwforc[c,c] = pwforc[c,a] + pwforc[c,b]
-                            if(pwforc[i0][i0] == null) pwforc[i0][i0] = new double[3];      pwforc[i0][i0].UpdateAdd(f0, 1);
-                            if(pwforc[i1][i1] == null) pwforc[i1][i1] = new double[3];      pwforc[i1][i1].UpdateAdd(f1, 1);
-                            if(pwforc[i2][i2] == null) pwforc[i2][i2] = new double[3];      pwforc[i2][i2].UpdateAdd(f2, 1);
+                            if(pwforc[i0][i0] == null) pwforc[i0][i0] = new double[3];      pwforc[i0][i0].UpdateAdd(ref f0, 1);
+                            if(pwforc[i1][i1] == null) pwforc[i1][i1] = new double[3];      pwforc[i1][i1].UpdateAdd(ref f1, 1);
+                            if(pwforc[i2][i2] == null) pwforc[i2][i2] = new double[3];      pwforc[i2][i2].UpdateAdd(ref f2, 1);
                         }
 
                         enrg += Tinker_6_2_06.CalcEnergy.eang.eangle(coord0, coord1, coord2, angle.Ktheta, angle.Theta0);
@@ -190,12 +190,12 @@ namespace HTLib2.Bioinfo
                         SVector3 f2 = default;
                         Tinker_6_2_06.CalcEnergy.eury.eurey1(coord0, coord2, angle.Kub, angle.S0, ref f0, ref f2, ref enrg_withforc);
                         HDebug.Assert((f0+f2).MaxAbs() < 0.00000001);
-                        forc[i0].UpdateAdd(f0, 1);
-                        forc[i2].UpdateAdd(f2, 1);
+                        forc[i0].UpdateAdd(ref f0, 1);
+                        forc[i2].UpdateAdd(ref f2, 1);
                         if(pwforc != null)
                         {
-                            if(pwforc[i0][i2] == null) pwforc[i0][i2] = new double[3];      pwforc[i0][i2].UpdateAdd(f0, 1);
-                            if(pwforc[i2][i0] == null) pwforc[i2][i0] = new double[3];      pwforc[i2][i0].UpdateAdd(f2, 1);
+                            if(pwforc[i0][i2] == null) pwforc[i0][i2] = new double[3];      pwforc[i0][i2].UpdateAdd(ref f0, 1);
+                            if(pwforc[i2][i0] == null) pwforc[i2][i0] = new double[3];      pwforc[i2][i0].UpdateAdd(ref f2, 1);
                         }
 
                         enrg += Tinker_6_2_06.CalcEnergy.eury.eurey(coord0, coord2, angle.Kub, angle.S0);
@@ -253,10 +253,10 @@ namespace HTLib2.Bioinfo
                         SVector3 f3 = default;
                         Tinker_6_2_06.CalcEnergy.etor.etors1(coord0, coord1, coord2, coord3, dihedral.Kchi, dihedral.delta, (int)dihedral.n, ref f0, ref f1, ref f2, ref f3, ref enrg_withforc);
                         HDebug.Assert((f0+f1+f2+f3).MaxAbs() < 0.00000001);
-                        forc[i0].UpdateAdd(f0, 1);
-                        forc[i1].UpdateAdd(f1, 1);
-                        forc[i2].UpdateAdd(f2, 1);
-                        forc[i3].UpdateAdd(f3, 1);
+                        forc[i0].UpdateAdd(ref f0, 1);
+                        forc[i1].UpdateAdd(ref f1, 1);
+                        forc[i2].UpdateAdd(ref f2, 1);
+                        forc[i3].UpdateAdd(ref f3, 1);
                         if(pwforc != null)
                         {
                             /// it is difficult to decompose (4-atom torsional-force) to (2-atom pairwise force).
@@ -266,10 +266,10 @@ namespace HTLib2.Bioinfo
                             /// pwforc[b,b] = pwforc[b,a] + pwforc[b,c] + pwforc[b,d]
                             /// pwforc[c,c] = pwforc[c,a] + pwforc[c,b] + pwforc[c,d]
                             /// pwforc[d,d] = pwforc[d,a] + pwforc[d,b] + pwforc[d,c]
-                            if(pwforc[i0][i0] == null) pwforc[i0][i0] = new double[3];      pwforc[i0][i0].UpdateAdd(f0, 1);
-                            if(pwforc[i1][i1] == null) pwforc[i1][i1] = new double[3];      pwforc[i1][i1].UpdateAdd(f1, 1);
-                            if(pwforc[i2][i2] == null) pwforc[i2][i2] = new double[3];      pwforc[i2][i2].UpdateAdd(f2, 1);
-                            if(pwforc[i3][i3] == null) pwforc[i3][i3] = new double[3];      pwforc[i3][i3].UpdateAdd(f3, 1);
+                            if(pwforc[i0][i0] == null) pwforc[i0][i0] = new double[3];      pwforc[i0][i0].UpdateAdd(ref f0, 1);
+                            if(pwforc[i1][i1] == null) pwforc[i1][i1] = new double[3];      pwforc[i1][i1].UpdateAdd(ref f1, 1);
+                            if(pwforc[i2][i2] == null) pwforc[i2][i2] = new double[3];      pwforc[i2][i2].UpdateAdd(ref f2, 1);
+                            if(pwforc[i3][i3] == null) pwforc[i3][i3] = new double[3];      pwforc[i3][i3].UpdateAdd(ref f3, 1);
                         }
 
                         enrg += Tinker_6_2_06.CalcEnergy.etor.etors(coord0, coord1, coord2, coord3, dihedral.Kchi, dihedral.delta, (int)dihedral.n);
@@ -337,10 +337,10 @@ namespace HTLib2.Bioinfo
                         SVector3 f3 = default;
                         Tinker_6_2_06.CalcEnergy.etor.eimprop1_symm(symm0, symm1, symm2, symm3, improper.Kpsi, improper.psi0, ref f0, ref f1, ref f2, ref f3, ref enrg_withforc);
                         HDebug.Assert((f0+f1+f2+f3).MaxAbs() < 0.00000001);
-                        forc[i0].UpdateAdd(f0, 1);
-                        forc[i1].UpdateAdd(f1, 1);
-                        forc[i2].UpdateAdd(f2, 1);
-                        forc[i3].UpdateAdd(f3, 1);
+                        forc[i0].UpdateAdd(ref f0, 1);
+                        forc[i1].UpdateAdd(ref f1, 1);
+                        forc[i2].UpdateAdd(ref f2, 1);
+                        forc[i3].UpdateAdd(ref f3, 1);
                         if(pwforc != null)
                         {
                             /// it is difficult to decompose (4-atom improper-torsional-force) to (2-atom pairwise force).
@@ -350,10 +350,10 @@ namespace HTLib2.Bioinfo
                             /// pwforc[b,b] = pwforc[b,a] + pwforc[b,c] + pwforc[b,d]
                             /// pwforc[c,c] = pwforc[c,a] + pwforc[c,b] + pwforc[c,d]
                             /// pwforc[d,d] = pwforc[d,a] + pwforc[d,b] + pwforc[d,c]
-                            if(pwforc[i0][i0] == null) pwforc[i0][i0] = new double[3];      pwforc[i0][i0].UpdateAdd(f0, 1);
-                            if(pwforc[i1][i1] == null) pwforc[i1][i1] = new double[3];      pwforc[i1][i1].UpdateAdd(f1, 1);
-                            if(pwforc[i2][i2] == null) pwforc[i2][i2] = new double[3];      pwforc[i2][i2].UpdateAdd(f2, 1);
-                            if(pwforc[i3][i3] == null) pwforc[i3][i3] = new double[3];      pwforc[i3][i3].UpdateAdd(f3, 1);
+                            if(pwforc[i0][i0] == null) pwforc[i0][i0] = new double[3];      pwforc[i0][i0].UpdateAdd(ref f0, 1);
+                            if(pwforc[i1][i1] == null) pwforc[i1][i1] = new double[3];      pwforc[i1][i1].UpdateAdd(ref f1, 1);
+                            if(pwforc[i2][i2] == null) pwforc[i2][i2] = new double[3];      pwforc[i2][i2].UpdateAdd(ref f2, 1);
+                            if(pwforc[i3][i3] == null) pwforc[i3][i3] = new double[3];      pwforc[i3][i3].UpdateAdd(ref f3, 1);
                         }
 
                         enrg += Tinker_6_2_06.CalcEnergy.etor.eimprop_symm(symm0, symm1, symm2, symm3, improper.Kpsi, improper.psi0);
@@ -497,12 +497,12 @@ namespace HTLib2.Bioinfo
                             HDebug.Assert((f0+f1).MaxAbs() < 0.00000001);
                             if(f0.IsZeros() == false || f1.IsZeros() == false)
                             {
-                                forc[i].UpdateAdd(f0, 1);
-                                forc[j].UpdateAdd(f1, 1);
+                                forc[i].UpdateAdd(ref f0, 1);
+                                forc[j].UpdateAdd(ref f1, 1);
                                 if(pwforc != null)
                                 {
-                                    if(pwforc[i][j] == null) pwforc[i][j] = new double[3];      pwforc[i][j].UpdateAdd(f0, 1);
-                                    if(pwforc[j][i] == null) pwforc[j][i] = new double[3];      pwforc[j][i].UpdateAdd(f1, 1);
+                                    if(pwforc[i][j] == null) pwforc[i][j] = new double[3];      pwforc[i][j].UpdateAdd(ref f0, 1);
+                                    if(pwforc[j][i] == null) pwforc[j][i] = new double[3];      pwforc[j][i].UpdateAdd(ref f1, 1);
                                 }
                             }
                             if(HDebug.IsDebuggerAttached)
