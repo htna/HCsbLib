@@ -160,14 +160,17 @@
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.comm.prmkey.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.comm.units.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.cs" />
+    <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.eang._init.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.eang.angpot.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.eang.eangle.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.eang.eangle1.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.eang.eangle2.cs" />
+    <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.ebnd._init.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.ebnd.bndpot.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.ebnd.ebond.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.ebnd.ebond1.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.ebnd.ebond2.cs" />
+    <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.echg._init.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.echg.chgpot.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.echg.echarge.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.echg.echarge1.cs" />
@@ -189,6 +192,7 @@
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.evdw.elj.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.evdw.elj1.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.evdw.elj2.cs" />
+    <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.evdw._init.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.evdw.shunt.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.evdw.switch.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.evdw.vdwpot.cs" />
