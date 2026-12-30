@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace HTLib2.Bioinfo
@@ -26,9 +27,9 @@ namespace HTLib2.Bioinfo
 /*  c     ###############################################################       */
 /*  c                                                                           */
 /*  c                                                                           */
-/*  c     cury       cubic coefficient in Urey-Bradley potential                */  public static double cury     = 0.0;
-/*  c     qury       quartic coefficient in Urey-Bradley potential              */  public static double qury     = 0.0;
-/*  c     ureyunit   convert Urey-Bradley energy to kcal/mole                   */  public static double ureyunit = 1.0;
+/*  c     cury       cubic coefficient in Urey-Bradley potential                */  public static double _cury     = 0.0; public static double cury     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _cury    ; } }
+/*  c     qury       quartic coefficient in Urey-Bradley potential              */  public static double _qury     = 0.0; public static double qury     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _qury    ; } }
+/*  c     ureyunit   convert Urey-Bradley energy to kcal/mole                   */  public static double _ureyunit = 1.0; public static double ureyunit { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _ureyunit; } }
 /*  c                                                                           */
 /*  c                                                                           */
 /*       module urypot                                                          */

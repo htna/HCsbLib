@@ -184,10 +184,12 @@
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.etor.etors1.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.etor.etors2.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.etor.kimprop.cs" />
+    <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.etor._init.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.etor.torpot.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.eury.eurey.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.eury.eurey1.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.eury.eurey2.cs" />
+    <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.eury._init.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.eury.urypot.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.evdw.elj.cs" />
     <Compile Include="HTLib2.Bioinfo\External.Tinker.CalcEnergy-25.6\Tinker.CalcEnergy.evdw.elj1.cs" />

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace HTLib2.Bioinfo
@@ -26,13 +27,13 @@ namespace HTLib2.Bioinfo
 /*  c     ############################################################          */
 /*  c                                                                           */
 /*  c                                                                           */
-/*  c     idihunit  convert improper dihedral energy to kcal/mole               */  public static double idihunit = 1.0 / (radian*radian);
-/*  c     itorunit  convert improper torsion amplitudes to kcal/mole            */  public static double itorunit = 1.0;
-/*  c     torsunit  convert torsional parameter amplitudes to kcal/mole         */  public static double torsunit = 1.0;
-/*  c     ptorunit  convert pi-system torsion energy to kcal/mole               */  public static double ptorunit = 1.0;
-/*  c     storunit  convert stretch-torsion energy to kcal/mole                 */  public static double storunit = 1.0;
-/*  c     atorunit  convert angle-torsion energy to kcal/mole                   */  public static double atorunit = 1.0 / radian;
-/*  c     ttorunit  convert torsion-torsion energy to kcal/mole                 */  public static double ttorunit = 1.0;
+/*  c     idihunit  convert improper dihedral energy to kcal/mole               */  public static double _idihunit = 1.0 / (radian*radian); public static double idihunit { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _idihunit; } }
+/*  c     itorunit  convert improper torsion amplitudes to kcal/mole            */  public static double _itorunit = 1.0;                   public static double itorunit { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _itorunit; } }
+/*  c     torsunit  convert torsional parameter amplitudes to kcal/mole         */  public static double _torsunit = 1.0;                   public static double torsunit { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _torsunit; } }
+/*  c     ptorunit  convert pi-system torsion energy to kcal/mole               */  public static double _ptorunit = 1.0;                   public static double ptorunit { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _ptorunit; } }
+/*  c     storunit  convert stretch-torsion energy to kcal/mole                 */  public static double _storunit = 1.0;                   public static double storunit { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _storunit; } }
+/*  c     atorunit  convert angle-torsion energy to kcal/mole                   */  public static double _atorunit = 1.0 / radian;          public static double atorunit { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _atorunit; } }
+/*  c     ttorunit  convert torsion-torsion energy to kcal/mole                 */  public static double _ttorunit = 1.0;                   public static double ttorunit { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _ttorunit; } }
 /*  c                                                                           */
 /*  c                                                                           */
 /*       module torpot                                                          */
