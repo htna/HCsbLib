@@ -46,6 +46,10 @@ namespace HTLib2.Bioinfo
                             writer.Write("Header");
                             header.BinarySerialize(writer);
                             break;
+                        case PeriodicCell periodiccell:
+                            writer.Write("PeriodicCell");
+                            periodiccell.BinarySerialize(writer);
+                            break;
                         case Atom atom:
                             writer.Write("Atom");
                             atom.BinarySerialize(writer);
@@ -69,6 +73,10 @@ namespace HTLib2.Bioinfo
                         case "Header":
                             element = new Header(reader);
                             HDebug.Assert(object.ReferenceEquals(format, (element as Header).format));
+                            break;
+                        case "PeriodicCell":
+                            element = new PeriodicCell(reader);
+                            HDebug.Assert(object.ReferenceEquals(format, (element as PeriodicCell).format));
                             break;
                         case "Atom":
                             element = new Atom(reader);
@@ -96,23 +104,23 @@ namespace HTLib2.Bioinfo
             }
             public static Atom.Format DetermineFormat(string[] lines)
             {
-                string line0 = lines[0];
-                string line1 = lines[1];
+                string line_header = lines[0]; // header
+                string line_atom   = lines[1]; if(PeriodicCell.CheckFormat(line_atom) == true) line_atom = lines[2];
 
                 int   idxId_length;// = idxId[1] - idxId[0] + 1;
                 {
-                    int val; int.TryParse(line0, out val);
-                    string[] tokens = line0.Split(new char[]{' ' }, StringSplitOptions.RemoveEmptyEntries);
-                    idxId_length = line0.IndexOf(tokens[0]) + tokens[0].Length;
+                    int val; int.TryParse(line_header, out val);
+                    string[] tokens = line_header.Split(new char[]{' ' }, StringSplitOptions.RemoveEmptyEntries);
+                    idxId_length = line_header.IndexOf(tokens[0]) + tokens[0].Length;
                 }
 
                 int[] idxId = new int[] { 0, idxId_length-1 };
 
                 int[] idxAtomType  = null;
                 {
-                    for(int i=0; i<line1.Length; i++)
+                    for(int i=0; i<line_atom.Length; i++)
                     {
-                        char ch = line1[i];
+                        char ch = line_atom[i];
                         if((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))
                         {
                             idxAtomType = new int[2] { i, i+2 };
@@ -128,10 +136,10 @@ namespace HTLib2.Bioinfo
                     int idxX0 = idxAtomType[1]+1;
                     int i = idxX0;
                     int idxDecimalPoint = -1;
-                    while(line1[i] == ' ') i++;
-                    while(line1[i] != ' ')
+                    while(line_atom[i] == ' ') i++;
+                    while(line_atom[i] != ' ')
                     {
-                        if(line1[i] == '.')
+                        if(line_atom[i] == '.')
                             idxDecimalPoint = i;
                         i++;
                     }
@@ -250,10 +258,24 @@ namespace HTLib2.Bioinfo
                     return null;
 
                 Element[] elements = new Element[lines.Count];
-                elements[0] = new Header(lines[0]);
-                for(int i=1; i<lines.Count; i++)
-                    elements[i] = new Atom(format, lines[i]);
-
+                for(int i=0; i<lines.Count; i++)
+                {
+                    string line = lines[i];
+                    if(i == 0)
+                    {
+                        elements[i] = new Header(format, line);
+                        continue;
+                    }
+                    else if(i == 1 && PeriodicCell.CheckFormat(line) == true)
+                    {
+                        elements[i] = new PeriodicCell(format, line);
+                        continue;
+                    }
+                    else
+                    {
+                        elements[i] = new Atom(format, lines[i]);
+                    }
+                }
                 return elements;
             }
             public static Xyz FromLines(Atom.Format format, IList<string> lines)
@@ -273,10 +295,12 @@ namespace HTLib2.Bioinfo
                         case "Header":
                             HDebug.Assert((elements[0] as Header).NumAtoms == coords.Count);
                             break;
+                        case "PeriodicCell":
+                            break;
                         case "Atom":
                             Atom atom  = (elements[i] as Atom);
                             Vector coord = coords[atom.Id-1];
-                            Atom natom = Atom.FromCoord(atom, coord);
+                            Atom natom = Atom.FromCoord(atom, coord, atom.format);
                             elements[i] = natom;
                             break;
                         default:
@@ -456,6 +480,83 @@ namespace HTLib2.Bioinfo
                     Header header = new Header(format, line);
                     HDebug.Assert(numatoms == header.NumAtoms);
                     return header;
+                }
+            }
+            public class PeriodicCell : Element, IBinarySerializable
+            {
+                ///////////////////////////////////////////////////
+                // IBinarySerializable
+                public new void BinarySerialize(HBinaryWriter writer)
+                {
+                    base.BinarySerialize(writer);
+                    writer.Write(format);
+                }
+                public PeriodicCell(HBinaryReader reader)
+                    : base(reader)
+                {
+                    reader.Read(out format);
+                }
+                // IBinarySerializable
+                ///////////////////////////////////////////////////
+
+                public readonly Atom.Format format;
+                public PeriodicCell(Atom.Format format, string line) : base(line) { this.format = format                  ; }
+                public PeriodicCell(                    string line) : base(line) { this.format = Atom.Format.defformat_digit06; }
+                public override string type { get { return "PeriodicCell"; } }
+                ///  num atoms
+                ///  0-5
+                /// 
+                ///  0        1         2         3         4         5         6         7         8
+                ///  012345678901234567890123456789012345678901234567890123456789012345678901234567890
+                ///  ================================================================================
+                /// "          99.6788650143         99.6788650143         99.6788650143         90.0000000000         90.0000000000         90.0000000000"
+                ///            a                     b                     c                     alpha                 beta                  gamma
+                public double a     { get { return GetTokenDouble(0).Value; } }
+                public double b     { get { return GetTokenDouble(1).Value; } }
+                public double c     { get { return GetTokenDouble(2).Value; } }
+                public double alpha { get { return GetTokenDouble(3).Value; } }
+                public double beta  { get { return GetTokenDouble(4).Value; } }
+                public double gamma { get { return GetTokenDouble(5).Value; } }
+
+                public static bool CheckFormat(string line)
+                {
+                    Element elem = new Element(line);
+                    if(elem.GetTokenDouble(0) == null) return false;
+                    if(elem.GetTokenDouble(1) == null) return false;
+                    if(elem.GetTokenDouble(2) == null) return false;
+                    if(elem.GetTokenDouble(3) == null) return false;
+                    if(elem.GetTokenDouble(4) == null) return false;
+                    if(elem.GetTokenDouble(5) == null) return false;
+                    return true;
+                }
+                public static PeriodicCell FromData(double a, double b, double c, double alpha, double beta, double gamma)
+                {
+                    return FromData(Atom.Format.defformat_digit06, a, b, c, alpha, beta, gamma);
+                }
+                public static PeriodicCell FromData(Atom.Format format, double a, double b, double c, double alpha, double beta, double gamma)
+                {
+                    //if(HDebug.Selftest())
+                    //{
+                    //    var line0 = "  2521  HEME PROTEIN                            25-FEB-98   1A6G";
+                    //    var line1 = FromData(2521, "HEME PROTEIN", "25-FEB-98", "1A6G").line;
+                    //    HDebug.Exception(line0 == line1);
+                    //}
+                    string line = " ";
+                    line += string.Format(format.formatX       , a    ).HSubEndStringCount(format.idxX       [1]-format.idxX       [0]+1);
+                    line += string.Format(format.formatX       , b    ).HSubEndStringCount(format.idxX       [1]-format.idxX       [0]+1);
+                    line += string.Format(format.formatX       , c    ).HSubEndStringCount(format.idxX       [1]-format.idxX       [0]+1);
+                    line += string.Format(format.formatX       , alpha).HSubEndStringCount(format.idxX       [1]-format.idxX       [0]+1);
+                    line += string.Format(format.formatX       , beta ).HSubEndStringCount(format.idxX       [1]-format.idxX       [0]+1);
+                    line += string.Format(format.formatX       , gamma).HSubEndStringCount(format.idxX       [1]-format.idxX       [0]+1);
+                    line = line.TrimEnd();
+                    PeriodicCell periodic_cell = new PeriodicCell(format, line);
+                    HDebug.Assert(Math.Abs(a     - periodic_cell.a    ) < 0.000001);
+                    HDebug.Assert(Math.Abs(b     - periodic_cell.b    ) < 0.000001);
+                    HDebug.Assert(Math.Abs(c     - periodic_cell.c    ) < 0.000001);
+                    HDebug.Assert(Math.Abs(alpha - periodic_cell.alpha) < 0.000001);
+                    HDebug.Assert(Math.Abs(beta  - periodic_cell.beta ) < 0.000001);
+                    HDebug.Assert(Math.Abs(gamma - periodic_cell.gamma) < 0.000001);
+                    return periodic_cell;
                 }
             }
             //[Serializable]

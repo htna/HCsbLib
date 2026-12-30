@@ -81,9 +81,9 @@ namespace HTLib2.Bioinfo
                     tokens = line.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                     return tokens;
                 }
-                //public string  GetTokenString(int idx) { string[] tokens = GetTokens(); if(idx >= tokens.Length) return null;return              tokens[idx];  }
-                //public int?    GetTokenInt   (int idx) { string[] tokens = GetTokens(); if(idx >= tokens.Length) return null;return    int.Parse(tokens[idx]); }
-                //public double? GetTokenDouble(int idx) { string[] tokens = GetTokens(); if(idx >= tokens.Length) return null;return double.Parse(tokens[idx]); }
+                public string  GetTokenString(int idx) { string[] tokens = GetTokens(); if(idx >= tokens.Length) return null;                                                                             return tokens[idx]; }
+                public int?    GetTokenInt   (int idx) { string[] tokens = GetTokens(); if(idx >= tokens.Length) return null; int    val; if(int   .TryParse(tokens[idx], out val) == false) return null; return val        ; }
+                public double? GetTokenDouble(int idx) { string[] tokens = GetTokens(); if(idx >= tokens.Length) return null; double val; if(double.TryParse(tokens[idx], out val) == false) return null; return val        ; }
 
                 public string  GetString(int[] idx)
                 {
