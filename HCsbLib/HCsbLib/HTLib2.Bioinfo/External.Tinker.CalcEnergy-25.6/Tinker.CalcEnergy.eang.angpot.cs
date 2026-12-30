@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace HTLib2.Bioinfo
@@ -26,23 +27,23 @@ namespace HTLib2.Bioinfo
 /*/ c     #############################################################         */
 /*/ c                                                                           */
 /*/ c                                                                           */
-/*/ c     angunit    convert angle bending energy to kcal/mole                  */  public static double angunit  = 1.0 / (radian*radian);
-/*/ c     stbnunit   convert stretch-bend energy to kcal/mole                   */  public static double stbnunit = 1.0 / radian         ;
-/*/ c     aaunit     convert angle-angle energy to kcal/mole                    */  public static double aaunit   = 1.0 / (radian*radian);
-/*/ c     opbunit    convert out-of-plane bend energy to kcal/mole              */  public static double opbunit  = 1.0 / (radian*radian);
-/*/ c     opdunit    convert out-of-plane distance energy to kcal/mole          */  public static double opdunit  = 1.0                  ;
-/*/ c     cang       cubic coefficient in angle bending potential               */  public static double cang     = 0.0                  ;
-/*/ c     qang       quartic coefficient in angle bending potential             */  public static double qang     = 0.0                  ;
-/*/ c     pang       quintic coefficient in angle bending potential             */  public static double pang     = 0.0                  ;
-/*/ c     sang       sextic coefficient in angle bending potential              */  public static double sang     = 0.0                  ;
-/*/ c     copb       cubic coefficient in out-of-plane bend potential           */  public static double copb     = 0.0                  ;
-/*/ c     qopb       quartic coefficient in out-of-plane bend potential         */  public static double qopb     = 0.0                  ;
-/*/ c     popb       quintic coefficient in out-of-plane bend potential         */  public static double popb     = 0.0                  ;
-/*/ c     sopb       sextic coefficient in out-of-plane bend potential          */  public static double sopb     = 0.0                  ;
-/*/ c     copd       cubic coefficient in out-of-plane distance potential       */  public static double copd     = 0.0                  ;
-/*/ c     qopd       quartic coefficient in out-of-plane distance potential     */  public static double qopd     = 0.0                  ;
-/*/ c     popd       quintic coefficient in out-of-plane distance potential     */  public static double popd     = 0.0                  ;
-/*/ c     sopd       sextic coefficient in out-of-plane distance potential      */  public static double sopd     = 0.0                  ;
+/*/ c     angunit    convert angle bending energy to kcal/mole                  */  public static double _angunit  = 1.0 / (radian*radian); public static double angunit  { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _angunit ; } }
+/*/ c     stbnunit   convert stretch-bend energy to kcal/mole                   */  public static double _stbnunit = 1.0 / radian         ; public static double stbnunit { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _stbnunit; } }
+/*/ c     aaunit     convert angle-angle energy to kcal/mole                    */  public static double _aaunit   = 1.0 / (radian*radian); public static double aaunit   { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _aaunit  ; } }
+/*/ c     opbunit    convert out-of-plane bend energy to kcal/mole              */  public static double _opbunit  = 1.0 / (radian*radian); public static double opbunit  { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _opbunit ; } }
+/*/ c     opdunit    convert out-of-plane distance energy to kcal/mole          */  public static double _opdunit  = 1.0                  ; public static double opdunit  { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _opdunit ; } }
+/*/ c     cang       cubic coefficient in angle bending potential               */  public static double _cang     = 0.0                  ; public static double cang     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _cang    ; } }
+/*/ c     qang       quartic coefficient in angle bending potential             */  public static double _qang     = 0.0                  ; public static double qang     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _qang    ; } }
+/*/ c     pang       quintic coefficient in angle bending potential             */  public static double _pang     = 0.0                  ; public static double pang     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _pang    ; } }
+/*/ c     sang       sextic coefficient in angle bending potential              */  public static double _sang     = 0.0                  ; public static double sang     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _sang    ; } }
+/*/ c     copb       cubic coefficient in out-of-plane bend potential           */  public static double _copb     = 0.0                  ; public static double copb     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _copb    ; } }
+/*/ c     qopb       quartic coefficient in out-of-plane bend potential         */  public static double _qopb     = 0.0                  ; public static double qopb     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _qopb    ; } }
+/*/ c     popb       quintic coefficient in out-of-plane bend potential         */  public static double _popb     = 0.0                  ; public static double popb     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _popb    ; } }
+/*/ c     sopb       sextic coefficient in out-of-plane bend potential          */  public static double _sopb     = 0.0                  ; public static double sopb     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _sopb    ; } }
+/*/ c     copd       cubic coefficient in out-of-plane distance potential       */  public static double _copd     = 0.0                  ; public static double copd     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _copd    ; } }
+/*/ c     qopd       quartic coefficient in out-of-plane distance potential     */  public static double _qopd     = 0.0                  ; public static double qopd     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _qopd    ; } }
+/*/ c     popd       quintic coefficient in out-of-plane distance potential     */  public static double _popd     = 0.0                  ; public static double popd     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _popd    ; } }
+/*/ c     sopd       sextic coefficient in out-of-plane distance potential      */  public static double _sopd     = 0.0                  ; public static double sopd     { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _sopd    ; } }
 /*/ c     opbtyp     type of out-of-plane bend potential energy function        */
 /*/ c     angtyp     type of angle bending function for each bond angle         */
 /*/ c                                                                           */

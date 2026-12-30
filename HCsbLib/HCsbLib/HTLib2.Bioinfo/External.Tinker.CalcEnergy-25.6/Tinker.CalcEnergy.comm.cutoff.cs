@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace HTLib2.Bioinfo
@@ -24,17 +25,17 @@ namespace HTLib2.Bioinfo
 /*  c     ###############################################################       */
 /*  c                                                                           */
 /*  c                                                                           */
-/*  c     vdwcut      cutoff distance for van der Waals interactions            */  public static double vdwcut;
+/*  c     vdwcut      cutoff distance for van der Waals interactions            */  public static double _vdwcut;   public static double vdwcut   { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _vdwcut  ; } }
 /*  c     repcut      cutoff distance for Pauli repulsion interactions          */
 /*  c     dispcut     cutoff distance for dispersion interactions               */
-/*  c     chgcut      cutoff distance for charge-charge interactions            */  public static double chgcut;
+/*  c     chgcut      cutoff distance for charge-charge interactions            */  public static double _chgcut;   public static double chgcut   { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _chgcut  ; } }
 /*  c     dplcut      cutoff distance for dipole-dipole interactions            */
 /*  c     mpolecut    cutoff distance for atomic multipole interactions         */
 /*  c     ctrncut     cutoff distance for charge transfer interactions          */
-/*  c     vdwtaper    distance at which van der Waals switching begins          */  public static double vdwtaper;
+/*  c     vdwtaper    distance at which van der Waals switching begins          */  public static double _vdwtaper; public static double vdwtaper { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _vdwtaper; } }
 /*  c     reptaper    distance at which Pauli repulsion switching begins        */
 /*  c     disptaper   distance at which dispersion switching begins             */
-/*  c     chgtaper    distance at which charge-charge switching begins          */  public static double chgtaper;
+/*  c     chgtaper    distance at which charge-charge switching begins          */  public static double _chgtaper; public static double chgtaper { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _chgtaper; } }
 /*  c     dpltaper    distance at which dipole-dipole switching begins          */
 /*  c     mpoletaper  distance at which atomic multipole switching begins       */
 /*  c     ctrntaper   distance at which charge transfer switching begins        */

@@ -29,11 +29,11 @@ namespace HTLib2.Bioinfo
 /// c     order polynomial switching functions for spherical cutoffs            */
 /// c                                                                           */
 /// c                                                                           */
-/*       subroutine switch (mode)                                               */  public static void switch_VDW()
-/*       use limits                                                             */  {
-/*       use nonpol                                                             */
-/*       use shunt                                                              */
-/*       implicit none                                                          */
+/*       subroutine switch (mode)                                               */  public static void switch_VDW
+/*       use limits                                                             */      ( double vdwcut   = 9.0 // 9.0 for periodic, 1e12 for nonperiodic
+/*       use nonpol                                                             */      , double vdwtaper = 8.1 // 8.1 for periodic, 9e11 for nonperiodic
+/*       use shunt                                                              */      )
+/*       implicit none                                                          */  {
 /*       real*8 denom,term                                                      */      double denom;
 /*       real*8 off3,off4,off5                                                  */      double off3,off4,off5;
 /*       real*8 off6,off7                                                       */      double off6,off7;
@@ -45,8 +45,8 @@ namespace HTLib2.Bioinfo
 /// c     get the switching window for the current potential type               */
 /// c                                                                           */
 /*       if (mode(1:3) .eq. 'VDW') then                                         */
-/*          off = vdwcut                                                        */      off = vdwcut;
-/*          cut = vdwtaper                                                      */      cut = vdwtaper;
+/*          off = vdwcut                                                        */     _off = vdwcut  ; _vdwcut   = vdwcut  ;
+/*          cut = vdwtaper                                                      */     _cut = vdwtaper; _vdwtaper = vdwtaper;
 /*       else if (mode(1:6) .eq. 'REPULS') then                                 */
 /*          off = repcut                                                        */
 /*          cut = reptaper                                                      */
@@ -96,30 +96,30 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c     set switching coefficients to zero for truncation cutoffs             */
 /// c                                                                           */
-/*       c0 = 0.0d0                                                             */      c0 = 0.0e0;
-/*       c1 = 0.0d0                                                             */      c1 = 0.0e0;
-/*       c2 = 0.0d0                                                             */      c2 = 0.0e0;
-/*       c3 = 0.0d0                                                             */      c3 = 0.0e0;
-/*       c4 = 0.0d0                                                             */      c4 = 0.0e0;
-/*       c5 = 0.0d0                                                             */      c5 = 0.0e0;
-/*       f0 = 0.0d0                                                             */      f0 = 0.0e0;
-/*       f1 = 0.0d0                                                             */      f1 = 0.0e0;
-/*       f2 = 0.0d0                                                             */      f2 = 0.0e0;
-/*       f3 = 0.0d0                                                             */      f3 = 0.0e0;
-/*       f4 = 0.0d0                                                             */      f4 = 0.0e0;
-/*       f5 = 0.0d0                                                             */      f5 = 0.0e0;
-/*       f6 = 0.0d0                                                             */      f6 = 0.0e0;
-/*       f7 = 0.0d0                                                             */      f7 = 0.0e0;
+/*       c0 = 0.0d0                                                             */     _c0 = 0.0e0;
+/*       c1 = 0.0d0                                                             */     _c1 = 0.0e0;
+/*       c2 = 0.0d0                                                             */     _c2 = 0.0e0;
+/*       c3 = 0.0d0                                                             */     _c3 = 0.0e0;
+/*       c4 = 0.0d0                                                             */     _c4 = 0.0e0;
+/*       c5 = 0.0d0                                                             */     _c5 = 0.0e0;
+/*       f0 = 0.0d0                                                             */     _f0 = 0.0e0;
+/*       f1 = 0.0d0                                                             */     _f1 = 0.0e0;
+/*       f2 = 0.0d0                                                             */     _f2 = 0.0e0;
+/*       f3 = 0.0d0                                                             */     _f3 = 0.0e0;
+/*       f4 = 0.0d0                                                             */     _f4 = 0.0e0;
+/*       f5 = 0.0d0                                                             */     _f5 = 0.0e0;
+/*       f6 = 0.0d0                                                             */     _f6 = 0.0e0;
+/*       f7 = 0.0d0                                                             */     _f7 = 0.0e0;
 /// c                                                                           */
 /// c     store the powers of the switching window cutoffs                      */
 /// c                                                                           */
-/*       off2 = off * off                                                       */      off2 = off * off;
+/*       off2 = off * off                                                       */     _off2 = off * off;
 /*       off3 = off2 * off                                                      */      off3 = off2 * off;
 /*       off4 = off2 * off2                                                     */      off4 = off2 * off2;
 /*       off5 = off2 * off3                                                     */      off5 = off2 * off3;
 /*       off6 = off3 * off3                                                     */      off6 = off3 * off3;
 /*       off7 = off3 * off4                                                     */      off7 = off3 * off4;
-/*       cut2 = cut * cut                                                       */      cut2 = cut * cut;
+/*       cut2 = cut * cut                                                       */     _cut2 = cut * cut;
 /*       cut3 = cut2 * cut                                                      */      cut3 = cut2 * cut;
 /*       cut4 = cut2 * cut2                                                     */      cut4 = cut2 * cut2;
 /*       cut5 = cut2 * cut3                                                     */      cut5 = cut2 * cut3;
@@ -130,12 +130,12 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /*       if (cut .lt. off) then                                                 */      if (cut < off) {
 /*          denom = (off-cut)**5                                                */          denom = pow(off-cut, 5);
-/*          c0 = off*off2 * (off2-5.0d0*off*cut+10.0d0*cut2) / denom            */          c0 = off*off2 * (off2-5.0e0*off*cut+10.0e0*cut2) / denom;
-/*          c1 = -30.0d0 * off2*cut2 / denom                                    */          c1 = -30.0e0 * off2*cut2 / denom;
-/*          c2 = 30.0d0 * (off2*cut+off*cut2) / denom                           */          c2 = 30.0e0 * (off2*cut+off*cut2) / denom;
-/*          c3 = -10.0d0 * (off2+4.0d0*off*cut+cut2) / denom                    */          c3 = -10.0e0 * (off2+4.0e0*off*cut+cut2) / denom;
-/*          c4 = 15.0d0 * (off+cut) / denom                                     */          c4 = 15.0e0 * (off+cut) / denom;
-/*          c5 = -6.0d0 / denom                                                 */          c5 = -6.0e0 / denom;
+/*          c0 = off*off2 * (off2-5.0d0*off*cut+10.0d0*cut2) / denom            */         _c0 = off*off2 * (off2-5.0e0*off*cut+10.0e0*cut2) / denom;
+/*          c1 = -30.0d0 * off2*cut2 / denom                                    */         _c1 = -30.0e0 * off2*cut2 / denom;
+/*          c2 = 30.0d0 * (off2*cut+off*cut2) / denom                           */         _c2 = 30.0e0 * (off2*cut+off*cut2) / denom;
+/*          c3 = -10.0d0 * (off2+4.0d0*off*cut+cut2) / denom                    */         _c3 = -10.0e0 * (off2+4.0e0*off*cut+cut2) / denom;
+/*          c4 = 15.0d0 * (off+cut) / denom                                     */         _c4 = 15.0e0 * (off+cut) / denom;
+/*          c5 = -6.0d0 / denom                                                 */         _c5 = -6.0e0 / denom;
 /*       end if                                                                 */      }
 /// c                                                                           */
 /// c     get 7th degree additive switching function coefficients               */

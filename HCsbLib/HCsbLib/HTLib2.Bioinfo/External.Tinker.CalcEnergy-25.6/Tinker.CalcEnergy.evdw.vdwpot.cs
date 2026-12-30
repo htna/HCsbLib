@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace HTLib2.Bioinfo
@@ -33,10 +34,10 @@ namespace HTLib2.Bioinfo
 /*  c     cbuck       value of "C" constant in Buckingham vdw potential         */
 /*  c     ghal        value of "gamma" in buffered 14-7 vdw potential           */
 /*  c     dhal        value of "delta" in buffered 14-7 vdw potential           */
-/*  c     v2scale     factor by which 1-2 vdw interactions are scaled           */  public static double v2scale = 0.0;
-/*  c     v3scale     factor by which 1-3 vdw interactions are scaled           */  public static double v3scale = 0.0;
-/*  c     v4scale     factor by which 1-4 vdw interactions are scaled           */  public static double v4scale = 1.0;
-/*  c     v5scale     factor by which 1-5 vdw interactions are scaled           */  public static double v5scale = 1.0;
+/*  c     v2scale     factor by which 1-2 vdw interactions are scaled           */  public static double _v2scale = 0.0; public static double v2scale { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _v2scale; } }
+/*  c     v3scale     factor by which 1-3 vdw interactions are scaled           */  public static double _v3scale = 0.0; public static double v3scale { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _v3scale; } }
+/*  c     v4scale     factor by which 1-4 vdw interactions are scaled           */  public static double _v4scale = 1.0; public static double v4scale { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _v4scale; } }
+/*  c     v5scale     factor by which 1-5 vdw interactions are scaled           */  public static double _v5scale = 1.0; public static double v5scale { [MethodImpl(MethodImplOptions.AggressiveInlining)] get { return _v5scale; } }
 /*  c     use_vcorr   flag to use long range van der Waals correction           */
 /*  c     vdwindex    indexing mode (atom type or class) for vdw parameters     */
 /*  c     vdwtyp      type of van der Waals potential energy function           */
