@@ -63,9 +63,9 @@ namespace HTLib2.Bioinfo
 /*          dplcut = 9.0d0                                                      */
 /*          mpolecut = 9.0d0                                                    */
 /*       else                                                                   */
-/*          vdwcut = big                                                        */      vdwcut = big;
+/*          vdwcut = big                                                        */     _vdwcut = big;
 /*          dispcut = big                                                       */
-/*          chgcut = big                                                        */      chgcut = big;
+/*          chgcut = big                                                        */     _chgcut = big;
 /*          dplcut = big                                                        */
 /*          mpolecut = big                                                      */
 /*       end if                                                                 */
@@ -77,10 +77,10 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c     set defaults for tapering, Hessian cutoff and neighbor buffers        */
 /// c                                                                           */
-/*       vdwtaper = 0.90d0                                                      */      vdwtaper = 0.90;
+/*       vdwtaper = 0.90d0                                                      */     _vdwtaper = 0.90;
 /*       reptaper = 0.90d0                                                      */
 /*       disptaper = 0.90d0                                                     */
-/*       chgtaper = 0.65d0                                                      */      chgtaper = 0.65;
+/*       chgtaper = 0.65d0                                                      */     _chgtaper = 0.65;
 /*       dpltaper = 0.75d0                                                      */
 /*       mpoletaper = 0.65d0                                                    */
 /*       ctrntaper = 0.90d0                                                     */
@@ -177,23 +177,23 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /*          else if (keyword(1:7) .eq. 'CUTOFF ') then                          */          if (keyword == "CUTOFF") {
 /*             read (string,*,err=10,end=10)  value                             */              value = ReadCutoff(tokens[1]);
-/*             vdwcut = value                                                   */              vdwcut = value;
+/*             vdwcut = value                                                   */             _vdwcut = value;
 /*             repcut = value                                                   */
 /*             dispcut = value                                                  */
-/*             chgcut = value                                                   */              chgcut = value;
+/*             chgcut = value                                                   */             _chgcut = value;
 /*             dplcut = value                                                   */
 /*             mpolecut = value                                                 */
 /*             ewaldcut = value                                                 */
 /*             dewaldcut = value                                                */
 /*             ctrncut = value                                                  */
 /*          else if (keyword(1:11) .eq. 'VDW-CUTOFF ') then                     */          } else if (keyword == "VDW-CUTOFF") {
-/*             read (string,*,err=10,end=10)  vdwcut                            */              vdwcut = ReadCutoff(tokens[1]);
+/*             read (string,*,err=10,end=10)  vdwcut                            */             _vdwcut = ReadCutoff(tokens[1]);
 /*          else if (keyword(1:14) .eq. 'REPULS-CUTOFF ') then                  */
 /*             read (string,*,err=10,end=10)  repcut                            */
 /*          else if (keyword(1:12) .eq. 'DISP-CUTOFF ') then                    */
 /*             read (string,*,err=10,end=10)  dispcut                           */
 /*          else if (keyword(1:14) .eq. 'CHARGE-CUTOFF ') then                  */          } else if (keyword == "CHARGE-CUTOFF" || keyword == "CHG-CUTOFF") {
-/*             read (string,*,err=10,end=10)  chgcut                            */              chgcut = ReadCutoff(tokens[1]);
+/*             read (string,*,err=10,end=10)  chgcut                            */             _chgcut = ReadCutoff(tokens[1]);
 /*          else if (keyword(1:14) .eq. 'DIPOLE-CUTOFF ') then                  */
 /*             read (string,*,err=10,end=10)  dplcut                            */
 /*          else if (keyword(1:13) .eq. 'MPOLE-CUTOFF ') then                   */
@@ -205,21 +205,21 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /*          else if (keyword(1:6) .eq. 'TAPER ') then                           */          } else if (keyword == "TAPER") {
 /*             read (string,*,err=10,end=10)  value                             */              value = ReadCutoff(tokens[1]);
-/*             vdwtaper = value                                                 */              vdwtaper = value;
+/*             vdwtaper = value                                                 */             _vdwtaper = value;
 /*             reptaper = value                                                 */
 /*             disptaper = value                                                */
-/*             chgtaper = value                                                 */              chgtaper = value;
+/*             chgtaper = value                                                 */             _chgtaper = value;
 /*             dpltaper = value                                                 */
 /*             mpoletaper = value                                               */
 /*             ctrntaper = value                                                */
 /*          else if (keyword(1:10) .eq. 'VDW-TAPER ') then                      */          } else if (keyword == "VDW-TAPER") {
-/*             read (string,*,err=10,end=10)  vdwtaper                          */              vdwtaper = ReadCutoff(tokens[1]);
+/*             read (string,*,err=10,end=10)  vdwtaper                          */             _vdwtaper = ReadCutoff(tokens[1]);
 /*          else if (keyword(1:13) .eq. 'REPULS-TAPER ') then                   */
 /*             read (string,*,err=10,end=10)  reptaper                          */
 /*          else if (keyword(1:11) .eq. 'DISP-TAPER ') then                     */
 /*             read (string,*,err=10,end=10)  disptaper                         */
 /*          else if (keyword(1:13) .eq. 'CHARGE-TAPER ') then                   */          } else if (keyword == "CHARGE-TAPER" || keyword == "CHG-TAPER") {
-/*             read (string,*,err=10,end=10)  chgtaper                          */              chgtaper = ReadCutoff(tokens[1]);
+/*             read (string,*,err=10,end=10)  chgtaper                          */             _chgtaper = ReadCutoff(tokens[1]);
 /*          else if (keyword(1:13) .eq. 'DIPOLE-TAPER ') then                   */
 /*             read (string,*,err=10,end=10)  dpltaper                          */
 /*          else if (keyword(1:12) .eq. 'MPOLE-TAPER ') then                    */
@@ -255,10 +255,10 @@ namespace HTLib2.Bioinfo
 /// c                                                                           */
 /// c     convert any tapering percentages to absolute distances                */
 /// c                                                                           */
-/*       if (vdwtaper .lt. 1.0d0)  vdwtaper = vdwtaper * vdwcut                 */      if (vdwtaper < 1.0)  vdwtaper = vdwtaper * vdwcut;
+/*       if (vdwtaper .lt. 1.0d0)  vdwtaper = vdwtaper * vdwcut                 */      if (vdwtaper < 1.0) _vdwtaper = vdwtaper * vdwcut;
 /*       if (reptaper .lt. 1.0d0)  reptaper = reptaper * repcut                 */
 /*       if (disptaper .lt. 1.0d0)  disptaper = disptaper * dispcut             */
-/*       if (chgtaper .lt. 1.0d0)  chgtaper = chgtaper * chgcut                 */      if (chgtaper < 1.0)  chgtaper = chgtaper * chgcut;
+/*       if (chgtaper .lt. 1.0d0)  chgtaper = chgtaper * chgcut                 */      if (chgtaper < 1.0) _chgtaper = chgtaper * chgcut;
 /*       if (dpltaper .lt. 1.0d0)  dpltaper = dpltaper * dplcut                 */
 /*       if (mpoletaper .lt. 1.0d0)  mpoletaper = mpoletaper * mpolecut         */
 /*       if (ctrntaper .lt. 1.0d0)  ctrntaper = ctrntaper * ctrncut             */
